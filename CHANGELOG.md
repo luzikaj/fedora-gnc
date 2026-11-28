@@ -2,6 +2,11 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-11-28
+- `tools/download-iso.sh` / `.ps1` without a tag fetch the newest ISO built
+  from `main`. ISOs from other kit branches (release tags `iso-<branch>-…`,
+  e.g. the `noctalia` edition) are only downloaded when you name their tag.
+
 ## 2026-11-27
 - VM docs are for VMware Workstation now (VirtualBox dropped): 3D acceleration,
   graphics memory, UEFI, and the `mks.enable3d` fix when 3D is greyed out.

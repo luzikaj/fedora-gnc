@@ -30,7 +30,9 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
 if (-not $Tag) {
     $tags = gh release list -R $Repo --limit 50 --json tagName -q '.[].tagName'
     if ($LASTEXITCODE -ne 0) { Die "gh couldn't list the releases (signed in? gh auth login)" }
-    $Tag = $tags | Where-Object { $_ -like 'iso-*' } | Select-Object -First 1
+    # Newest ISO built from main (iso-<date>-<hash>). Other branches' ISOs
+    # (e.g. iso-noctalia-...) are only fetched when you name their tag.
+    $Tag = $tags | Where-Object { $_ -match '^iso-[0-9]' } | Select-Object -First 1
     if (-not $Tag) { Die "No ISO releases yet: run build-iso in $Repo first." }
 }
 

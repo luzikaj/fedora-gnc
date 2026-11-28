@@ -19,7 +19,9 @@ die() { printf '\e[1;31m ✗\e[0m  %s\n' "$*" >&2; exit 1; }
 command -v gh >/dev/null || die "Install the GitHub CLI first: sudo dnf install gh, then gh auth login"
 tag="${1:-}"
 if [[ -z "$tag" ]]; then
-    tag="$(gh release list -R "$REPO" --limit 50 --json tagName -q '.[].tagName' | grep -m1 '^iso-' || true)"
+    # Newest ISO built from main (iso-<date>-<hash>). Other branches' ISOs
+    # (e.g. iso-noctalia-...) are only fetched when you name their tag.
+    tag="$(gh release list -R "$REPO" --limit 50 --json tagName -q '.[].tagName' | grep -m1 '^iso-[0-9]' || true)"
     [[ -n "$tag" ]] || die "No ISO releases yet: run build-iso in luzikaj/onehand-iso first."
 fi
 
