@@ -24,7 +24,7 @@ DOC = {
     "onehand-version": "../BUILDING.md",
     "onehand-welcome": "welcome.md",
     "onehand-windows": "niri.md#finding-a-window",
-    "install-rune": "rune.md", "install-lfk": "lfk.md",
+    "install-lfk": "lfk.md",
 }
 # What needs root (sudo), and when.
 ROOT_NOTE = {
@@ -32,7 +32,6 @@ ROOT_NOTE = {
     "onehand-snapshots": "`setup`, `undo` (sudo); `list` / `files` work as you (wheel group)",
     "install-jetbrains-toolbox": "yes (run with sudo)",
     "install-lfk": "yes (run with sudo)",
-    "install-rune": "yes (run with sudo)",
 }
 # Started by themselves (not by you).
 AUTO = {
@@ -58,12 +57,10 @@ SUMMARY = {
     "onehand-windows": "find any open window by typing, jump to it",
     "install-jetbrains-toolbox": "install / update JetBrains Toolbox (checksum-verified)",
     "install-lfk": "install / update lfk (checksum-verified)",
-    "install-rune": "install / update Rune (checked against GitHub's SHA-256)",
 }
 INSTALLED_AT = {
     "install-jetbrains-toolbox": "the kit's `files/jetbrains/` (not on the PATH)",
     "install-lfk": "the kit's `files/lfk/` (not on the PATH)",
-    "install-rune": "the kit's `files/rune/` (not on the PATH)",
 }
 
 

@@ -12,9 +12,9 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 67 |
+| Fedora packages | 68 |
 | From other repositories (COPR, vendors) | 12 |
-| Downloaded releases (GitHub, JetBrains) | 5 |
+| Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
 | Removed | 3 |
 
@@ -75,6 +75,7 @@ Neovim plus what its plugins need.
 | `unzip` | LazyVim: plugin and tool downloads |
 | `nodejs-npm` | LazyVim: language servers installed with npm |
 | `helix` | Helix editor (command: hx), keys e h t d like LazyVim and Zed |
+| `geany` | Geany: light GTK IDE (tabs, symbols, build/run on F8 F9 F5); Alt keys moved to Ctrl |
 
 ### niri desktop
 
@@ -167,7 +168,6 @@ release and checks it before installing.
 | Tool | How |
 |---|---|
 | JetBrains Toolbox | JetBrains Toolbox App (installs and updates IntelliJ IDEA, PyCharm, Rider ...): latest release from JetBrains, checksum-verified, into /opt/jetbrains-toolbox. |
-| Rune | Rune (rune.build): keyboard-driven IDE around your Helix; latest GitHub release into /opt/rune (checked against GitHub's SHA-256 for the file). |
 | k9s | k9s (Kubernetes TUI): latest .rpm from its GitHub releases, checksum-verified. |
 | lfk | lfk (Kubernetes TUI, file-manager style, keys set to e h t d): latest .rpm from its GitHub releases, checksum-verified. |
 | Fresh | Install the Fresh editor from its latest GitHub release RPM, checksum-verified (it has no Fedora or COPR package). |

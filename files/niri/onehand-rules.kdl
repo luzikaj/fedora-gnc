@@ -29,9 +29,9 @@ window-rule {
     default-column-width { proportion 0.5; }
 }
 
-// Rune (an X11 window, through xwayland-satellite) -> "code"
+// Geany -> "code"
 window-rule {
-    match app-id=r#"^rune$"#
+    match app-id=r#"(?i)^geany$"#
     open-on-workspace "code"
     default-column-width { proportion 0.66667; }
 }

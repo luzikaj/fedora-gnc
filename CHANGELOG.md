@@ -3,6 +3,14 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-28
+- Rune removed; **Geany** added (light GTK IDE, from Fedora). Geany keeps its
+  own Ctrl keys, but every shortcut that needed Alt (Right Alt is Mod) moved to
+  Ctrl (+ Shift): back / forward Ctrl + [ / ], move line Ctrl + Shift + ↑ / ↓,
+  preferences Ctrl + Shift + p; F3 sidebar, F12 message window. Opens on the
+  `code` workspace (niri and Mango). The update installs it and removes Rune
+  from /opt/rune (`~/.rune` is left). `docs/geany.md`.
+
+## 2026-11-28
 - `tools/download-iso.sh` / `.ps1` without a tag fetch the newest ISO built
   from `main`. ISOs from other kit branches (release tags `iso-<branch>-…`,
   e.g. the `noctalia` edition) are only downloaded when you name their tag.

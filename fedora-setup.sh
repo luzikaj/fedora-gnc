@@ -57,6 +57,8 @@ DNF_PACKAGES=(
     neovim tree-sitter-cli wl-clipboard unzip nodejs-npm
     # Helix
     helix       # Helix editor (command: hx), keys e h t d like LazyVim and Zed
+    # Geany
+    geany       # Geany: light GTK IDE (tabs, symbols, build/run on F8 F9 F5); Alt keys moved to Ctrl
     # niri desktop
     niri                # compositor (25.11+ comes from duxlabs/dux-repo)
     xwayland-satellite  # lets X11-only apps run under niri
@@ -141,7 +143,7 @@ USER_FILES=(
     "yazi/keymap.toml|.config/yazi/keymap.toml"
     "helix/config.toml|.config/helix/config.toml"
     "mango/config.conf|.config/mango/config.conf"
-    "rune/config.yaml|.rune/config.yaml"
+    "geany/keybindings.conf|.config/geany/keybindings.conf"
     "nvim/init.lua|.config/nvim/init.lua"
     "nvim/lua/config/lazy.lua|.config/nvim/lua/config/lazy.lua"
     "nvim/lua/config/options.lua|.config/nvim/lua/config/options.lua"
@@ -224,10 +226,6 @@ SETUP_LOGIN=true
 # JetBrains Toolbox App (installs and updates IntelliJ IDEA, PyCharm, Rider ...):
 # latest release from JetBrains, checksum-verified, into /opt/jetbrains-toolbox.
 INSTALL_JETBRAINS_TOOLBOX=true
-
-# Rune (rune.build): keyboard-driven IDE around your Helix; latest GitHub
-# release into /opt/rune (checked against GitHub's SHA-256 for the file).
-INSTALL_RUNE=true
 
 # MangoWM: a second session next to niri (scrolling like niri, plus tiling),
 # picked at the login screen (F3). From Terra (Fyra Labs, Ultramarine's
@@ -754,12 +752,6 @@ install_jetbrains_toolbox() {
     return "${PIPESTATUS[0]}"
 }
 
-install_rune() {
-    if $DRY_RUN; then run "download and verify the latest Rune, install it in /opt/rune"; return 0; fi
-    sudo bash "${FILES_DIR}/rune/install-rune" 2>&1 | tee -a "$LOG_FILE"
-    return "${PIPESTATUS[0]}"
-}
-
 install_mango() {
     # Terra, limited to mangowm (unless Terra is already set up, as on Ultramarine).
     if ! grep -qs '^\[terra\]' /etc/yum.repos.d/*.repo; then
@@ -967,7 +959,6 @@ main() {
     $INSTALL_MANGO     && step "Install MangoWM (second session)" install_mango
     $INSTALL_LFK       && step "Install lfk"             install_lfk
     $INSTALL_JETBRAINS_TOOLBOX && step "Install JetBrains Toolbox" install_jetbrains_toolbox
-    $INSTALL_RUNE      && step "Install Rune"            install_rune
     step "Remove unwanted packages"      remove_packages
     $ENABLE_FLATHUB    && step "Set up Flathub/Flatpaks" setup_flathub
     $SET_KEYBOARD      && step "Set console keyboard"    setup_keyboard

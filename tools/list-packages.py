@@ -176,7 +176,7 @@ def build():
          "On a running system: `rpm -q <package>` shows the installed version,",
          "`flatpak list --app` the Flatpaks, `onehand-version` the kit version.",
          ""]
-    n_tools = sum(flag(f) for f in ("INSTALL_JETBRAINS_TOOLBOX", "INSTALL_RUNE", "INSTALL_K9S",
+    n_tools = sum(flag(f) for f in ("INSTALL_JETBRAINS_TOOLBOX", "INSTALL_K9S",
                                     "INSTALL_LFK", "INSTALL_FRESH_EDITOR"))
     p += [table([["Fedora packages", str(len(dnf))],
                  ["From other repositories (COPR, vendors)", str(len(extra) + flag("INSTALL_MANGO"))],
@@ -213,7 +213,7 @@ def build():
           "No Fedora or COPR package exists for these; the kit downloads the newest",
           "release and checks it before installing.", ""]
     rows = []
-    for f, name in (("INSTALL_JETBRAINS_TOOLBOX", "JetBrains Toolbox"), ("INSTALL_RUNE", "Rune"),
+    for f, name in (("INSTALL_JETBRAINS_TOOLBOX", "JetBrains Toolbox"),
                     ("INSTALL_K9S", "k9s"), ("INSTALL_LFK", "lfk"), ("INSTALL_FRESH_EDITOR", "Fresh")):
         if flag(f):
             rows.append([name, comment_above(f)])

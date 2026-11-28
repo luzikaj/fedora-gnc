@@ -77,7 +77,7 @@ else
 fi
 
 # ------------------------------------------------------------------ 2. development
-step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, yazi, Helix, Rune, Mango, virt-manager; Helium removed"
+step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, yazi, Helix, Geany, Mango, virt-manager; Helium and Rune removed"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable python3 python3-devel python3-pip pipx uv dotnet-sdk-10.0 \
     libXtst libXi libXrender xcb-util-keysyms gtk3 curl jq
 if $DRY; then
@@ -111,14 +111,18 @@ run sudo dnf $DNF_SKIP install -y --skip-unavailable helix
 put "$F/helix/config.toml" "$HOME/.config/helix/config.toml"
 ok "Helix: hx; e h t d to move, k delete, Ctrl+t leaves insert (docs: helix.md)"
 
-# Rune: IDE around your Helix; Rune's own commands behind the Menu / Scroll Lock key
-if $DRY; then
-    printf '    [dry-run] download and verify the latest Rune, install it in /opt/rune\n'
-else
-    sudo bash "$F/rune/install-rune" || warn "Rune didn't install; run files/rune/install-rune with sudo later"
+# Geany: light GTK IDE; Geany's Alt keys moved to Ctrl (Right Alt is your Mod)
+run sudo dnf $DNF_SKIP install -y --skip-unavailable geany
+put "$F/geany/keybindings.conf" "$HOME/.config/geany/keybindings.conf"
+ok "Geany: launcher 'Geany'; Ctrl keys, F5 run, F9 build (docs: geany.md)"
+
+# Rune is no longer part of the kit: remove the copy an earlier update installed
+# (its settings in ~/.rune stay; delete that folder if you like).
+if [[ -e /opt/rune || -e /usr/local/bin/rune ]]; then
+    run sudo rm -rf /opt/rune /usr/local/bin/rune /usr/local/share/applications/rune.desktop
+    run sudo find /usr/local/share/icons/hicolor -name rune.png -delete
+    ok "Rune removed (Geany is the IDE now)"
 fi
-put "$F/rune/config.yaml" "$HOME/.rune/config.yaml"
-ok "Rune: launcher 'Rune'; Menu or Scroll Lock, then e h t d … (docs: rune.md)"
 
 # MangoWM: second session (login screen: F3 -> Mango), from Terra limited to mangowm
 if ! grep -qs '^\[terra\]' /etc/yum.repos.d/*.repo; then

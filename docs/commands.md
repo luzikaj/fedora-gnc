@@ -21,7 +21,6 @@ CI checks this page is current.
 | [`onehand-windows`](#onehand-windows) | find any open window by typing, jump to it | Mod + . | no |  |
 | [`install-jetbrains-toolbox`](#install-jetbrains-toolbox) | install / update JetBrains Toolbox (checksum-verified) |  | yes (run with sudo) |  |
 | [`install-lfk`](#install-lfk) | install / update lfk (checksum-verified) |  | yes (run with sudo) |  |
-| [`install-rune`](#install-rune) | install / update Rune (checked against GitHub's SHA-256) |  | yes (run with sudo) |  |
 
 ## onehand-breaks
 
@@ -299,21 +298,4 @@ Installed as the kit's `files/lfk/` (not on the PATH). More in [lfk.md](lfk.md).
 ```
 install-lfk: install or upgrade lfk (Kubernetes TUI) from its latest GitHub
 release .rpm, verified against the release's checksums.txt. Run with sudo.
-```
-
-## install-rune
-
-Installed as the kit's `files/rune/` (not on the PATH). More in [rune.md](rune.md).
-
-```
-install-rune [ROOT]
-
-Installs or updates Rune (rune.build, GPL-3.0) from its latest GitHub release
-into ROOT/opt/rune, with a `rune` command and a launcher entry. ROOT defaults
-to / (run with sudo); build-spin.sh passes the ISO's staging folder.
-
-Rune publishes no checksum file; the download is checked against the
-SHA-256 that GitHub records for the release file (and fetched over HTTPS).
-Installed here, Rune doesn't update itself: the kit's update package runs
-this again.
 ```
