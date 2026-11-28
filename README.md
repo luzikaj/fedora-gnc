@@ -131,9 +131,10 @@ their own files. niri reloads it the moment it's saved, `niri validate`
 checks it, and `niri msg` lets scripts query and drive it: `onehand-monitors`
 and the Welcome window are built on that.
 
-**A small core, the panels from Dux.** niri does windows and input only. Dux
-Shell adds the bar, launcher, notifications and lock screen, without a full
-desktop environment's background services and settings to work around.
+**A small core, the panels from Noctalia.** niri does windows and input only.
+The Noctalia shell adds the bar, launcher, notifications, clipboard, lock screen
+and wallpaper, without a full desktop environment's background services and
+settings to work around.
 
 **Modern and maintained.** It's Wayland-native (X11 apps run through
 xwayland-satellite), smooth on 4K and mixed-DPI screens, actively developed, and
@@ -143,8 +144,8 @@ packaged for Fedora.
 - Scrolling tiling takes a few days to get used to.
 - niri needs real 3D graphics: in a VM without them it won't start (see
   [virtualization](docs/virtualization.md)).
-- It moves fast, so some features need a recent version (the kit uses Dux's
-  repository for that).
+- It moves fast, so some features need a recent version (the kit takes niri
+  from the `duxlabs/dux-repo` COPR for that).
 
 **The ISO is for personal use.** The repository is open (see [License](#license)),
 but the ISO it builds includes proprietary apps (Chrome, Claude Code, Obsidian),
@@ -159,7 +160,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 
 | Area | What it includes |
 |---|---|
-| Desktop | **niri** + **Dux Shell** (bar, launcher, notifications, clipboard, lock screen, settings); text login (greetd + tuigreet). Second session: **Mango** (scrolling + tiling, same keys and Dux Shell; login screen F3) |
+| Desktop | **niri** + **Noctalia** shell (bar, launcher, notifications, clipboard, lock screen, wallpaper, settings); text login (greetd + tuigreet). Second session: **Mango** (scrolling + tiling, same keys and Noctalia; login screen F3) |
 | Keyboard | `dvorak_r_pl` layout; keyd: Mod, Polish letters, sticky Ctrl/Shift |
 | Screens | named workspaces `code` · `web` · `notes` · `vm` on the main screen; second screen shows the cheat sheet and takes windows on request (Mod + End) |
 | Voice | Speech Note dictation and read-aloud |
@@ -281,12 +282,13 @@ apps that may not be redistributed (see [License](#license)).
 
 ## When something goes wrong
 
-- `niri validate`: check the niri config (needs niri 25.11+, from Dux's repo)
+- `niri validate`: check the niri config (needs niri 25.11+, from the `duxlabs/dux-repo` COPR)
 - `onehand-keyboard-check`: is right-handed Dvorak set everywhere (desktop,
   console, login, disk unlock); `--fix` repairs it
 - `systemctl status keyd`: is the Right Alt / sticky-key remapping running
 - `systemctl status onehand-ydotoold`: dictation can't type into windows
-- `journalctl --user -b -u niri`: niri and Dux errors
+- `journalctl --user -b -u niri`: niri and Noctalia errors
+- `noctalia config validate`: check Noctalia's settings
 - **"No Fedora NN repository at …"** (ISO build): a COPR isn't built for that
   release yet. Build with `RELEASE=` one lower.
 - **keyd misbehaving:** press Backspace + Escape + Enter together to stop it.

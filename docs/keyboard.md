@@ -32,7 +32,7 @@ Right-handed Dvorak is set in every place Fedora reads a keyboard layout:
 
 | Where | Layout | Polish letters | Set by |
 |---|---|---|---|
-| Desktop: niri, Dux (launcher, lock screen, password pop-ups), every app incl. Flatpak and X11 apps | `dvorak_r_pl` | yes | `~/.config/niri/config.kdl` + `/etc/xkb/symbols/dvorak_r_pl` |
+| Desktop: niri, Noctalia (launcher, lock screen, password pop-ups), every app incl. Flatpak and X11 apps | `dvorak_r_pl` | yes | `~/.config/niri/config.kdl` + `/etc/xkb/symbols/dvorak_r_pl` |
 | Installer on the live USB (runs inside niri) | `dvorak_r_pl` | yes | niri |
 | Text console (Ctrl+Alt+F3 …) and the login screen | `dvorak-r` | no | `/etc/vconsole.conf` |
 | Disk-unlock prompt at boot (encrypted disk) | `dvorak-r` | no | the console keymap, copied into the boot image |

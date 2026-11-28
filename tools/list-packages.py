@@ -68,8 +68,7 @@ DESCRIBE = {
     "libdnf5-plugin-actions": "snapshot before/after every dnf change",
     "brave-browser": "Brave", "brave-browser-nightly": "Brave Nightly",
     "google-chrome-stable": "Google Chrome",
-    "dms": "Dux Shell: bar, launcher, notifications, lock, wallpaper",
-    "quickshell": "Dux Shell's toolkit", "matugen": "Dux Shell: colours from the wallpaper",
+    "noctalia": "Noctalia shell: bar, launcher, notifications, lock, wallpaper",
     "ghostty": "the terminal (Mod + Enter), with fish",
     "lazygit": "git screen (Space g g in LazyVim, lg in fish)",
     "yazi": "file manager, keys e h t d (y in fish)",
@@ -80,13 +79,12 @@ DESCRIBE = {
     "scottames/ghostty": "Ghostty (the COPR Ghostty's own install docs name)",
 }
 # Shared or vague comments in fedora-setup.sh that the entries above replace.
-PREFER_OWN = {"quickshell", "matugen", "ghostty", "lazygit", "yazi"}
+PREFER_OWN = {"ghostty", "lazygit", "yazi"}
 # Where packages outside Fedora come from.
 SOURCE = {
     "brave-browser": "Brave's repository", "brave-browser-nightly": "Brave's nightly repository",
     "google-chrome-stable": "Google's Chrome repository",
     "ghostty": "COPR scottames/ghostty", "claude-code": "Anthropic's Claude Code repository",
-    "dms": "COPR duxlabs/dms", "quickshell": "COPR duxlabs/dux-repo", "matugen": "COPR duxlabs/dms",
     "keyd": "COPR alternateved/keyd", "lazygit": "COPR atim/lazygit", "yazi": "COPR lihaohong/yazi",
     "niri": "COPR duxlabs/dux-repo (newer than Fedora's)",
     "mangowm": "Terra (Fyra Labs), limited to this package",

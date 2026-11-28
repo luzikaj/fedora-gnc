@@ -17,7 +17,7 @@ The shortcuts of each tool are described in detail in [`docs/`](docs/README.md).
 
 | Area | Fedora (default) | One-Handed Fedora Remix |
 |---|---|---|
-| Desktop | GNOME (Workstation) | **niri** (scrollable tiling Wayland compositor) + **Dux Shell** (bar, launcher, notifications, lock screen); **Mango** as a second session (scroller + tiling layouts, same keys) |
+| Desktop | GNOME (Workstation) | **niri** (scrollable tiling Wayland compositor) + **Noctalia** shell (bar, launcher, notifications, lock screen, wallpaper); **Mango** as a second session (scroller + tiling layouts, same keys) |
 | Login screen | GDM | **greetd + tuigreet** (text login that starts niri) |
 | Keyboard layout | US QWERTY (or locale) | **Right-handed Dvorak** with **Polish letters** on AltGr |
 | Modifier keys | Standard | **keyd**: Right Alt = Mod when held, AltGr (Polish letters) when tapped; **sticky** Right Ctrl / Right Shift |
@@ -50,14 +50,15 @@ The shortcuts of each tool are described in detail in [`docs/`](docs/README.md).
 - Root account locked; the user created in the installer is the administrator.
 - Firefox is removed.
 
-## 2. Desktop: niri + Dux Shell
+## 2. Desktop: niri + Noctalia
 
-- **niri** (newer builds from Dux's repository): windows are arranged in
+- **niri** (newer builds from the `duxlabs/dux-repo` COPR): windows are arranged in
   columns on an endless horizontal strip, and each monitor has its own
   vertical stack of workspaces.
-- **Dux Shell** (formerly DankMaterialShell), built on Quickshell: top bar,
-  app launcher, notification centre, clipboard history, lock screen, wallpaper
-  and settings. It starts with every niri session.
+- **Noctalia** shell (v5, from Fedora's own repositories): top bar, app
+  launcher, notification centre and quick settings, clipboard history, lock
+  screen, wallpaper and settings. niri and Mango start it with every session;
+  its kit defaults (dark theme, wallpaper) are `/etc/xdg/noctalia/10-onehand.toml`.
 - **xwayland-satellite** for X11-only apps, GNOME/GTK portals for screen
   sharing and file pickers, `tuned-ppd` for power profiles.
 
@@ -140,7 +141,8 @@ v2, ydotool, pavucontrol, playerctl, wev, NetworkManager TUI, development basics
 | Google Chrome | Google's official repository |
 | Claude Code | Anthropic's official RPM repository (stable channel, GPG key fingerprint checked) |
 | Ghostty | COPR `scottames/ghostty` (listed in Ghostty's install docs) |
-| Dux Shell, Quickshell, matugen, newer niri | COPR `duxlabs/dms`, `duxlabs/dux-repo` |
+| Newer niri | COPR `duxlabs/dux-repo` |
+| Noctalia shell | Fedora (44+) |
 | keyd | COPR `alternateved/keyd` |
 | lazygit | COPR `atim/lazygit` |
 | k9s, lfk, Fresh editor | Latest GitHub release RPMs, checksum-verified; lfk's keys set to e h t d |

@@ -24,7 +24,7 @@ BASE_KS="${HERE}/niri-spin-base.ks"
 BRANDING_KS="${HERE}/branding.ks"
 
 RELEASE="${RELEASE:-$(rpm -E %fedora 2>/dev/null || echo unknown)}"
-NAME="${NAME:-OneHanded-Fedora-Remix}"          # ISO file name and disc label (no spaces)
+NAME="${NAME:-OneHanded-Fedora-Remix-Noctalia}" # ISO file name and disc label (no spaces); branch noctalia
 PRODUCT="${PRODUCT:-One-Handed Fedora Remix}"
 VARIANT="${VARIANT:-One-Handed}"     # os-release VARIANT   # name shown in the system, installer and boot menu
 ARCH=x86_64
@@ -391,7 +391,7 @@ POST_EOF
         echo "%end"
         echo
         echo "%post --erroronfail"
-        echo "# keyd, greetd login screen, Dux autostart, first-login wallpaper"
+        echo "# keyd, greetd login screen, Noctalia defaults (wallpaper)"
         system_setup_commands greetd
         echo "# Check the niri config (warning only)"
         echo "niri validate -c /etc/skel/.config/niri/config.kdl || echo 'WARNING: niri validate failed for the shipped config (needs niri 25.11+)' >&2"

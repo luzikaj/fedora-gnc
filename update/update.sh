@@ -184,9 +184,13 @@ put "$F/bin/onehand-breaks" /usr/local/bin/onehand-breaks sudo 755
 put "$F/niri/onehand-rules.kdl" "$nd/onehand-rules.kdl"
 if [[ -e "$nd/onehand-monitors.kdl" ]]; then ok "keeping your onehand-monitors.kdl"
 else put "$F/niri/onehand-monitors.kdl" "$nd/onehand-monitors.kdl"; fi
-for f in colors layout alttab binds; do
-    [[ -e "$nd/dms/$f.kdl" ]] || run install -D -m 644 /dev/null "$nd/dms/$f.kdl"
-done
+# Shell: Noctalia (replaces Dux Shell). niri / Mango start it themselves.
+run sudo dnf $DNF_SKIP install -y --skip-unavailable noctalia
+put "$F/noctalia/10-onehand.toml" /etc/xdg/noctalia/10-onehand.toml sudo
+# Leftovers from Dux Shell: its autostart and first-login wallpaper service.
+run sudo rm -f /etc/systemd/user/niri.service.wants/dms.service \
+    /etc/systemd/user/niri.service.wants/onehand-wallpaper.service \
+    /etc/systemd/user/onehand-wallpaper.service /usr/libexec/onehand/set-default-wallpaper
 old_cfg=""
 [[ -e "$nd/config.kdl" ]] && ! cmp -s "$F/niri/config.kdl" "$nd/config.kdl" && old_cfg="$nd/config.kdl.bak.$STAMP"
 put "$F/niri/config.kdl" "$nd/config.kdl"
@@ -264,14 +268,15 @@ step "9/10  One-Handed Fedora Remix wallpaper"
 walls="$HOME/Pictures/Wallpapers"
 for f in "$F"/wallpapers/*.png; do put "$f" "$walls/$(basename "$f")"; done
 put "$F/wallpapers/onehanded-remix-2560x1440.png" /usr/share/backgrounds/onehand/default.png sudo
+put "$F/wallpapers/niri-helix-cheatsheet-1920x1080.png" /usr/share/backgrounds/onehand/cheatsheet.png sudo
 run sudo restorecon -R /etc/keyd /etc/brave /etc/opt/chrome /usr/local/bin /usr/share/icons/hicolor /usr/share/pixmaps /usr/share/backgrounds/onehand 2>/dev/null || true
 pick="$walls/onehanded-remix-2560x1440.png"
 if $DRY; then
-    printf '    [dry-run] dms ipc call wallpaper set %s\n' "$pick"
-elif command -v dms >/dev/null && dms ipc call wallpaper set "$pick" >/dev/null 2>&1; then
+    printf '    [dry-run] noctalia msg wallpaper-set %s\n' "$pick"
+elif command -v noctalia >/dev/null && noctalia msg wallpaper-set "$pick" >/dev/null 2>&1; then
     ok "set as wallpaper (per-monitor choice, e.g. 1920x1080 on the BenQ: Mod + PgDn)"
 else
-    warn "couldn't set it automatically; pick it in Dux settings (Mod + PgDn)"
+    ok "Noctalia uses it as the default wallpaper from its next start (change it: Mod + PgDn)"
 fi
 
 # ------------------------------------------------------------------ 9. snapshots

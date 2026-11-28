@@ -12,8 +12,8 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 67 |
-| From other repositories (COPR, vendors) | 12 |
+| Fedora packages | 68 |
+| From other repositories (COPR, vendors) | 9 |
 | Downloaded releases (GitHub, JetBrains) | 5 |
 | Flatpaks (Flathub) | 4 |
 | Removed | 3 |
@@ -81,6 +81,7 @@ Neovim plus what its plugins need.
 | Package | What it's for |
 |---|---|
 | `niri` | compositor (25.11+ comes from duxlabs/dux-repo) |
+| `noctalia` | Noctalia shell: bar, launcher, notifications, lock, wallpaper |
 | `xwayland-satellite` | lets X11-only apps run under niri |
 | `greetd` | text login screen that starts niri |
 | `tuigreet` | text login screen that starts niri |
@@ -151,9 +152,6 @@ Repositories the kit enables, then these packages from them:
 | `google-chrome-stable` | Google Chrome | Google's Chrome repository |
 | `ghostty` | the terminal (Mod + Enter), with fish | COPR scottames/ghostty |
 | `claude-code` | Claude Code (command: claude) | Anthropic's Claude Code repository |
-| `dms` | Dux Shell: bar, launcher, notifications, lock, wallpaper | COPR duxlabs/dms |
-| `quickshell` | Dux Shell's toolkit | COPR duxlabs/dux-repo |
-| `matugen` | Dux Shell: colours from the wallpaper | COPR duxlabs/dms |
 | `keyd` | Right Alt: hold = Mod, tap = Polish letter | COPR alternateved/keyd |
 | `lazygit` | git screen (Space g g in LazyVim, lg in fish) | COPR atim/lazygit |
 | `yazi` | file manager, keys e h t d (y in fish) | COPR lihaohong/yazi |
@@ -193,8 +191,7 @@ release and checks it before installing.
 | Terra | MangoWM only (`includepkgs=mangowm`); left as is where Terra is already set up (Ultramarine) |
 | Claude Code | Anthropic's dnf repository (channel: stable) |
 | COPR `scottames/ghostty` | Ghostty (the COPR Ghostty's own install docs name) |
-| COPR `duxlabs/dms` | Dux Shell (package dms) and companions (matugen ...) |
-| COPR `duxlabs/dux-repo` | current niri + quickshell builds |
+| COPR `duxlabs/dux-repo` | current niri builds (the shell is Noctalia, from Fedora) |
 | COPR `alternateved/keyd` | keyd (not in Fedora's own repositories) |
 | COPR `atim/lazygit` | lazygit, LazyVim's git screen (Space g g) |
 | COPR `lihaohong/yazi` | yazi, the file manager (the COPR yazi's install docs name) |

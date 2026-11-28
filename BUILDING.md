@@ -50,6 +50,12 @@ isn't ours to share, so it must never be public.
 **Build:** on GitHub open luzikaj/onehand-iso → Actions → **build-iso** → *Run
 workflow* (pick the kit branch and Fedora release if you need to), or
 
+> **Branch `noctalia`:** this branch is the Noctalia-shell edition. Build it with
+> `gh workflow run build-iso -R luzikaj/onehand-iso -f ref=noctalia`; its ISO is
+> `OneHanded-Fedora-Remix-Noctalia-…` with release tags `iso-noctalia-…`, kept
+> apart from the `main` ISOs.
+
+
 ```
 gh workflow run build-iso -R luzikaj/onehand-iso
 ```

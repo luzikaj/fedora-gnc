@@ -4,7 +4,7 @@
 niri. Its **scroller** layout works like niri (windows on a strip that slides
 left and right), and on any workspace it can switch to classic **tiling**,
 **monocle** (one window at a time) or **dwindle** (spiral splits) with one key.
-Dux Shell runs on it too, so the bar, launcher, notifications, lock screen,
+Noctalia runs on it too, so the bar, launcher, notifications, lock screen,
 power menu, clipboard and screenshots are the same as under niri.
 
 ## Starting it
@@ -39,9 +39,9 @@ keycaps.
 | `'` | launcher | same |
 | `[` / `]` | notifications / clipboard | same |
 | Backspace / Pause | close / force-close | same |
-| Insert | all shortcuts (Dux) | same |
+| Insert | all shortcuts | niri: its own list; Mango: opens the cheat-sheet image |
 | Delete | lock | same |
-| PgDn | Dux settings | same |
+| PgDn | Noctalia settings | same |
 | F8 | power menu | same |
 | F9 / F10 / F12 | screenshot: window / area / screen | same |
 | F11 | audio devices | same |

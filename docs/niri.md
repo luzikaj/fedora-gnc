@@ -1,8 +1,9 @@
 # niri: the desktop
 
 niri arranges windows as **columns on an endless horizontal strip**. Each
-monitor has its own **vertical stack of workspaces**. Dux Shell adds the bar,
-launcher, notifications, clipboard history, lock screen and settings.
+monitor has its own **vertical stack of workspaces**. The Noctalia shell adds
+the bar, launcher, notifications, clipboard history, lock screen, wallpaper and
+settings.
 
 Every shortcut is **Mod + one key** (Mod = hold Right Alt). None needs Shift.
 Keycap positions are in [brackets] (QWERTY).
@@ -114,10 +115,10 @@ Details: [Speech Note](speech-note.md).
 
 | Keys | Action |
 |---|---|
-| Mod + Insert | show every shortcut |
+| Mod + Insert | show every shortcut (niri's own list) |
 | Mod + Delete | lock the screen |
-| Mod + F8 | **power menu**: `L` lock, `S` suspend, `X` log out, `R` reboot, `P` power off (hold the letter a moment to confirm); Esc closes |
-| Mod + PgDn | Dux settings (wallpaper, display, theme…) |
+| Mod + F8 | **power menu** (Noctalia's session menu): lock, suspend, log out, reboot, power off; h / t or arrows, Enter to choose, Esc closes |
+| Mod + PgDn | Noctalia settings (wallpaper, bar, theme…) |
 | Mod + ↑ / ↓ | volume up / down (also on the lock screen) |
 | Mod + ← | mute on/off |
 | Mod + → | play / pause |
@@ -131,7 +132,7 @@ Details: [Speech Note](speech-note.md).
 | Mod + mouse wheel | workspace up / down |
 
 Media, volume and brightness keys on the keyboard work as usual, with an
-on-screen display from Dux.
+on-screen display from Noctalia.
 
 Screenshots are saved in `~/Pictures/Screenshots` and copied to the clipboard.
 

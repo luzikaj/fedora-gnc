@@ -19,7 +19,7 @@ niri_cards = [
  ("Workspaces · Monitors", [(niri("n","w"), "Workspace ↑ ↓"), (niri("v","g"), "Send column ↑ ↓"),
              (niri("PgUp"), "Previous"), (niri("Home"), "Other monitor"), (niri("End"), "Send column there"),
              (niri("z"), "Send workspace there")]),
- ("Sound · Dux", [(niri("↑","↓"), "Volume"), (niri("←"), "Mute"), (niri("→"), "Play / pause"),
+ ("Sound · Noctalia", [(niri("↑","↓"), "Volume"), (niri("←"), "Mute"), (niri("→"), "Play / pause"),
              (niri("F11"), "Audio devices"), (niri("[","]"), "Notifs / clipboard"), (niri("PgDn"), "Settings")]),
  ("Emergency · Misc", [(niri("Pause"), "Force close app"), (niri("ScrLk"), "Unblock shortcuts"), (niri("F9","F10"), "Shot: window / area"),
              (niri("F12"), "Shot: screen"), (niri("F8"), "Power menu"), (niri(","), "Pause breaks")]),

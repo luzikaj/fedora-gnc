@@ -19,7 +19,8 @@ die() { printf '\e[1;31m ✗\e[0m  %s\n' "$*" >&2; exit 1; }
 command -v gh >/dev/null || die "Install the GitHub CLI first: sudo dnf install gh, then gh auth login"
 tag="${1:-}"
 if [[ -z "$tag" ]]; then
-    tag="$(gh release list -R "$REPO" --limit 50 --json tagName -q '.[].tagName' | grep -m1 '^iso-' || true)"
+    # This branch (noctalia) builds the Noctalia-shell ISO: newest one of those.
+    tag="$(gh release list -R "$REPO" --limit 50 --json tagName -q '.[].tagName' | grep -m1 '^iso-noctalia-' || true)"
     [[ -n "$tag" ]] || die "No ISO releases yet: run build-iso in luzikaj/onehand-iso first."
 fi
 

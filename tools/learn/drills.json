@@ -512,7 +512,7 @@
           "ctx": "Mod +",
           "items": [
             {
-              "a": "Notifications",
+              "a": "Notifications & quick settings",
               "k": [
                 "["
               ]
@@ -524,7 +524,7 @@
               ]
             },
             {
-              "a": "Dux settings",
+              "a": "Noctalia settings",
               "k": [
                 "PageDown"
               ]

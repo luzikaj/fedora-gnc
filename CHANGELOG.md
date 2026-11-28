@@ -2,6 +2,17 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-11-28 (branch `noctalia`)
+- Desktop shell: **Noctalia** (v5, from Fedora's repositories) instead of Dux
+  Shell, under niri and Mango. Same keys: Mod + ' launcher, [ notifications &
+  quick settings, ] clipboard, Delete lock, F8 power menu, PgDn settings;
+  Mod + Insert shows niri's own shortcut list (Mango: the cheat-sheet image).
+  niri / Mango start Noctalia themselves; its defaults (dark theme, kit
+  wallpaper) are `/etc/xdg/noctalia/10-onehand.toml`, so the first-login
+  wallpaper service and Dux's niri include files are gone. Media, volume and
+  brightness keys now go through Noctalia (they came from Dux's binds before).
+  COPR `duxlabs/dms` dropped; `duxlabs/dux-repo` stays for newer niri.
+
 ## 2026-11-27
 - VM docs are for VMware Workstation now (VirtualBox dropped): 3D acceleration,
   graphics memory, UEFI, and the `mks.enable3d` fix when 3D is greyed out.
