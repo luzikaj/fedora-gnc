@@ -13,7 +13,8 @@
 #
 # Optional settings via environment variables:
 #   RELEASE=45   Fedora release to build (default: the one this machine runs)
-#   NAME=...     ISO file name / disc label (default OneHanded-Fedora-Remix)
+#   NAME=...     ISO file name (default OneHanded-Fedora-Remix-Noctalia)
+#   VOLID=...    disc label, max 32 characters (default OneHanded-Noctalia-RELEASE)
 #   PRODUCT=...  Name in the system, installer and boot menu (default "One-Handed Fedora Remix")
 
 set -euo pipefail
@@ -24,7 +25,10 @@ BASE_KS="${HERE}/niri-spin-base.ks"
 BRANDING_KS="${HERE}/branding.ks"
 
 RELEASE="${RELEASE:-$(rpm -E %fedora 2>/dev/null || echo unknown)}"
-NAME="${NAME:-OneHanded-Fedora-Remix-Noctalia}" # ISO file name and disc label (no spaces); branch noctalia
+NAME="${NAME:-OneHanded-Fedora-Remix-Noctalia}" # ISO file name (no spaces); branch noctalia
+# Disc label: ISO 9660 allows at most 32 characters.
+VOLID="${VOLID:-OneHanded-Noctalia-${RELEASE}}"
+(( ${#VOLID} <= 32 )) || { echo "VOLID too long (max 32): $VOLID" >&2; exit 1; }
 PRODUCT="${PRODUCT:-One-Handed Fedora Remix}"
 VARIANT="${VARIANT:-One-Handed}"     # os-release VARIANT   # name shown in the system, installer and boot menu
 ARCH=x86_64
@@ -643,7 +647,7 @@ build_iso() {
         --resultdir "$RESULT_DIR" \
         --project "$PRODUCT" \
         --releasever "$RELEASE" \
-        --volid "${NAME}-${RELEASE}" \
+        --volid "${VOLID}" \
         --iso-only --iso-name "$ISO_NAME" \
         --isfinal \
         --logfile "$WORK/livemedia-creator.log"; then
