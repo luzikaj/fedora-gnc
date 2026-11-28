@@ -20,6 +20,8 @@
   VMs are **VMware Workstation** on Windows (not VirtualBox).
 - **Personal use only**: the ISO is not redistributed. This repo is public;
   ISOs live only in the private `onehand-iso` repo, never here.
+- **Editors:** primary are **Neovim (LazyVim)** and **Fresh**; Zed, Helix and
+  Geany are extras. Prioritise nvim / Fresh when keys or features conflict.
 - **Sessions:** niri (main) and Mango (second, `files/mango/config.conf`,
   login screen F3). Their keys mirror each other: when a niri key changes,
   change Mango's too (and `docs/mango.md`).
