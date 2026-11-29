@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-29
+- **Starship prompt** in fish (COPR `chronoscrat/starship`,
+  `files/starship/starship.toml`): folder, git branch and status, the current
+  Kubernetes context and namespace, the time on the right; how long a slow
+  command took and a failed command's exit code. Plain Unicode, no Nerd Font.
 - **Commands renamed `onehand-*` -> `gnc-*`** (`gnc-version`, `gnc-monitors`,
   `gnc-snapshots`, `gnc-dojo`, `gnc-breaks`, `gnc-keyboard-check`, …). The
   update points the Welcome unit, desktop files and your niri / Mango / fish

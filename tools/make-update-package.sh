@@ -18,7 +18,7 @@ cp "$ROOT/update/update.sh" "$ROOT/update/README.txt" "$P/"
 # The kit version this package installs (gnc-version reads it back).
 bash "$ROOT/files/bin/gnc-version" --of "$ROOT" | grep -v "^REPO=" > "$P/VERSION"
 chmod 755 "$P/update.sh"
-for d in keyd niri ghostty fish foot bin branding jetbrains virt snapshots lfk yazi helix geany keyboard dojo mango; do
+for d in keyd niri ghostty fish foot bin branding jetbrains virt snapshots lfk yazi helix geany keyboard dojo mango starship; do
     cp -r "$ROOT/files/$d" "$F/"
 done
 cp "$ROOT"/files/wallpapers/onehanded-remix-*.png "$F/wallpapers/"

@@ -179,6 +179,9 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
 - fish setup: no greeting, zoxide (`z folder`, `zi`), fzf key bindings
   (Ctrl+R history, Ctrl+T files, Alt+C directories), short abbreviations
   (`v` nvim, `g` git, `lg` lazygit), Neovim as `$EDITOR`.
+- **Starship prompt** (COPR `chronoscrat/starship`): folder, git branch and
+  status, the current Kubernetes context, the time on the right
+  (`~/.config/starship.toml`).
 - **foot** is included as a lightweight terminal that works without GPU
   acceleration (used by the Welcome window and handy in virtual machines).
 
@@ -239,7 +242,7 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
 | `onehand-ydotoold.service` | Virtual keyboard for dictation |
 | `onehand-branding.service` | Keeps the One-Handed Fedora Remix name in os-release |
 | User units `onehand-wallpaper`, `onehand-welcome` | First-login wallpaper and Welcome window |
-| `~/.config/niri/`, `nvim/`, `zed/`, `ghostty/`, `fish/conf.d/`, `k9s/`, `lfk/`, `yazi/`, `helix/`, `geany/` | Per-user configs (copied from `/etc/skel`) |
+| `~/.config/niri/`, `nvim/`, `zed/`, `ghostty/`, `fish/conf.d/`, `k9s/`, `lfk/`, `yazi/`, `helix/`, `geany/`, `starship.toml` | Per-user configs (copied from `/etc/skel`) |
 
 ## 13. How it's built and maintained
 

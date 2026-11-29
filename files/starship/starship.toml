@@ -1,0 +1,97 @@
+# Starship prompt for One-Handed Fedora Remix (fish loads it: conf.d/onehand.fish).
+# Lives in ~/.config/starship.toml; the kit's update replaces it, so keep your
+# own changes in a copy and point STARSHIP_CONFIG at it if you want them kept.
+#
+# Left: folder, git branch and status, the current Kubernetes context (and
+# namespace), then the arrow. Right: the time. Shown only when they matter:
+# how long the last command took (over 2 s), its exit code when it failed,
+# the Python venv, user@host over SSH. Plain Unicode only: no Nerd Font needed.
+#
+# Docs: https://starship.rs/config/   Check it: starship explain
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+command_timeout = 800
+
+format = """
+$username$hostname$directory$git_branch$git_state$git_status\
+$kubernetes$python$cmd_duration$status$jobs
+$character"""
+right_format = '$time'
+
+[time]
+disabled = false
+time_format = '%H:%M:%S'
+format = '[$time]($style)'
+style = 'dimmed white'
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'
+
+[directory]
+truncation_length = 3
+truncation_symbol = '…/'
+fish_style_pwd_dir_length = 1
+style = 'bold cyan'
+read_only = ' (read-only)'
+
+[git_branch]
+symbol = ''
+format = '[\($branch\)]($style) '
+style = 'bold purple'
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = 'yellow'
+conflicted = '!'
+ahead = '↑${count}'
+behind = '↓${count}'
+diverged = '↑${ahead_count}↓${behind_count}'
+untracked = '?'
+stashed = '≡'
+modified = '*'
+staged = '+'
+renamed = '»'
+deleted = '-'
+
+[git_state]
+format = '[$state( $progress_current/$progress_total)]($style) '
+
+[cmd_duration]
+min_time = 2_000
+format = '[took $duration]($style) '
+style = 'yellow'
+
+[status]
+disabled = false
+symbol = '✗ '
+format = '[$symbol$status]($style) '
+map_symbol = false
+
+[jobs]
+symbol = '⚙'
+
+[python]
+symbol = 'py '
+format = '([$symbol$virtualenv]($style) )'
+detect_extensions = []
+detect_files = []
+
+[kubernetes]
+disabled = false
+symbol = '⎈ '
+format = '[$symbol$context( \($namespace\))]($style) '
+style = 'blue'
+# Always shown when kubectl has a current context (no folder detection).
+detect_files = []
+detect_extensions = []
+detect_folders = []
+
+[username]
+format = '[$user]($style)@'
+
+[hostname]
+ssh_only = true
+format = '[$hostname]($style) '

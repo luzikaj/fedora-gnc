@@ -87,7 +87,7 @@ SOURCE = {
     "google-chrome-stable": "Google's Chrome repository",
     "ghostty": "COPR scottames/ghostty", "claude-code": "Anthropic's Claude Code repository",
     "dms": "COPR duxlabs/dms", "quickshell": "COPR duxlabs/dux-repo", "matugen": "COPR duxlabs/dms",
-    "keyd": "COPR alternateved/keyd", "lazygit": "COPR atim/lazygit", "yazi": "COPR lihaohong/yazi",
+    "keyd": "COPR alternateved/keyd", "starship": "COPR chronoscrat/starship", "lazygit": "COPR atim/lazygit", "yazi": "COPR lihaohong/yazi",
     "niri": "COPR duxlabs/dux-repo (newer than Fedora's)",
     "mangowm": "Terra (Fyra Labs), limited to this package",
 }

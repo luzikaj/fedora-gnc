@@ -6,6 +6,7 @@
 # z NAME     jump to a folder you've used before (zoxide); zi = pick from a list
 # Ctrl+R     search history (fzf)   Ctrl+T  pick a file   Alt+C  cd into a folder
 # y          yazi, the file manager; quit with q and the shell stays in its folder
+# Prompt     Starship: folder (branch *changes ↑ahead) ⎈ k8s-context ❯   time on the right
 
 status is-interactive; or exit
 
@@ -17,6 +18,12 @@ end
 
 if type -q fzf
     fzf --fish | source
+end
+
+# Prompt: Starship (~/.config/starship.toml): folder, git branch and status,
+# Kubernetes context, time on the right. Without starship fish's own prompt stays.
+if type -q starship
+    starship init fish | source
 end
 
 # LazyVim is the editor for git commits, sudoedit and the like.
