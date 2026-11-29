@@ -53,8 +53,9 @@ done
 if [[ $(current) == "$want" ]]; then
     echo "$want is already the active shell."
 else
-    old_kdl=""
+    old_kdl="" old_conf=""
     [[ -e $niri_dir/shell.kdl ]] && old_kdl="$(cat "$niri_dir/shell.kdl")"
+    [[ -e $mango_dir/shell.conf ]] && old_conf="$(cat "$mango_dir/shell.conf")"
     # Dux's include files must exist before niri reads them (Dux fills them in).
     if [[ $want == dux ]]; then
         mkdir -p "$niri_dir/dms"
@@ -68,6 +69,7 @@ else
         echo "niri doesn't accept the new config; keeping the old shell." >&2
         niri validate -c "$niri_dir/config.kdl" 2>&1 | tail -5 >&2
         if [[ -n $old_kdl ]]; then printf '%s\n' "$old_kdl" > "$niri_dir/shell.kdl"; fi
+        if [[ -n $old_conf ]]; then printf '%s\n' "$old_conf" > "$mango_dir/shell.conf"; fi
         exit 1
     fi
     echo "Shell set to $want (niri and Mango)."
