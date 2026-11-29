@@ -1,5 +1,5 @@
 #!/bin/bash
-# onehand-snapshots: Btrfs snapshots, so a bad update or a deleted file can be undone.
+# gnc-snapshots: Btrfs snapshots, so a bad update or a deleted file can be undone.
 #
 #   - Every dnf install / update / remove takes a "pre" and a "post" snapshot of
 #     the system (snapper, through dnf5's actions plugin). The last 10 are kept.
@@ -8,14 +8,14 @@
 #   - VM disk images (/var/lib/libvirt/images) are left out, so big VM disks
 #     don't fill the drive.
 #
-#   onehand-snapshots list              what's there (system and home)
-#   onehand-snapshots changes N         files a dnf transaction changed (N = its pre number)
-#   onehand-snapshots undo N            put the system's files back as they were before
+#   gnc-snapshots list              what's there (system and home)
+#   gnc-snapshots changes N         files a dnf transaction changed (N = its pre number)
+#   gnc-snapshots undo N            put the system's files back as they were before
 #                                       transaction N (asks first; then reboot)
-#   onehand-snapshots files PATH [K]    older copies of a file or folder in your home
+#   gnc-snapshots files PATH [K]    older copies of a file or folder in your home
 #                                       (K: copy the one from home snapshot K next to it)
-#   onehand-snapshots setup             (root) set it all up; runs once by itself
-#   onehand-snapshots dnf-pre PID | dnf-post N    (used by dnf; not for you)
+#   gnc-snapshots setup             (root) set it all up; runs once by itself
+#   gnc-snapshots dnf-pre PID | dnf-post N    (used by dnf; not for you)
 #
 # First try `sudo dnf history undo last` for a bad update; `undo` here is the
 # bigger hammer for when the system is in a mess.
@@ -25,7 +25,7 @@ mark=/var/lib/onehand/snapshots-setup
 sn() { if (( EUID == 0 )); then snapper "$@"; else sudo snapper "$@"; fi; }
 
 setup() {
-    (( EUID == 0 )) || { echo "run as root: sudo onehand-snapshots setup" >&2; exit 1; }
+    (( EUID == 0 )) || { echo "run as root: sudo gnc-snapshots setup" >&2; exit 1; }
     command -v snapper >/dev/null || { echo "snapper isn't installed (sudo dnf install snapper)"; exit 0; }
     if [[ "$(findmnt -no FSTYPE /)" != btrfs ]]; then
         echo "The system isn't on Btrfs (live USB, or a different disk layout): no snapshots."
@@ -83,11 +83,11 @@ case "${1:-list}" in
             echo; echo "== Home (hourly)"; sn -c home list 2>/dev/null || true
         fi ;;
     changes)
-        [[ "${2:-}" =~ ^[0-9]+$ ]] || { echo "usage: onehand-snapshots changes N   (N from: onehand-snapshots list)" >&2; exit 2; }
+        [[ "${2:-}" =~ ^[0-9]+$ ]] || { echo "usage: gnc-snapshots changes N   (N from: gnc-snapshots list)" >&2; exit 2; }
         post="$(sn -c root --csvout list --columns number,pre-number | awk -F, -v p="$2" '$2==p {print $1}' | tail -1)"
         sn -c root status "$2..${post:-0}" ;;
     undo)
-        [[ "${2:-}" =~ ^[0-9]+$ ]] || { echo "usage: onehand-snapshots undo N   (N = a 'pre' number from: onehand-snapshots list)" >&2; exit 2; }
+        [[ "${2:-}" =~ ^[0-9]+$ ]] || { echo "usage: gnc-snapshots undo N   (N = a 'pre' number from: gnc-snapshots list)" >&2; exit 2; }
         post="$(sn -c root --csvout list --columns number,pre-number | awk -F, -v p="$2" '$2==p {print $1}' | tail -1)"
         echo "This puts the system's files back as they were before snapshot $2:"
         sn -c root status "$2..${post:-0}" | head -20; echo "…"
@@ -96,7 +96,7 @@ case "${1:-list}" in
         sn -c root create -c number -d "before undo of $2" >/dev/null || true
         sn -c root undochange "$2..${post:-0}" && echo "Done. Restart the computer now." ;;
     files)
-        path="$(realpath -m "${2:?usage: onehand-snapshots files PATH [K]}")"
+        path="$(realpath -m "${2:?usage: gnc-snapshots files PATH [K]}")"
         rel="${path#/home/}"
         [[ "$rel" != "$path" ]] || { echo "Only files under /home are snapshotted hourly." >&2; exit 2; }
         if [[ -n "${3:-}" ]]; then
@@ -110,7 +110,7 @@ case "${1:-list}" in
                 [[ -e "$d/$rel" ]] && printf '%6s  %s  %s\n' "$n" \
                     "$(stat -c '%y' "$d/$rel" | cut -c1-16)" "$(du -sh "$d/$rel" 2>/dev/null | cut -f1)"
             done | sort -n
-            echo "Copy one back next to the original: onehand-snapshots files '$2' K"
+            echo "Copy one back next to the original: gnc-snapshots files '$2' K"
         fi ;;
     *) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

@@ -1,10 +1,10 @@
 #!/bin/bash
-# onehand-terminal: open Ghostty, or foot if Ghostty can't start.
+# gnc-terminal: open Ghostty, or foot if Ghostty can't start.
 #
 # Ghostty needs working 3D graphics; in virtual machines without them it closes
 # straight away. Then foot (drawn without the GPU) opens instead, and is used
 # directly for the rest of this login.
-#   onehand-terminal [ARGS…]   extra arguments go to the terminal
+#   gnc-terminal [ARGS…]   extra arguments go to the terminal
 
 flag="${XDG_RUNTIME_DIR:-/tmp}/onehand-terminal-use-foot"
 

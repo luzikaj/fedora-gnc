@@ -48,7 +48,7 @@ if [[ ! -d "$F/niri" && -x "$HERE/../tools/make-update-package.sh" && -d "$HERE/
     "$HERE/../tools/make-update-package.sh" >/dev/null || { echo "Couldn't build the update package." >&2; exit 1; }
     unpack="$(mktemp -d)"
     tar -xzf "$HERE/../dist/onehand-update.tar.gz" -C "$unpack"
-    # Remember the clone, so onehand-version can check it for newer kits.
+    # Remember the clone, so gnc-version can check it for newer kits.
     export ONEHAND_REPO_DIR="$(cd "$HERE/.." && pwd)"
     exec "$unpack/onehand-update/update.sh" "$@"
 fi
@@ -182,25 +182,25 @@ ok "tap Right Ctrl or Right Shift, then the key (a tap is forgotten after 1 s)"
 # ------------------------------------------------------------------ 3. niri
 step "4/10  niri: screens, window switcher, break reminders, dictation keys"
 nd="$HOME/.config/niri"
-put "$F/bin/onehand-monitors" /usr/local/bin/onehand-monitors sudo 755
-put "$F/bin/onehand-second-screen" /usr/local/bin/onehand-second-screen sudo 755
-put "$F/bin/onehand-keyboard-check" /usr/local/bin/onehand-keyboard-check sudo 755
-put "$F/bin/onehand-terminal" /usr/local/bin/onehand-terminal sudo 755
-put "$F/bin/onehand-windows" /usr/local/bin/onehand-windows sudo 755
-put "$F/bin/onehand-dojo" /usr/local/bin/onehand-dojo sudo 755
-put "$F/bin/onehand-dojo-solo" /usr/local/bin/onehand-dojo-solo sudo 755
+put "$F/bin/gnc-monitors" /usr/local/bin/gnc-monitors sudo 755
+put "$F/bin/gnc-second-screen" /usr/local/bin/gnc-second-screen sudo 755
+put "$F/bin/gnc-keyboard-check" /usr/local/bin/gnc-keyboard-check sudo 755
+put "$F/bin/gnc-terminal" /usr/local/bin/gnc-terminal sudo 755
+put "$F/bin/gnc-windows" /usr/local/bin/gnc-windows sudo 755
+put "$F/bin/gnc-dojo" /usr/local/bin/gnc-dojo sudo 755
+put "$F/bin/gnc-dojo-solo" /usr/local/bin/gnc-dojo-solo sudo 755
 put "$F/dojo/onehand-dojo.desktop" /usr/share/applications/onehand-dojo.desktop sudo
-put "$F/bin/onehand-breaks" /usr/local/bin/onehand-breaks sudo 755
-put "$F/bin/onehand-shell" /usr/local/bin/onehand-shell sudo 755
+put "$F/bin/gnc-breaks" /usr/local/bin/gnc-breaks sudo 755
+put "$F/bin/gnc-shell" /usr/local/bin/gnc-shell sudo 755
 # Login screen: Noctalia greeter (text login if it can't start). Only switched
 # when greetd is the login manager here; GDM / SDDM are left alone.
 run sudo dnf $DNF_SKIP install -y --skip-unavailable noctalia-greeter
-put "$F/login/onehand-greeter" /usr/local/bin/onehand-greeter sudo 755
+put "$F/login/gnc-greeter" /usr/local/bin/gnc-greeter sudo 755
 put "$F/login/noctalia-greeter.toml" /etc/onehand/noctalia-greeter.toml sudo
 if [[ -f /etc/greetd/config.toml ]] && grep -q 'tuigreet' /etc/greetd/config.toml \
    && systemctl is-enabled --quiet greetd.service 2>/dev/null; then
     if $DRY; then
-        printf '    [dry-run] switch greetd to the Noctalia login screen (onehand-greeter)\n'
+        printf '    [dry-run] switch greetd to the Noctalia login screen (gnc-greeter)\n'
     elif command -v noctalia-greeter-session >/dev/null; then
         sudo bash -c '
             printf "d /var/lib/noctalia-greeter 0750 greetd greetd -\nd /var/log/noctalia-greeter 0750 greetd greetd -\n" > /etc/tmpfiles.d/noctalia-greeter.conf
@@ -210,7 +210,7 @@ if [[ -f /etc/greetd/config.toml ]] && grep -q 'tuigreet' /etc/greetd/config.tom
                 || install -m 644 /etc/onehand/noctalia-greeter.toml /var/lib/noctalia-greeter/greeter.toml
             chown -R greetd:greetd /var/lib/noctalia-greeter /var/log/noctalia-greeter
             cp -a /etc/greetd/config.toml /etc/greetd/config.toml.bak.$(date +%Y%m%d-%H%M%S)
-            sed -i "s|^command = \".*tuigreet.*\"|command = \"/usr/local/bin/onehand-greeter\"|" /etc/greetd/config.toml'
+            sed -i "s|^command = \".*tuigreet.*\"|command = \"/usr/local/bin/gnc-greeter\"|" /etc/greetd/config.toml'
         ok "login screen: Noctalia (text login if it can't start; back: sudo touch /etc/onehand/text-login)"
     else
         warn "noctalia-greeter isn't installed (Terra unreachable?); keeping the text login"
@@ -222,7 +222,7 @@ else put "$F/niri/onehand-monitors.kdl" "$nd/onehand-monitors.kdl"; fi
 for f in colors layout alttab binds; do
     [[ -e "$nd/dms/$f.kdl" ]] || run install -D -m 644 /dev/null "$nd/dms/$f.kdl"
 done
-# Desktop shell: Dux or Noctalia, switched per user with `onehand-shell`.
+# Desktop shell: Dux or Noctalia, switched per user with `gnc-shell`.
 # Both are installed; the active one is shell.kdl / shell.conf (a copy).
 run sudo dnf $DNF_SKIP install -y --skip-unavailable noctalia
 put "$F/noctalia/10-onehand.toml" /etc/xdg/noctalia/10-onehand.toml sudo
@@ -233,7 +233,7 @@ active="$(sed -n '1s|^// shell: *||p' "$nd/shell.kdl" 2>/dev/null)"
 # Refresh the active copy from the new version of its shell file.
 put "$F/niri/shell-$active.kdl" "$nd/shell.kdl"
 put "$F/mango/shell-$active.conf" "$HOME/.config/mango/shell.conf"
-ok "desktop shell: $active (switch: onehand-shell dux | onehand-shell noctalia)"
+ok "desktop shell: $active (switch: gnc-shell dux | gnc-shell noctalia)"
 # niri now starts the shell itself (shell.kdl): drop Dux's old systemd
 # autostart, or Dux would start twice.
 run sudo rm -f /etc/systemd/user/niri.service.wants/dms.service
@@ -253,7 +253,7 @@ if ! $DRY && command -v niri >/dev/null; then
 fi
 # niri reloads its config by itself; place the workspaces on your screens now.
 if ! $DRY && [[ -n "${NIRI_SOCKET:-}" ]]; then
-    /usr/local/bin/onehand-monitors || warn "onehand-monitors failed; it runs again at next login"
+    /usr/local/bin/gnc-monitors || warn "gnc-monitors failed; it runs again at next login"
 fi
 
 # ------------------------------------------------------------------ 4. terminal
@@ -331,18 +331,18 @@ fi
 # ------------------------------------------------------------------ 9. snapshots
 step "10/10  Snapshots before updates (Btrfs + snapper)"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable snapper libdnf5-plugin-actions
-put "$F/bin/onehand-snapshots" /usr/local/bin/onehand-snapshots sudo 755
+put "$F/bin/gnc-snapshots" /usr/local/bin/gnc-snapshots sudo 755
 put "$F/snapshots/onehand-snapshots.actions" /etc/dnf/libdnf5-plugins/actions.d/onehand-snapshots.actions sudo
 put "$F/snapshots/onehand-snapshots-setup.service" /etc/systemd/system/onehand-snapshots-setup.service sudo
 run sudo restorecon -R /etc/dnf/libdnf5-plugins /etc/systemd/system/onehand-snapshots-setup.service 2>/dev/null || true
 run sudo systemctl daemon-reload
 run sudo systemctl enable onehand-snapshots-setup.service
 if $DRY; then
-    printf '    [dry-run] sudo onehand-snapshots setup\n'
-elif sudo /usr/local/bin/onehand-snapshots setup; then
-    ok "list them: onehand-snapshots list   (docs: snapshots.md)"
+    printf '    [dry-run] sudo gnc-snapshots setup\n'
+elif sudo /usr/local/bin/gnc-snapshots setup; then
+    ok "list them: gnc-snapshots list   (docs: snapshots.md)"
 else
-    warn "snapshots aren't set up; see: sudo onehand-snapshots setup"
+    warn "snapshots aren't set up; see: sudo gnc-snapshots setup"
 fi
 
 put "$F/keyboard/onehand-keyboard-firstboot.service" /etc/systemd/system/onehand-keyboard-firstboot.service sudo
@@ -351,16 +351,35 @@ run sudo systemctl enable onehand-keyboard-firstboot.service
 
 step "Check: right-handed Dvorak everywhere"
 if $DRY; then
-    printf '    [dry-run] onehand-keyboard-check\n'
+    printf '    [dry-run] gnc-keyboard-check\n'
 else
-    if ! /usr/local/bin/onehand-keyboard-check; then
+    if ! /usr/local/bin/gnc-keyboard-check; then
         echo; echo "    Fixing it (console, login screen, X11 setting)…"
-        /usr/local/bin/onehand-keyboard-check --fix || warn "not everything could be fixed; see above"
+        /usr/local/bin/gnc-keyboard-check --fix || warn "not everything could be fixed; see above"
     fi
 fi
 
-# Record the kit version (onehand-version reads it).
-put "$F/bin/onehand-version" /usr/local/bin/onehand-version sudo 755
+# Record the kit version (gnc-version reads it).
+put "$F/bin/gnc-version" /usr/local/bin/gnc-version sudo 755
+
+# The kit's commands were renamed onehand-* -> gnc-* (2026-11-29): point the
+# places that call them at the new names, then remove the old copies.
+renamed="breaks dojo dojo-solo keyboard-check monitors second-screen shell snapshots terminal version welcome windows greeter"
+if [[ -e /usr/local/bin/onehand-welcome ]]; then put "$F/bin/gnc-welcome" /usr/local/bin/gnc-welcome sudo 755; fi
+rename_re="s#onehand-(dojo-solo|second-screen|keyboard-check|snapshots|monitors|version|welcome|windows|terminal|breaks|shell|dojo|greeter)([^a-z0-9.-]|\$)#gnc-\1\2#g"
+sys_refs=(/etc/greetd/config.toml /etc/systemd/user/onehand-welcome.service
+          /usr/share/applications/onehanded-welcome.desktop /usr/share/applications/onehand-dojo.desktop)
+user_refs=("$HOME"/.config/autostart/*.desktop "$HOME"/.config/niri/*.kdl "$HOME"/.config/mango/*.conf
+           "$HOME"/.config/fish/config.fish "$HOME"/.config/fish/conf.d/*.fish)
+if $DRY; then
+    printf '    [dry-run] rename onehand-* commands to gnc-* in your configs; remove the old ones\n'
+else
+    for f in "${sys_refs[@]}"; do [[ -f $f ]] && grep -qE 'onehand-' "$f" && sudo sed -i -E "$rename_re" "$f"; done
+    for f in "${user_refs[@]}"; do [[ -f $f ]] && grep -qE 'onehand-' "$f" && sed -i -E "$rename_re" "$f"; done
+    for c in $renamed; do [[ -e /usr/local/bin/onehand-$c ]] && sudo rm -f "/usr/local/bin/onehand-$c"; done
+    sudo systemctl daemon-reload 2>/dev/null || true
+    ok "commands are now gnc-* (gnc-shell, gnc-version, gnc-monitors, …)"
+fi
 if $DRY; then
     printf '    [dry-run] record kit version %s in /etc/onehand/version\n' "${NEW_VERSION:-unknown}"
 else
@@ -369,7 +388,7 @@ else
       echo "INSTALLED=$(date '+%Y-%m-%d %H:%M')"
       [[ -n "${ONEHAND_REPO_DIR:-}" ]] && echo "REPO=$ONEHAND_REPO_DIR"
     } | sudo install -D -m 644 /dev/stdin /etc/onehand/version
-    ok "kit version ${NEW_VERSION:-unknown} recorded (check for newer: onehand-version)"
+    ok "kit version ${NEW_VERSION:-unknown} recorded (check for newer: gnc-version)"
 fi
 
 cat <<'DONE'

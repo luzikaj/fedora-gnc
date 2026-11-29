@@ -2,7 +2,7 @@
 
 niri arranges windows as **columns on an endless horizontal strip**. Each
 monitor has its own **vertical stack of workspaces**. The desktop shell (Dux
-or Noctalia: `onehand-shell dux|noctalia`, same keys) adds the bar,
+or Noctalia: `gnc-shell dux|noctalia`, same keys) adds the bar,
 launcher, notifications, clipboard history, lock screen and settings.
 
 Every shortcut is **Mod + one key** (Mod = hold Right Alt). None needs Shift.
@@ -98,7 +98,7 @@ The mouse pointer follows the keyboard focus to the other screen.
 holds `code` and `vm`, the second `web` and `notes`, and it stays awake.
 `ONEHAND_SECOND_SCREEN=on-demand` keeps the second screen asleep from login
 and whenever it's empty, waking it only for Mod + End. After plugging in a screen, run
-`onehand-monitors`.
+`gnc-monitors`.
 
 ## Voice (Speech Note)
 
@@ -157,7 +157,7 @@ One hand does all the work, so it gets regular rests:
 Stepping away counts: **2 minutes** without touching the keyboard or mouse
 restart the 25 minutes, and **5 minutes** away (or a locked screen) count as the
 long break. **Mod + ,** pauses the reminders for an hour (a meeting, a deadline);
-press it again to turn them back on. `onehand-breaks status` shows the time to
+press it again to turn them back on. `gnc-breaks status` shows the time to
 the next break.
 
 Settings, in `~/.config/environment.d/onehand.conf` (then log in again):

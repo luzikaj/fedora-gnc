@@ -1,5 +1,5 @@
 #!/bin/bash
-# onehand-greeter: the login screen greetd starts (Noctalia greeter, text fallback).
+# gnc-greeter: the login screen greetd starts (Noctalia greeter, text fallback).
 #
 # Shows the Noctalia login screen. If it can't start (for example in a VM
 # without 3D graphics) it falls back to the text login (tuigreet), so you can
@@ -13,6 +13,6 @@ tui=(tuigreet --time --remember --remember-session --asterisks
 if [[ ! -e /etc/onehand/text-login ]] && command -v noctalia-greeter-session >/dev/null; then
     export NOCTALIA_GREETER_LOG=/var/log/noctalia-greeter/greeter.log
     noctalia-greeter-session && exit 0
-    echo "onehand-greeter: Noctalia greeter failed (exit $?); using the text login" >&2
+    echo "gnc-greeter: Noctalia greeter failed (exit $?); using the text login" >&2
 fi
 exec "${tui[@]}"

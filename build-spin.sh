@@ -91,7 +91,7 @@ load_config() {
     declare -F user_setup_commands >/dev/null && declare -F system_setup_commands >/dev/null \
         || die "fedora-setup.sh is older than this build script; use the matching version."
     # The kit version baked into the ISO (/etc/onehand/version); no clone path.
-    KIT_VERSION_LINES="$(bash "${HERE}/files/bin/onehand-version" --of "$HERE" | grep -v '^REPO=')"
+    KIT_VERSION_LINES="$(bash "${HERE}/files/bin/gnc-version" --of "$HERE" | grep -v '^REPO=')"
     KIT_SOURCE=iso
     info "Kit version: $(sed -n 's/^VERSION=//p' <<<"$KIT_VERSION_LINES")"
     local entry

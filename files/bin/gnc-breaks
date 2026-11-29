@@ -1,15 +1,15 @@
 #!/bin/bash
-# onehand-breaks: break reminders. One hand does all the work, so give it rests.
+# gnc-breaks: break reminders. One hand does all the work, so give it rests.
 #
 # Every 25 minutes of use: a 20-second micro break (a notification with one
 # short exercise). Every third break: a 5-minute break in a small window with a
 # countdown. Stepping away counts: 2 idle minutes reset the timer, and 5 idle
 # minutes (or a locked screen) count as the long break.
 #
-#   onehand-breaks daemon    run in the background (started at niri login)
-#   onehand-breaks pause     (Mod + ,) pause reminders for an hour; again: resume
-#   onehand-breaks now       take a long break now
-#   onehand-breaks status    time to the next break
+#   gnc-breaks daemon    run in the background (started at niri login)
+#   gnc-breaks pause     (Mod + ,) pause reminders for an hour; again: resume
+#   gnc-breaks now       take a long break now
+#   gnc-breaks status    time to the next break
 #
 # Settings (in ~/.config/environment.d/onehand.conf, then log in again):
 #   ONEHAND_BREAKS=off              no reminders at all
@@ -27,7 +27,7 @@ LONG=$(( ${ONEHAND_LONG_BREAK_MINUTES:-5} * 60 ))
 PAUSE=$(( ${ONEHAND_BREAK_PAUSE_MINUTES:-60} * 60 ))
 IDLE_AFTER=120          # seconds without input before you count as away
 TICK=${ONEHAND_BREAK_TICK:-10}
-dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/onehand-breaks"
+dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/gnc-breaks"
 mkdir -p "$dir"
 
 get() { cat "$dir/$1" 2>/dev/null || echo "${2:-0}"; }
@@ -64,7 +64,7 @@ open_long() {
         return
     fi
     niri msg --json windows 2>/dev/null | jq -e 'any(.[]; .app_id == "onehand-break")' >/dev/null && return
-    foot --app-id=onehand-break --title="Break" onehand-breaks screen >/dev/null 2>&1 &
+    foot --app-id=onehand-break --title="Break" gnc-breaks screen >/dev/null 2>&1 &
 }
 
 screen() {
@@ -94,7 +94,7 @@ screen() {
 daemon() {
     [[ "${ONEHAND_BREAKS:-on}" == off ]] && exit 0
     exec 9>"$dir/lock"
-    flock -n 9 || { echo "onehand-breaks: already running"; exit 0; }
+    flock -n 9 || { echo "gnc-breaks: already running"; exit 0; }
     put active 0; put count 0; rm -f "$dir/away_since"
     # Idle detection (niri supports it): after IDLE_AFTER seconds without input
     # write when you left; on return, count the time away.
@@ -150,5 +150,5 @@ case "${1:-status}" in
             say "Break reminders paused" "For $(( PAUSE / 60 )) minutes. Mod + , turns them back on."
         fi ;;
     status) status ;;
-    *) echo "usage: onehand-breaks daemon|pause|now|status" >&2; exit 2 ;;
+    *) echo "usage: gnc-breaks daemon|pause|now|status" >&2; exit 2 ;;
 esac

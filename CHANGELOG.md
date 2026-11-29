@@ -3,6 +3,11 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-29 (branch `shell-toggle`)
+- **Commands renamed `onehand-*` -> `gnc-*`** (`gnc-shell`, `gnc-version`,
+  `gnc-monitors`, `gnc-snapshots`, `gnc-dojo`, …, and `gnc-greeter`). The
+  update points greetd, the Welcome unit, desktop files and your niri / Mango /
+  fish configs at the new names, then removes the old commands. Services and
+  config files keep their names (`onehand-rules.kdl`, `onehand-ydotoold`, …).
 - **Fix:** `update/update.sh` stopped with "cannot stat …/files/login/onehand-greeter":
   the update package didn't include `files/login`. It does now, and a new
   check makes sure the package holds every file `update.sh` installs.

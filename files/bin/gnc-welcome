@@ -1,13 +1,13 @@
 #!/bin/bash
-# onehand-welcome: the friendly start of One-Handed Fedora Remix.
+# gnc-welcome: the friendly start of One-Handed Fedora Remix.
 #
 #   On the live USB: install to disk, connect to Wi-Fi, learn the keys.
 #   After installing: a one-time checklist (apps, dictation, browser keys,
 #   screens, updates). Open it again any time from the launcher: "Welcome".
 #
-#   onehand-welcome            show the menu in this terminal
-#   onehand-welcome --launch   open it in its own window (used at login)
-#   onehand-welcome install    go straight to installing (live USB)
+#   gnc-welcome            show the menu in this terminal
+#   gnc-welcome --launch   open it in its own window (used at login)
+#   gnc-welcome install    go straight to installing (live USB)
 
 set -uo pipefail
 SELF="$(readlink -f "$0")"
@@ -43,7 +43,7 @@ YEL=$'\e[38;5;221m'; SEL=$'\e[1;38;5;16;48;5;75m'
 banner() {
     clear
     printf '\n  %s%sOne-Handed%s %sFedora Remix%s   %sright hand only · %s%s\n' "$B" "$BLUE" "$OFF" "$B" "$OFF" "$DIM" \
-        "$(onehand-version --short 2>/dev/null || echo '?')" "$OFF"
+        "$(gnc-version --short 2>/dev/null || echo '?')" "$OFF"
     printf '  %s──────────────────────────────────────────────────────────%s\n\n' "$DIM" "$OFF"
 }
 pause() { printf '\n  %sPress Enter to go back%s ' "$DIM" "$OFF"; read -rs _; }
@@ -225,10 +225,10 @@ page_screens() {
     say "  Mod + End  send this window there (a meeting, a video) and back"
     say "  Mod + q    put it to sleep / wake it"
     say ""
-    if command -v onehand-monitors >/dev/null; then
-        onehand-monitors && say "" "${GREEN}✓${OFF} Screens set up." \
+    if command -v gnc-monitors >/dev/null; then
+        gnc-monitors && say "" "${GREEN}✓${OFF} Screens set up." \
             || say "" "${YEL}Couldn't read the screens (is niri running?).${OFF}"
-        say "" "Plug in a screen later? Run: onehand-monitors"
+        say "" "Plug in a screen later? Run: gnc-monitors"
     fi
     done_mark screens
     pause
@@ -238,10 +238,10 @@ page_updates() {
     banner
     say "${B}Updates${OFF}" ""
     say "${B}The kit${OFF} (keys, niri setup, tools):"
-    onehand-version 2>/dev/null | sed 's/^/  /' || say "  (onehand-version isn't installed yet)"
+    gnc-version 2>/dev/null | sed 's/^/  /' || say "  (gnc-version isn't installed yet)"
     say "" "${B}The system${OFF} (Fedora packages and apps):"
     say "A snapshot is taken before and after, so an update can be undone"
-    say "(onehand-snapshots list / undo)." ""
+    say "(gnc-snapshots list / undo)." ""
     sudo dnf --setopt=skip_if_unavailable=True upgrade --refresh -y && flatpak update -y --noninteractive \
         && { done_mark updates; say "" "${GREEN}✓ Up to date.${OFF}"; } \
         || say "" "${YEL}Some updates didn't finish; try again later.${OFF}"
@@ -251,13 +251,13 @@ page_updates() {
 page_kbcheck() {
     banner
     say "${B}Right-handed Dvorak everywhere${OFF}" ""
-    if onehand-keyboard-check; then
+    if gnc-keyboard-check; then
         done_mark kbcheck
     else
         echo
         printf '  %sPress Enter to fix it (asks for your password), Esc to go back%s ' "$DIM" "$OFF"
         local k; IFS= read -rsn1 k
-        if [[ "$k" != $'\e' ]]; then echo; onehand-keyboard-check --fix && done_mark kbcheck; fi
+        if [[ "$k" != $'\e' ]]; then echo; gnc-keyboard-check --fix && done_mark kbcheck; fi
     fi
     pause
 }
@@ -268,7 +268,7 @@ page_help() {
     say "Enter: the niri tutorial (PDF) · Esc: back."
     local k; read -rsn1 k || true
     case "$k" in
-        d|D) spawn foot --title="niri dojo" onehand-dojo ;;
+        d|D) spawn foot --title="niri dojo" gnc-dojo ;;
         $'\e') ;;
         *)   [[ -f "$HOME/Documents/niri-tutorial.pdf" ]] && spawn xdg-open "$HOME/Documents/niri-tutorial.pdf" ;;
     esac

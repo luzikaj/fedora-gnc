@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write docs/commands.md: every command the kit installs (files/bin/onehand-*
+"""Write docs/commands.md: every command the kit installs (files/bin/gnc-*
 and the files/*/install-* helpers), from each script's own header comment,
 with its keys (from the niri config) and the doc page that covers it.
 
@@ -16,45 +16,45 @@ NIRI = (ROOT / "files/niri/config.kdl").read_text()
 
 # The doc page that explains each command in context.
 DOC = {
-    "onehand-breaks": "niri.md#break-reminders",
-    "onehand-dojo": "dojo.md", "onehand-dojo-solo": "dojo.md",
-    "onehand-keyboard-check": "keyboard.md",
-    "onehand-monitors": "niri.md", "onehand-second-screen": "niri.md",
-    "onehand-snapshots": "snapshots.md",
-    "onehand-version": "../BUILDING.md",
-    "onehand-welcome": "welcome.md",
-    "onehand-windows": "niri.md#finding-a-window",
+    "gnc-breaks": "niri.md#break-reminders",
+    "gnc-dojo": "dojo.md", "gnc-dojo-solo": "dojo.md",
+    "gnc-keyboard-check": "keyboard.md",
+    "gnc-monitors": "niri.md", "gnc-second-screen": "niri.md",
+    "gnc-snapshots": "snapshots.md",
+    "gnc-version": "../BUILDING.md",
+    "gnc-welcome": "welcome.md",
+    "gnc-windows": "niri.md#finding-a-window",
     "install-lfk": "lfk.md",
 }
 # What needs root (sudo), and when.
 ROOT_NOTE = {
-    "onehand-keyboard-check": "`--fix` asks for sudo; `--firstboot` runs as root (service)",
-    "onehand-snapshots": "`setup`, `undo` (sudo); `list` / `files` work as you (wheel group)",
+    "gnc-keyboard-check": "`--fix` asks for sudo; `--firstboot` runs as root (service)",
+    "gnc-snapshots": "`setup`, `undo` (sudo); `list` / `files` work as you (wheel group)",
     "install-jetbrains-toolbox": "yes (run with sudo)",
     "install-lfk": "yes (run with sudo)",
 }
 # Started by themselves (not by you).
 AUTO = {
-    "onehand-breaks": "`daemon` at every niri / Mango login",
-    "onehand-monitors": "`--login` at every niri login",
-    "onehand-version": "`--notify` once a day after login",
-    "onehand-keyboard-check": "`--firstboot` once after installing (onehand-keyboard-firstboot.service)",
-    "onehand-snapshots": "`setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf",
-    "onehand-welcome": "on the live USB and at the first login",
+    "gnc-breaks": "`daemon` at every niri / Mango login",
+    "gnc-monitors": "`--login` at every niri login",
+    "gnc-version": "`--notify` once a day after login",
+    "gnc-keyboard-check": "`--firstboot` once after installing (onehand-keyboard-firstboot.service)",
+    "gnc-snapshots": "`setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf",
+    "gnc-welcome": "on the live USB and at the first login",
 }
 # One line for the table (the full help is in each section).
 SUMMARY = {
-    "onehand-breaks": "break reminders for the working hand; pause, status, a break now",
-    "onehand-dojo": "hands-on niri lessons, checked live (two screens; one-screen course by itself)",
-    "onehand-dojo-solo": "the one-screen (laptop) niri lessons",
-    "onehand-keyboard-check": "is right-handed Dvorak set everywhere? `--fix` repairs it",
-    "onehand-monitors": "screen layout for niri (main / second screen, workspaces)",
-    "onehand-second-screen": "send a window to the second screen and back; sleep / wake it",
-    "onehand-snapshots": "Btrfs snapshots: list, undo an update, get back a file",
-    "onehand-terminal": "Ghostty, or foot when Ghostty can't start (VMs)",
-    "onehand-version": "installed kit version; is a newer one available?",
-    "onehand-welcome": "the Welcome window: install, first steps, keys, updates",
-    "onehand-windows": "find any open window by typing, jump to it",
+    "gnc-breaks": "break reminders for the working hand; pause, status, a break now",
+    "gnc-dojo": "hands-on niri lessons, checked live (two screens; one-screen course by itself)",
+    "gnc-dojo-solo": "the one-screen (laptop) niri lessons",
+    "gnc-keyboard-check": "is right-handed Dvorak set everywhere? `--fix` repairs it",
+    "gnc-monitors": "screen layout for niri (main / second screen, workspaces)",
+    "gnc-second-screen": "send a window to the second screen and back; sleep / wake it",
+    "gnc-snapshots": "Btrfs snapshots: list, undo an update, get back a file",
+    "gnc-terminal": "Ghostty, or foot when Ghostty can't start (VMs)",
+    "gnc-version": "installed kit version; is a newer one available?",
+    "gnc-welcome": "the Welcome window: install, first steps, keys, updates",
+    "gnc-windows": "find any open window by typing, jump to it",
     "install-jetbrains-toolbox": "install / update JetBrains Toolbox (checksum-verified)",
     "install-lfk": "install / update lfk (checksum-verified)",
 }
@@ -102,10 +102,10 @@ def summary(name, head):
 
 
 def build():
-    scripts = sorted((ROOT / "files/bin").glob("onehand-*")) + sorted((ROOT / "files").glob("*/install-*"))
+    scripts = sorted((ROOT / "files/bin").glob("gnc-*")) + sorted((ROOT / "files").glob("*/install-*"))
     p = ["# Commands",
          "",
-         "Every command One-Handed Fedora Remix adds. The `onehand-*` commands are in",
+         "Every command One-Handed Fedora Remix adds. The `gnc-*` commands are in",
          "`/usr/local/bin`, so they work in any terminal; the `install-*` helpers stay in",
          "the kit's folder. Each section below is the command's own help text (the",
          "comment at the top of the script). **Generated** by `tools/list-commands.py`;",

@@ -150,7 +150,7 @@ footer .sep {{ color:#4b5d78; margin:0 8px; }}
 </div>
 <footer>
   <div><b>First time</b> Speech Note: download a Polish model<span class="sep">·</span>Welcome window: Mod + ' → <code>Welcome</code></div>
-  <div><b>If stuck</b> <kbd>Bksp</kbd><kbd>Esc</kbd><kbd>Enter</kbd> together stops keyd<span class="sep">·</span>new screen? run <code>onehand-monitors</code></div>
+  <div><b>If stuck</b> <kbd>Bksp</kbd><kbd>Esc</kbd><kbd>Enter</kbd> together stops keyd<span class="sep">·</span>new screen? run <code>gnc-monitors</code></div>
   <div><b>fish</b> <code>v</code> nvim <code>g</code> git <code>lg</code> lazygit<span class="sep">·</span><code>zi</code> pick a folder<span class="sep">·</span><kbd>Alt</kbd><kbd>c</kbd> cd</div>
 </footer>
 </body></html>"""

@@ -1,6 +1,6 @@
 // shell: noctalia
 // Noctalia for niri: autostart, its overview backdrop and its keys.
-// Active copy: ~/.config/niri/shell.kdl (switch with: onehand-shell dux).
+// Active copy: ~/.config/niri/shell.kdl (switch with: gnc-shell dux).
 
 spawn-at-startup "noctalia"
 

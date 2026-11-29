@@ -1,25 +1,25 @@
 #!/bin/bash
-# onehand-second-screen: send windows to the second screen; wake / sleep it.
+# gnc-second-screen: send windows to the second screen; wake / sleep it.
 #
-#   onehand-second-screen send     (Mod + End) send the focused window to the
+#   gnc-second-screen send     (Mod + End) send the focused window to the
 #                                  other screen. From the main screen: wakes
 #                                  the second screen, moves the window there
 #                                  and keeps you working on the main screen.
 #                                  From the second screen: brings the window
 #                                  back (with ONEHAND_SECOND_SCREEN=on-demand,
 #                                  the second screen then sleeps once empty).
-#   onehand-second-screen toggle   (Mod + q) wake the second screen, or put it
+#   gnc-second-screen toggle   (Mod + q) wake the second screen, or put it
 #                                  to sleep (its windows move to the main one)
-#   onehand-second-screen on | off | status
+#   gnc-second-screen on | off | status
 #
-# Which screen is which comes from onehand-monitors (run at every login).
+# Which screen is which comes from gnc-monitors (run at every login).
 
 set -uo pipefail
 state="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/onehand-screens"
 MAIN="" SECOND=""
 load() { [[ -r "$state" ]] && . "$state"; }
 load
-if [[ -z "$SECOND" ]]; then onehand-monitors >/dev/null 2>&1; load; fi
+if [[ -z "$SECOND" ]]; then gnc-monitors >/dev/null 2>&1; load; fi
 
 say() {
     if command -v notify-send >/dev/null; then notify-send -a Screens -t 2500 "$1" "${2:-}" 2>/dev/null || true
@@ -70,5 +70,5 @@ case "${1:-toggle}" in
         if is_on; then echo "second screen ($SECOND): on, $(windows_on_second) window(s)"
         else echo "second screen ($SECOND): asleep"; fi
         ;;
-    *) echo "usage: onehand-second-screen send|toggle|on|off|status" >&2; exit 2 ;;
+    *) echo "usage: gnc-second-screen send|toggle|on|off|status" >&2; exit 2 ;;
 esac

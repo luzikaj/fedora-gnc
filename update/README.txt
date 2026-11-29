@@ -14,7 +14,7 @@ Adds to your running one-handed Fedora + niri setup:
   - Helium browser removed
   - sticky keys forget a tap after 1 second (no stray capitals)
   - Mod + Enter opens foot when Ghostty can't start
-  - onehand-keyboard-check: is right-handed Dvorak set everywhere? (--fix)
+  - gnc-keyboard-check: is right-handed Dvorak set everywhere? (--fix)
   - shortcut guides in ~/Documents/OneHanded-Fedora-Remix-docs/
 
 Run (as your normal user):

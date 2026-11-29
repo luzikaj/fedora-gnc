@@ -4,7 +4,7 @@
 #
 # Installs your apps, and your one-handed setup from the files/ folder next to
 # this script: right-handed Dvorak + Polish letters, keyd (hold Right Alt = Mod,
-# tap Right Alt = Polish letter), niri + Dux Shell or Noctalia (onehand-shell), Zed, LazyVim, k9s, wallpapers.
+# tap Right Alt = Polish letter), niri + Dux Shell or Noctalia (gnc-shell), Zed, LazyVim, k9s, wallpapers.
 #
 # Usage:
 #   chmod +x fedora-setup.sh
@@ -61,7 +61,7 @@ DNF_PACKAGES=(
     geany       # Geany: light GTK IDE (tabs, symbols, build/run on F8 F9 F5); Alt keys moved to Ctrl
     # niri desktop
     niri                # compositor (25.11+ comes from duxlabs/dux-repo)
-    noctalia            # Noctalia shell, the alternative to Dux (onehand-shell noctalia)
+    noctalia            # Noctalia shell, the alternative to Dux (gnc-shell noctalia)
     xwayland-satellite  # lets X11-only apps run under niri
     greetd tuigreet     # text login screen that starts niri
     xdg-desktop-portal-gnome xdg-desktop-portal-gtk   # screen sharing, file pickers
@@ -80,7 +80,7 @@ DNF_PACKAGES=(
     virt-manager virt-install virt-viewer qemu-kvm
     libvirt-daemon-kvm libvirt-daemon-config-network edk2-ovmf swtpm
     # Everyday safety
-    swayidle            # idle detection for the break reminders (onehand-breaks)
+    swayidle            # idle detection for the break reminders (gnc-breaks)
     snapper libdnf5-plugin-actions   # Btrfs snapshots before/after every dnf change
     # Mango (second session): screen sharing for wlroots compositors + its picker
     xdg-desktop-portal-wlr slurp
@@ -135,7 +135,7 @@ COPR_REPOS=(
 # Zed from Flathub may read its config from its own folder (~/.var/app/...),
 # so the Zed files go to both places.
 # Desktop shell for new users: dux or noctalia. Each user switches with
-# `onehand-shell dux|noctalia` (copies shell-<name>.kdl / .conf to shell.kdl / .conf).
+# `gnc-shell dux|noctalia` (copies shell-<name>.kdl / .conf to shell.kdl / .conf).
 DEFAULT_SHELL="${DEFAULT_SHELL:-dux}"
 
 USER_FILES=(
@@ -186,35 +186,35 @@ SYSTEM_FILES=(
     "wallpapers/niri-helix-cheatsheet-1920x1080.png|/usr/share/backgrounds/onehand/cheatsheet.png"
     # Noctalia defaults: dark theme, the kit wallpaper (Settings / ~/.config win)
     "noctalia/10-onehand.toml|/etc/xdg/noctalia/10-onehand.toml"
-    "bin/onehand-monitors|/usr/local/bin/onehand-monitors"
-    "bin/onehand-second-screen|/usr/local/bin/onehand-second-screen"
+    "bin/gnc-monitors|/usr/local/bin/gnc-monitors"
+    "bin/gnc-second-screen|/usr/local/bin/gnc-second-screen"
     # Mod + . : find any window by typing; Mod + , : pause the break reminders
-    "bin/onehand-windows|/usr/local/bin/onehand-windows"
-    "bin/onehand-shell|/usr/local/bin/onehand-shell"
-    "login/onehand-greeter|/usr/local/bin/onehand-greeter"
+    "bin/gnc-windows|/usr/local/bin/gnc-windows"
+    "bin/gnc-shell|/usr/local/bin/gnc-shell"
+    "login/gnc-greeter|/usr/local/bin/gnc-greeter"
     "login/noctalia-greeter.toml|/etc/onehand/noctalia-greeter.toml"
     # Which kit version is installed, and is there a newer one?
-    "bin/onehand-version|/usr/local/bin/onehand-version"
+    "bin/gnc-version|/usr/local/bin/gnc-version"
     # niri Dojo: live-checked niri lessons (two screens / one screen)
-    "bin/onehand-dojo|/usr/local/bin/onehand-dojo"
-    "bin/onehand-dojo-solo|/usr/local/bin/onehand-dojo-solo"
+    "bin/gnc-dojo|/usr/local/bin/gnc-dojo"
+    "bin/gnc-dojo-solo|/usr/local/bin/gnc-dojo-solo"
     "dojo/onehand-dojo.desktop|/usr/share/applications/onehand-dojo.desktop"
-    "bin/onehand-breaks|/usr/local/bin/onehand-breaks"
+    "bin/gnc-breaks|/usr/local/bin/gnc-breaks"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
-    "bin/onehand-snapshots|/usr/local/bin/onehand-snapshots"
+    "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"
     "snapshots/onehand-snapshots.actions|/etc/dnf/libdnf5-plugins/actions.d/onehand-snapshots.actions"
     "snapshots/onehand-snapshots-setup.service|/etc/systemd/system/onehand-snapshots-setup.service"
     # First boot after installing: put Dvorak back on the console / login screen
     # (the installer writes its own keyboard choice)
     "keyboard/onehand-keyboard-firstboot.service|/etc/systemd/system/onehand-keyboard-firstboot.service"
     # Mod+Enter: Ghostty, or foot when Ghostty can't start (VMs without 3D)
-    "bin/onehand-terminal|/usr/local/bin/onehand-terminal"
+    "bin/gnc-terminal|/usr/local/bin/gnc-terminal"
     # Checks right-handed Dvorak everywhere (console, login, disk unlock, desktop)
-    "bin/onehand-keyboard-check|/usr/local/bin/onehand-keyboard-check"
+    "bin/gnc-keyboard-check|/usr/local/bin/gnc-keyboard-check"
     # Administrators manage VMs without a password prompt (polkit)
     "virt/50-onehand-libvirt.rules|/etc/polkit-1/rules.d/50-onehand-libvirt.rules"
     # Welcome window: install from the live USB, then a first-login checklist
-    "bin/onehand-welcome|/usr/local/bin/onehand-welcome"
+    "bin/gnc-welcome|/usr/local/bin/gnc-welcome"
     "welcome/onehanded-welcome.desktop|/usr/share/applications/onehanded-welcome.desktop"
     # One-Handed Fedora Remix logo (os-release LOGO=onehanded-remix-logo)
     "branding/onehanded-remix-logo.svg|/usr/share/icons/hicolor/scalable/apps/onehanded-remix-logo.svg"
@@ -412,8 +412,8 @@ preflight() {
 # Folder holding files/ (works through a symlink, as in the spin's fedora-setup).
 KIT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 FILES_DIR="${KIT_DIR}/files"
-# The kit version, written to /etc/onehand/version (see onehand-version).
-KIT_VERSION_LINES="$(bash "${FILES_DIR}/bin/onehand-version" --of "$KIT_DIR" 2>/dev/null || echo VERSION=unknown)"
+# The kit version, written to /etc/onehand/version (see gnc-version).
+KIT_VERSION_LINES="$(bash "${FILES_DIR}/bin/gnc-version" --of "$KIT_DIR" 2>/dev/null || echo VERSION=unknown)"
 KIT_SOURCE="${KIT_SOURCE:-setup}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
@@ -484,7 +484,7 @@ user_setup_commands() {   # user_setup_commands HOME
 # niri's config.kdl includes these Dux-managed files and refuses to load if one
 # is missing; Dux fills them in on its first start.
 mkdir -p "$1/.config/niri/dms" "$1/Pictures/Screenshots"
-# The active shell: a copy of shell-<name>.kdl / .conf (onehand-shell switches it).
+# The active shell: a copy of shell-<name>.kdl / .conf (gnc-shell switches it).
 [ -e "$1/.config/niri/shell.kdl" ] || cp "$1/.config/niri/shell-${DEFAULT_SHELL}.kdl" "$1/.config/niri/shell.kdl"
 [ -e "$1/.config/mango/shell.conf" ] || cp "$1/.config/mango/shell-${DEFAULT_SHELL}.conf" "$1/.config/mango/shell.conf"
 for f in colors layout alttab binds; do
@@ -512,7 +512,7 @@ if [ "\$login" != none ] && command -v tuigreet >/dev/null 2>&1; then
     greeter="tuigreet --time --remember --remember-session --asterisks --sessions /usr/share/wayland-sessions --cmd niri-session"
     if [ "${LOGIN_SCREEN}" = noctalia ] && command -v noctalia-greeter-session >/dev/null 2>&1; then
         # Noctalia login screen (text login if it can't start): its state and settings
-        greeter=/usr/local/bin/onehand-greeter
+        greeter=/usr/local/bin/gnc-greeter
         echo "d /var/lib/noctalia-greeter 0750 greetd greetd -" > /etc/tmpfiles.d/noctalia-greeter.conf
         echo "d /var/log/noctalia-greeter 0750 greetd greetd -" >> /etc/tmpfiles.d/noctalia-greeter.conf
         systemd-tmpfiles --create noctalia-greeter.conf 2>/dev/null || mkdir -p /var/lib/noctalia-greeter /var/log/noctalia-greeter
@@ -575,7 +575,7 @@ systemctl --global enable onehand-wallpaper.service
 # Welcome window: opens at login until you tick "All done" (and on the live USB).
 mkdir -p /etc/onehand
 printf '%s\n' ${FLATPAKS[*]} > /etc/onehand/flatpaks
-# The kit version (onehand-version shows it and checks for a newer one).
+# The kit version (gnc-version shows it and checks for a newer one).
 cat > /etc/onehand/version <<'ONEHAND_VERSION'
 ${KIT_VERSION_LINES:-VERSION=unknown}
 SOURCE=${KIT_SOURCE:-setup}
@@ -590,7 +590,7 @@ ConditionPathExists=!%h/.local/state/onehand/welcome-done
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/onehand-welcome --launch
+ExecStart=/usr/local/bin/gnc-welcome --launch
 
 [Install]
 WantedBy=niri.service
@@ -1020,7 +1020,7 @@ main() {
         warn "Details in ${LOG_FILE}"
         exit 1
     fi
-    ok "All done. Reboot, then log in: niri starts with ${DEFAULT_SHELL} (switch: onehand-shell dux|noctalia)."
+    ok "All done. Reboot, then log in: niri starts with ${DEFAULT_SHELL} (switch: gnc-shell dux|noctalia)."
     info "Mod = hold Right Alt (or Win). Tap Right Alt, then a letter, for ą ć ę ł ń ó ś ż ź."
     info "Mod + Insert lists every shortcut; tutorial: ~/Documents/niri-tutorial.pdf"
 }

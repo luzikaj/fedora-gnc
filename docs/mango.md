@@ -4,7 +4,7 @@
 niri. Its **scroller** layout works like niri (windows on a strip that slides
 left and right), and on any workspace it can switch to classic **tiling**,
 **monocle** (one window at a time) or **dwindle** (spiral splits) with one key.
-The desktop shell (Dux or Noctalia, whichever `onehand-shell` picked) runs on
+The desktop shell (Dux or Noctalia, whichever `gnc-shell` picked) runs on
 it too, so the bar, launcher, notifications, lock screen,
 power menu, clipboard and screenshots are the same as under niri.
 
@@ -64,7 +64,7 @@ These kit helpers talk to niri and don't work under Mango; Mango's own
 features stand in:
 
 - the window finder list (Mod + .): Mango's switcher on the same key;
-- the second screen's sleep / wake (Mod + q) and screen layout (onehand-monitors):
+- the second screen's sleep / wake (Mod + q) and screen layout (gnc-monitors):
   Mango arranges the screens by itself; Mod + Home / End still work;
 - the niri Dojo, and the Mod + z / Mod + p / Mod + Scroll Lock keys.
 

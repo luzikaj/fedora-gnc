@@ -44,13 +44,13 @@
 //
 // Needs niri 25.11+ (for `include`). The desktop shell (Dux or Noctalia) lives in
 // shell.kdl, a copy of shell-dux.kdl or shell-noctalia.kdl: switch with
-// `onehand-shell dux` / `onehand-shell noctalia`.
+// `gnc-shell dux` / `gnc-shell noctalia`.
 
 input {
     keyboard {
         xkb {
             // Custom layout from /etc/xkb/symbols/dvorak_r_pl (check it with
-            // `onehand-keyboard-check`):
+            // `gnc-keyboard-check`):
             // us(dvorak-r) + Polish letters on AltGr + Menu key as Super.
             layout "dvorak_r_pl"
         }
@@ -128,15 +128,15 @@ include "onehand-monitors.kdl"
 include "onehand-rules.kdl"
 
 // Work out the screens (ASUS main, BenQ second) at every login.
-spawn-at-startup "onehand-monitors" "--login"
+spawn-at-startup "gnc-monitors" "--login"
 // Break reminders: a micro break every 25 min of use, every third one long (Mod + , pauses).
-spawn-at-startup "onehand-breaks" "daemon"
-// Once a day after login: a notification if a newer kit exists (onehand-version).
-spawn-at-startup "onehand-version" "--notify"
+spawn-at-startup "gnc-breaks" "daemon"
+// Once a day after login: a notification if a newer kit exists (gnc-version).
+spawn-at-startup "gnc-version" "--notify"
 // Speech Note waits in the tray, so dictation starts instantly.
 spawn-sh-at-startup "flatpak info net.mkiol.SpeechNote >/dev/null 2>&1 && flatpak run net.mkiol.SpeechNote --start-in-tray"
 
-// ---- The desktop shell: Dux or Noctalia (onehand-shell dux|noctalia).
+// ---- The desktop shell: Dux or Noctalia (gnc-shell dux|noctalia).
 // shell.kdl comes AFTER the layout above (Dux's theme may set colors and gaps)
 // and BEFORE the binds below, so the one-handed binds win on any clash. It
 // holds the shell's autostart and its keys: Mod + ' [ ] Insert Delete PgDn F8
@@ -156,7 +156,7 @@ binds {
     // Floating windows sit above the columns; this jumps between the two.
     Mod+j hotkey-overlay-title="Focus: floating ↔ tiled [j]" { switch-focus-between-floating-and-tiling; }
     Mod+minus repeat=false hotkey-overlay-title="Overview [-]" { toggle-overview; }
-    Mod+Return repeat=false hotkey-overlay-title="Terminal [Enter]" { spawn "onehand-terminal"; }
+    Mod+Return repeat=false hotkey-overlay-title="Terminal [Enter]" { spawn "gnc-terminal"; }
 
     // ------------------------------------------------ audio: arrow keys
     // (focus already lives on e h t d, so the arrows do sound instead).
@@ -188,7 +188,7 @@ binds {
     Mod+g hotkey-overlay-title="Send column to workspace down [g]" { move-column-to-workspace-down; }
     // Every open window in one list, the last used first: type to find, Enter to jump.
     // Mod + . then Enter flips between your last two windows.
-    Mod+period repeat=false hotkey-overlay-title="Find a window [.]" { spawn "onehand-windows"; }
+    Mod+period repeat=false hotkey-overlay-title="Find a window [.]" { spawn "gnc-windows"; }
 
     // ------------------------------------------------ number row: size & panels
     Mod+l hotkey-overlay-title="Cycle column width [l]" { switch-preset-column-width; }
@@ -204,8 +204,8 @@ binds {
     // Second screen: Mod+End sends the window there (waking the screen if it's
     // asleep; you stay on the main screen), or from there brings it back.
     // Mod+q: put the second screen to sleep / wake it.
-    Mod+End  repeat=false hotkey-overlay-title="Send window to the other screen [End]" { spawn "onehand-second-screen" "send"; }
-    Mod+q    repeat=false hotkey-overlay-title="Second screen: sleep / wake [q]" { spawn "onehand-second-screen" "toggle"; }
+    Mod+End  repeat=false hotkey-overlay-title="Send window to the other screen [End]" { spawn "gnc-second-screen" "send"; }
+    Mod+q    repeat=false hotkey-overlay-title="Second screen: sleep / wake [q]" { spawn "gnc-second-screen" "toggle"; }
     Mod+z    repeat=false hotkey-overlay-title="Move workspace to other monitor [z]" { move-workspace-to-monitor-next; }
 
     // ------------------------------------------------ voice: Speech Note
@@ -219,7 +219,7 @@ binds {
     // Force-close for apps that ignore close (e.g. VLC). Needs: sudo dnf install jq
     // Deliberately on a far key so you can't hit it by accident.
     // Break reminders: pause for an hour (meetings, deadlines); press again to resume.
-    Mod+comma repeat=false hotkey-overlay-title="Pause break reminders [,]" { spawn "onehand-breaks" "pause"; }
+    Mod+comma repeat=false hotkey-overlay-title="Pause break reminders [,]" { spawn "gnc-breaks" "pause"; }
 
     Mod+Pause repeat=false hotkey-overlay-title="Force close app [Pause]" { spawn-sh "kill $(niri msg --json focused-window | jq -r .pid)"; }
 

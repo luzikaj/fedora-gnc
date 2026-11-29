@@ -1,5 +1,5 @@
 #!/bin/bash
-# onehand-shell: switch the desktop shell between Dux and Noctalia.
+# gnc-shell: switch the desktop shell between Dux and Noctalia.
 #
 # The shell gives you the bar, launcher, notifications, clipboard, lock screen,
 # power menu and wallpaper. Your keys stay the same with either one
@@ -8,10 +8,10 @@
 # ~/.config/niri/shell-<name>.kdl to shell.kdl and
 # ~/.config/mango/shell-<name>.conf to shell.conf.
 #
-#   onehand-shell              show which shell is active
-#   onehand-shell noctalia     use Noctalia from the next login
-#   onehand-shell dux          use Dux Shell from the next login
-#   onehand-shell dux --now    switch right away, without logging out
+#   gnc-shell              show which shell is active
+#   gnc-shell noctalia     use Noctalia from the next login
+#   gnc-shell dux          use Dux Shell from the next login
+#   gnc-shell dux --now    switch right away, without logging out
 
 set -uo pipefail
 
@@ -31,7 +31,7 @@ now=false; [[ ${2:-} == --now || ${1:-} == --now ]] && now=true
 [[ $want == --now ]] && want="${2:-}"
 
 case "$want" in
-    "") echo "Active shell: $(current)"; echo "Switch: onehand-shell dux | onehand-shell noctalia"; exit 0 ;;
+    "") echo "Active shell: $(current)"; echo "Switch: gnc-shell dux | gnc-shell noctalia"; exit 0 ;;
     -h|--help) usage; exit 0 ;;
     dux|noctalia) ;;
     *) echo "Unknown shell '$want': use dux or noctalia." >&2; exit 2 ;;
@@ -85,5 +85,5 @@ if $now && [[ -n ${WAYLAND_DISPLAY:-} ]]; then
     esac
     echo "Started $want. Under Mango, log out and back in for its keys."
 else
-    echo "Log out and back in (Mod + F8) to start it, or run: onehand-shell $want --now"
+    echo "Log out and back in (Mod + F8) to start it, or run: gnc-shell $want --now"
 fi

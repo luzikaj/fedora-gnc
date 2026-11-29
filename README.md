@@ -60,7 +60,7 @@ You always know where something is.
 ### 8. One layout, everywhere
 Right-handed Dvorak is set **everywhere** a keyboard is read: the desktop and
 all its apps, the installer, the text console, the login screen and the
-disk-unlock prompt at boot. `onehand-keyboard-check` checks all of them.
+disk-unlock prompt at boot. `gnc-keyboard-check` checks all of them.
 (Polish letters exist only on the desktop, so passwords use plain characters.)
 
 ### 9. Help is always one key away
@@ -93,7 +93,7 @@ records what changed and why.
 - The ISO build checks every repository and package before its long part starts.
 - Every step has a dry run.
 - Every dnf change takes a Btrfs snapshot before and after, and your home
-  folder one every hour: `onehand-snapshots undo` / `files` ([snapshots](docs/snapshots.md)).
+  folder one every hour: `gnc-snapshots undo` / `files` ([snapshots](docs/snapshots.md)).
 - keyd has an emergency stop: Backspace + Escape + Enter.
 
 ## Why niri
@@ -128,13 +128,13 @@ screens or one.
 **Easy to automate and safe to change.** The config is one text file with
 `include`s, so generated parts (window rules, the monitor layout) live in
 their own files. niri reloads it the moment it's saved, `niri validate`
-checks it, and `niri msg` lets scripts query and drive it: `onehand-monitors`
+checks it, and `niri msg` lets scripts query and drive it: `gnc-monitors`
 and the Welcome window are built on that.
 
 **A small core, the panels from a shell you choose.** niri does windows and
 input only. A desktop shell adds the bar, launcher, notifications and lock
 screen: **Dux Shell** or **Noctalia**, switched per user with
-`onehand-shell dux` / `onehand-shell noctalia` (same keys with both), without
+`gnc-shell dux` / `gnc-shell noctalia` (same keys with both), without
 a full desktop environment's background services and settings to work around.
 
 **Modern and maintained.** It's Wayland-native (X11 apps run through
@@ -153,7 +153,7 @@ but the ISO it builds includes proprietary apps (Chrome, Claude Code, Obsidian),
 so built ISOs aren't for redistribution.
 See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedora,
 [docs/packages.md](docs/packages.md) for every package it adds or removes, and
-[docs/commands.md](docs/commands.md) for every `onehand-*` command.
+[docs/commands.md](docs/commands.md) for every `gnc-*` command.
 
 ---
 
@@ -161,7 +161,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 
 | Area | What it includes |
 |---|---|
-| Desktop | **niri** + **Dux Shell** or **Noctalia** (bar, launcher, notifications, clipboard, lock screen, settings; `onehand-shell` switches); **Noctalia login screen** (greetd; falls back to the text login tuigreet when it can't start). Second session: **Mango** (scrolling + tiling, same keys and Dux Shell; login screen F3) |
+| Desktop | **niri** + **Dux Shell** or **Noctalia** (bar, launcher, notifications, clipboard, lock screen, settings; `gnc-shell` switches); **Noctalia login screen** (greetd; falls back to the text login tuigreet when it can't start). Second session: **Mango** (scrolling + tiling, same keys and Dux Shell; login screen F3) |
 | Keyboard | `dvorak_r_pl` layout; keyd: Mod, Polish letters, sticky Ctrl/Shift |
 | Screens | named workspaces `code` · `web` · `notes` · `vm` on the main screen; second screen shows the cheat sheet and takes windows on request (Mod + End) |
 | Voice | Speech Note dictation and read-aloud |
@@ -175,7 +175,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 
 **Shortcut guides, one per tool:** [`docs/`](docs/README.md).
 **Building the ISO, testing, installing and updating, step by step:** [BUILDING.md](BUILDING.md).
-**Learning it:** the **niri Dojo** (launcher: *niri Dojo*, or `onehand-dojo`: live lessons that watch niri and tick off each step; one-screen course on a laptop), [weekly cheat sheets (PDF)](docs/learn/cheat-sheets.pdf) and an [interactive key trainer](docs/learn/trainer.html); regenerate both from `tools/learn/drills.json` with `tools/learn/build.py`.
+**Learning it:** the **niri Dojo** (launcher: *niri Dojo*, or `gnc-dojo`: live lessons that watch niri and tick off each step; one-screen course on a laptop), [weekly cheat sheets (PDF)](docs/learn/cheat-sheets.pdf) and an [interactive key trainer](docs/learn/trainer.html); regenerate both from `tools/learn/drills.json` with `tools/learn/build.py`.
 
 ### Key summary
 
@@ -217,7 +217,7 @@ LazyVim's own help: press Space and wait; the menu lists everything.
    model (and a voice for reading aloud). Setting "Listening mode" to *One
    sentence* makes dictation stop by itself after a pause.
 2. **Monitors:** nothing to do. If you plug in a screen later, run
-   `onehand-monitors`. If the names don't match (it looks for "ASUS" and
+   `gnc-monitors`. If the names don't match (it looks for "ASUS" and
    "BenQ"), the bigger screen is taken as the main one.
 
 ## Folder contents
@@ -225,7 +225,7 @@ LazyVim's own help: press Space and wait; the menu lists everything.
 | Path | What it is |
 |---|---|
 | `fedora-setup.sh` | Sets up a machine. **All lists live at its top.** |
-| `files/` | Your configs: `niri/` (config, window rules, monitors), `xkb/`, `keyd/`, `zed/`, `nvim/` (LazyVim), `ghostty/`, `fish/`, `k9s/`, `lfk/`, `yazi/`, `helix/`, `geany/`, `bin/onehand-monitors`, `branding/` (logo), wallpapers, tutorial. |
+| `files/` | Your configs: `niri/` (config, window rules, monitors), `xkb/`, `keyd/`, `zed/`, `nvim/` (LazyVim), `ghostty/`, `fish/`, `k9s/`, `lfk/`, `yazi/`, `helix/`, `geany/`, `bin/gnc-monitors`, `branding/` (logo), wallpapers, tutorial. |
 | `build-spin.sh` | Builds the live ISO. |
 | `niri-spin-base.ks` | Live-system basics for the ISO: language, time zone, installer. |
 | `branding.ks` | The spin's name, "One-Handed Fedora Remix", and logo for the system and the installer. Change the name with `PRODUCT="..." ./build-spin.sh`. |
@@ -284,12 +284,12 @@ apps that may not be redistributed (see [License](#license)).
 ## When something goes wrong
 
 - `niri validate`: check the niri config (needs niri 25.11+, from Dux's repo)
-- `onehand-keyboard-check`: is right-handed Dvorak set everywhere (desktop,
+- `gnc-keyboard-check`: is right-handed Dvorak set everywhere (desktop,
   console, login, disk unlock); `--fix` repairs it
 - `systemctl status keyd`: is the Right Alt / sticky-key remapping running
 - `systemctl status onehand-ydotoold`: dictation can't type into windows
 - `journalctl --user -b -u niri`: niri and shell (Dux / Noctalia) errors
-- `onehand-shell`: which shell is active; `onehand-shell noctalia` / `dux` switches
+- `gnc-shell`: which shell is active; `gnc-shell noctalia` / `dux` switches
 - Login screen trouble: `/var/log/noctalia-greeter/greeter.log`; `sudo touch /etc/onehand/text-login` makes it always the text login
 - **"No Fedora NN repository at …"** (ISO build): a COPR isn't built for that
   release yet. Build with `RELEASE=` one lower.
@@ -312,7 +312,7 @@ git add -A && git commit -m "keyd: forget sticky taps after 1 s"
 git push
 
 # on your PC (already set up):
-onehand-version                        # installed kit version; is there a newer one?
+gnc-version                        # installed kit version; is there a newer one?
 git pull && update/update.sh
 # new ISO, on a Fedora machine of the release you want:
 ./build-spin.sh --generate-only && ./build-spin.sh

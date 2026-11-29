@@ -287,13 +287,13 @@ Remove the test VM afterwards with `virsh undefine remix-test --nvram --remove-a
 No reinstall needed. First see whether it's needed:
 
 ```
-onehand-version          # installed kit version, and what's new since
+gnc-version          # installed kit version, and what's new since
 ```
 
 It prints the installed version (commit date + hash, e.g. `2026.11.24+719d097`)
 and checks for a newer kit, in your clone of the repo (`git fetch`) or on
 GitHub through `gh` if you're logged in. Once a day after login a notification
-also says when a newer kit exists. `onehand-version --check` exits 0 (up to
+also says when a newer kit exists. `gnc-version --check` exits 0 (up to
 date), 10 (newer kit) or 2 (can't tell), for scripts.
 
 Then, from the repository, on the machine to update:
@@ -308,7 +308,7 @@ update/update.sh
 package on its own works too: `tar xzf onehand-update-*.tar.gz` and
 `onehand-update/update.sh`.) It shows "old -> new" version at the start and
 records the new one in `/etc/onehand/version`, with the clone's path, so the
-next `onehand-version` knows where to look.
+next `gnc-version` knows where to look.
 
 Then log out and in. Replaced files are kept as `.bak.<date>`, and a niri
 config that doesn't validate is rolled back. It also renames the system to
@@ -345,7 +345,7 @@ login screen (GDM, SDDM) is kept: choose **niri** there.
 | **Ghostty doesn't start** | No GPU (VMs). Mod + Enter falls back to foot. |
 | **Typed text comes out with stray capitals** | A sticky Shift tap was still active; it's forgotten after 1 s. Wait a moment, or press Backspace and retype. |
 | **ISO doesn't boot / hash differs** | The copy was incomplete. Copy again, compare `sha256sum` / `Get-FileHash`, write with DD mode. |
-| **Keyboard is QWERTY** on the console or login screen | `onehand-keyboard-check --fix` |
+| **Keyboard is QWERTY** on the console or login screen | `gnc-keyboard-check --fix` |
 
 ---
 
@@ -356,5 +356,5 @@ login screen (GDM, SDDM) is kept: choose **niri** there.
 3. [ ] `./build-spin.sh` ends with `Done: …iso`.
 4. [ ] Checksum noted; tag pushed (`iso-<release>-<date>`).
 5. [ ] Live session boots, Welcome window opens, the installer starts.
-6. [ ] Installed system: login, niri, Welcome checklist, `onehand-keyboard-check` all ✓.
+6. [ ] Installed system: login, niri, Welcome checklist, `gnc-keyboard-check` all ✓.
 7. [ ] Set-up machines updated with `tools/make-update-package.sh`.
