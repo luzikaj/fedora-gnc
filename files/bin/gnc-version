@@ -1,12 +1,12 @@
 #!/bin/bash
-# onehand-version: which version of the One-Handed Fedora Remix kit this
+# gnc-version: which version of the One-Handed Fedora Remix kit this
 # system has, and whether a newer one exists.
 #
-#   onehand-version            installed version, and what's new since (if it can check)
-#   onehand-version --short    just the installed version
-#   onehand-version --check    quiet: exit 0 up to date, 10 newer kit available, 2 can't tell
-#   onehand-version --notify   (at login) a notification when a newer kit exists; once a day
-#   onehand-version --of DIR   the version of a kit folder (used by the build scripts)
+#   gnc-version            installed version, and what's new since (if it can check)
+#   gnc-version --short    just the installed version
+#   gnc-version --check    quiet: exit 0 up to date, 10 newer kit available, 2 can't tell
+#   gnc-version --notify   (at login) a notification when a newer kit exists; once a day
+#   gnc-version --of DIR   the version of a kit folder (used by the build scripts)
 #
 # The version is the date and short hash of the kit's Git commit, for example
 # 2026.11.24+719d097 ("-modified" when built from a copy with local changes).
@@ -110,7 +110,7 @@ case "${1:-}" in
             notify-send -a "One-Handed Fedora Remix" -i system-software-update \
                 "Kit update available: $NEW change(s)" \
                 "$(head -3 <<<"$LOG")
-Run: onehand-version   (then git pull && update/update.sh)" 2>/dev/null || true
+Run: gnc-version   (then git pull && update/update.sh)" 2>/dev/null || true
         fi
         exit 0 ;;
     ""|--status) ;;

@@ -63,7 +63,7 @@ These kit helpers talk to niri and don't work under Mango; Mango's own
 features stand in:
 
 - the window finder list (Mod + .): Mango's switcher on the same key;
-- the second screen's sleep / wake (Mod + q) and screen layout (onehand-monitors):
+- the second screen's sleep / wake (Mod + q) and screen layout (gnc-monitors):
   Mango arranges the screens by itself; Mod + Home / End still work;
 - the niri Dojo, and the Mod + z / Mod + p / Mod + Scroll Lock keys.
 

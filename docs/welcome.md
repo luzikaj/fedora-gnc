@@ -38,11 +38,11 @@ Each step gets a ✓ when done:
 | Network and Wi-Fi | `nmtui` |
 | Apps from Flathub | shows which apps are installed and installs the missing ones |
 | Dictation | opens Speech Note with the steps to download the Polish model |
-| Screens | sets up the two monitors now (`onehand-monitors`) |
+| Screens | sets up the two monitors now (`gnc-monitors`) |
 | The one-handed keys, the niri tutorial and Dojo | the key summary; then `d` starts the niri Dojo ([dojo.md](dojo.md)), Enter opens the niri tutorial PDF |
-| Check right-handed Dvorak everywhere | runs `onehand-keyboard-check`; Enter fixes what's wrong |
+| Check right-handed Dvorak everywhere | runs `gnc-keyboard-check`; Enter fixes what's wrong |
 | Check for updates | `dnf upgrade` and `flatpak update` |
 | All done | stops it opening at login |
 
 The window uses the foot terminal, so it also works in virtual machines
-without 3D graphics. Its script is `/usr/local/bin/onehand-welcome`.
+without 3D graphics. Its script is `/usr/local/bin/gnc-welcome`.

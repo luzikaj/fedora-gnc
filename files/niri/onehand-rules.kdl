@@ -1,7 +1,7 @@
 // onehand-rules.kdl: where apps open and how (included from config.kdl).
 //
 // Workspaces "code", "web", "notes" and "vm" are declared in
-// onehand-monitors.kdl, which `onehand-monitors` writes at every login,
+// onehand-monitors.kdl, which `gnc-monitors` writes at every login,
 // all on the main screen (the second screen shows the cheat sheet; Mod + End sends windows there):
 //   code   -> Zed, Ghostty, JetBrains IDEs
 //   web    -> Brave, Brave Nightly, Chrome
@@ -90,7 +90,7 @@ window-rule {
 
 // ---- window list (Mod + .) and the long break: small floating boxes in the middle
 window-rule {
-    match app-id=r#"^onehand-windows$"#
+    match app-id=r#"^gnc-windows$"#
     open-floating true
     default-column-width { fixed 900; }
     default-window-height { fixed 420; }

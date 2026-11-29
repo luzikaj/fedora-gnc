@@ -9,7 +9,7 @@ Before=greetd.service display-manager.service getty@tty1.service systemd-user-se
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/onehand-keyboard-check --firstboot
+ExecStart=/usr/local/bin/gnc-keyboard-check --firstboot
 TimeoutStartSec=60
 
 [Install]

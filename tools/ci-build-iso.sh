@@ -68,7 +68,7 @@ echo "  /etc/shadow:   ${shadow_label:-none}"
 mkdir -p "$SRC/dist"
 mv "$iso" "$SRC/dist/"
 iso="$SRC/dist/$(basename "$iso")"
-bash "$SRC/files/bin/onehand-version" --of "$SRC" | sed -n 's/^VERSION=//p' > "$SRC/dist/version.txt"
+bash "$SRC/files/bin/gnc-version" --of "$SRC" | sed -n 's/^VERSION=//p' > "$SRC/dist/version.txt"
 (cd "$SRC/dist" && sha256sum "$(basename "$iso")" > SHA256SUMS)
 cp "$SRC/build/onehand-spin.ks" "$SRC/dist/" 2>/dev/null || true
 chmod -R a+rwX "$SRC/dist"

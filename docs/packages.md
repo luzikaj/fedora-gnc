@@ -8,7 +8,7 @@ update package brings existing machines the same tools. **Generated** from
 current).
 
 On a running system: `rpm -q <package>` shows the installed version,
-`flatpak list --app` the Flatpaks, `onehand-version` the kit version.
+`flatpak list --app` the Flatpaks, `gnc-version` the kit version.
 
 | What | How many |
 |---|---|
@@ -128,7 +128,7 @@ KVM + libvirt + virt-manager (3D in guests via virtio-GPU).
 
 | Package | What it's for |
 |---|---|
-| `swayidle` | idle detection for the break reminders (onehand-breaks) |
+| `swayidle` | idle detection for the break reminders (gnc-breaks) |
 | `snapper` | Btrfs snapshots before/after every dnf change |
 | `libdnf5-plugin-actions` | Btrfs snapshots before/after every dnf change |
 

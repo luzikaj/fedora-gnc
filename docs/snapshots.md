@@ -12,24 +12,24 @@ VM disk images (`/var/lib/libvirt/images`) sit in their own subvolume, so
 system snapshots don't keep old copies of big VM disks.
 
 It's set up once by itself, on the first boot after installing (or by the
-update package). Check it with `onehand-snapshots list`.
+update package). Check it with `gnc-snapshots list`.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `onehand-snapshots list` | all snapshots: system (pre/post pairs per dnf run) and home (hourly) |
-| `onehand-snapshots changes N` | which files the dnf run with pre-snapshot **N** changed |
-| `onehand-snapshots undo N` | put the system's files back as they were **before** dnf run N (asks first; then restart) |
-| `onehand-snapshots files PATH` | the older copies of a file or folder in your home, with dates |
-| `onehand-snapshots files PATH K` | copy the one from home snapshot **K** next to the original (`name.from-snapshot-K`) |
+| `gnc-snapshots list` | all snapshots: system (pre/post pairs per dnf run) and home (hourly) |
+| `gnc-snapshots changes N` | which files the dnf run with pre-snapshot **N** changed |
+| `gnc-snapshots undo N` | put the system's files back as they were **before** dnf run N (asks first; then restart) |
+| `gnc-snapshots files PATH` | the older copies of a file or folder in your home, with dates |
+| `gnc-snapshots files PATH K` | copy the one from home snapshot **K** next to the original (`name.from-snapshot-K`) |
 
 ## A bad update
 
 1. First try dnf's own undo: `sudo dnf history undo last`.
-2. If the system is still in a mess: `onehand-snapshots list`, find the
+2. If the system is still in a mess: `gnc-snapshots list`, find the
    **pre** snapshot of that update (its description is the dnf command), then
-   `onehand-snapshots undo N` and restart.
+   `gnc-snapshots undo N` and restart.
 
 If the desktop doesn't start at all, log in on the text console
 (Ctrl + Alt + F3) and run the same commands there.
@@ -37,8 +37,8 @@ If the desktop doesn't start at all, log in on the text console
 ## A deleted or broken file in your home
 
 ```
-onehand-snapshots files ~/Projects/app/main.py
-onehand-snapshots files ~/Projects/app/main.py 42
+gnc-snapshots files ~/Projects/app/main.py
+gnc-snapshots files ~/Projects/app/main.py 42
 ```
 
 The second line copies the version from snapshot 42 to

@@ -3,7 +3,7 @@ Type=Application
 Name=niri Dojo
 GenericName=niri practice
 Comment=Hands-on niri lessons with your one-handed shortcuts (checks each step live)
-Exec=foot --title="niri dojo" onehand-dojo
+Exec=foot --title="niri dojo" gnc-dojo
 Icon=onehanded-remix-logo
 Terminal=false
 Categories=Education;Utility;

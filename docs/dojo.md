@@ -10,9 +10,9 @@ Start it from the launcher (Mod + ', **niri Dojo**), from the Welcome window
 
 | Command | What it does |
 |---|---|
-| `onehand-dojo` | the full course; with only one screen, the one-screen course |
-| `onehand-dojo --solo` | the one-screen course, even with two screens |
-| `onehand-dojo --from 4` | start at lesson 4 (works with `--solo` too) |
+| `gnc-dojo` | the full course; with only one screen, the one-screen course |
+| `gnc-dojo --solo` | the one-screen course, even with two screens |
+| `gnc-dojo --from 4` | start at lesson 4 (works with `--solo` too) |
 | Ctrl + C in the Dojo window | stop; the practice windows are closed |
 
 ## Two screens (the desk)

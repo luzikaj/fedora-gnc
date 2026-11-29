@@ -1,5 +1,5 @@
 #!/bin/bash
-# onehand-monitors: sets up the screens for niri and pins the named workspaces.
+# gnc-monitors: sets up the screens for niri and pins the named workspaces.
 #
 # Layout "primary" (the default): you work on the main screen.
 #   main screen  (in front) -> all workspaces: code, web, notes, vm
@@ -11,10 +11,10 @@
 # Layout "split": both screens in use all the time.
 #   main screen -> code, vm      second screen -> web, notes
 #
-# Runs at every niri login (spawn-at-startup "onehand-monitors" "--login");
+# Runs at every niri login (spawn-at-startup "gnc-monitors" "--login");
 # run it by hand after plugging in a screen. It writes
 # ~/.config/niri/onehand-monitors.kdl, which niri reloads by itself, and
-# remembers which screen is which for onehand-second-screen.
+# remembers which screen is which for gnc-second-screen.
 #
 # Settings (change here, or put them in ~/.config/environment.d/onehand.conf):
 MAIN="${ONEHAND_MAIN_MONITOR:-ASUS}"          # main screen, matched against maker/model
@@ -35,7 +35,7 @@ for a in "$@"; do
 done
 
 if [[ -f "$out" ]] && grep -qxE '[[:space:]]*//[[:space:]]*KEEP-MINE[[:space:]]*' "$out"; then
-    echo "onehand-monitors: $out is marked KEEP-MINE; not changing it."
+    echo "gnc-monitors: $out is marked KEEP-MINE; not changing it."
     exit 0
 fi
 
@@ -45,7 +45,7 @@ for _ in 1 2 3 4 5 6 7 8 9 10; do
     json="$(niri msg --json outputs 2>/dev/null)" && [[ -n "$json" ]] && break
     sleep 1
 done
-[[ -n "$json" ]] || { echo "onehand-monitors: niri isn't answering" >&2; exit 1; }
+[[ -n "$json" ]] || { echo "gnc-monitors: niri isn't answering" >&2; exit 1; }
 
 # One line per connected screen, including one that's asleep:
 # name<TAB>maker model<TAB>width<TAB>height<TAB>on|off
@@ -69,7 +69,7 @@ find_screen() {   # index of the screen whose maker/model contains $1, or empty
 
 mn="" sn=""
 {
-    echo "// onehand-monitors.kdl: written by onehand-monitors on $(date '+%Y-%m-%d %H:%M')."
+    echo "// onehand-monitors.kdl: written by gnc-monitors on $(date '+%Y-%m-%d %H:%M')."
     echo "// To edit this file yourself and stop it being rewritten, add a line:  // KEEP-MINE"
     echo
     if (( ${#screens[@]} < 2 )); then
@@ -118,7 +118,7 @@ mn="" sn=""
 
 if $print_only; then cat "${out}.new"; rm -f "${out}.new"; exit 0; fi
 
-# Remember which screen is which (for onehand-second-screen).
+# Remember which screen is which (for gnc-second-screen).
 printf 'MAIN=%q\nSECOND=%q\nLAYOUT=%q\nMODE=%q\n' "$mn" "$sn" "$LAYOUT" "$MODE" > "$state"
 
 # Compare without the date line, so an unchanged setup doesn't reload niri.
@@ -126,7 +126,7 @@ if [[ -f "$out" ]] && diff -q <(tail -n +2 "$out") <(tail -n +2 "${out}.new") >/
     rm -f "${out}.new"
 else
     mv "${out}.new" "$out"
-    echo "onehand-monitors: wrote $out"
+    echo "gnc-monitors: wrote $out"
     # Move already-open named workspaces where they belong (they only follow
     # open-on-output when created).
     if [[ -n "$sn" ]]; then

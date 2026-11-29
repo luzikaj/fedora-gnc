@@ -79,7 +79,7 @@ DNF_PACKAGES=(
     virt-manager virt-install virt-viewer qemu-kvm
     libvirt-daemon-kvm libvirt-daemon-config-network edk2-ovmf swtpm
     # Everyday safety
-    swayidle            # idle detection for the break reminders (onehand-breaks)
+    swayidle            # idle detection for the break reminders (gnc-breaks)
     snapper libdnf5-plugin-actions   # Btrfs snapshots before/after every dnf change
     # Mango (second session): screen sharing for wlroots compositors + its picker
     xdg-desktop-portal-wlr slurp
@@ -173,32 +173,32 @@ SYSTEM_FILES=(
     "xkb/dvorak_r_pl|/etc/xkb/symbols/dvorak_r_pl"
     "keyd/default.conf|/etc/keyd/default.conf"
     "wallpapers/onehanded-remix-2560x1440.png|/usr/share/backgrounds/onehand/default.png"
-    "bin/onehand-monitors|/usr/local/bin/onehand-monitors"
-    "bin/onehand-second-screen|/usr/local/bin/onehand-second-screen"
+    "bin/gnc-monitors|/usr/local/bin/gnc-monitors"
+    "bin/gnc-second-screen|/usr/local/bin/gnc-second-screen"
     # Mod + . : find any window by typing; Mod + , : pause the break reminders
-    "bin/onehand-windows|/usr/local/bin/onehand-windows"
+    "bin/gnc-windows|/usr/local/bin/gnc-windows"
     # Which kit version is installed, and is there a newer one?
-    "bin/onehand-version|/usr/local/bin/onehand-version"
+    "bin/gnc-version|/usr/local/bin/gnc-version"
     # niri Dojo: live-checked niri lessons (two screens / one screen)
-    "bin/onehand-dojo|/usr/local/bin/onehand-dojo"
-    "bin/onehand-dojo-solo|/usr/local/bin/onehand-dojo-solo"
+    "bin/gnc-dojo|/usr/local/bin/gnc-dojo"
+    "bin/gnc-dojo-solo|/usr/local/bin/gnc-dojo-solo"
     "dojo/onehand-dojo.desktop|/usr/share/applications/onehand-dojo.desktop"
-    "bin/onehand-breaks|/usr/local/bin/onehand-breaks"
+    "bin/gnc-breaks|/usr/local/bin/gnc-breaks"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
-    "bin/onehand-snapshots|/usr/local/bin/onehand-snapshots"
+    "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"
     "snapshots/onehand-snapshots.actions|/etc/dnf/libdnf5-plugins/actions.d/onehand-snapshots.actions"
     "snapshots/onehand-snapshots-setup.service|/etc/systemd/system/onehand-snapshots-setup.service"
     # First boot after installing: put Dvorak back on the console / login screen
     # (the installer writes its own keyboard choice)
     "keyboard/onehand-keyboard-firstboot.service|/etc/systemd/system/onehand-keyboard-firstboot.service"
     # Mod+Enter: Ghostty, or foot when Ghostty can't start (VMs without 3D)
-    "bin/onehand-terminal|/usr/local/bin/onehand-terminal"
+    "bin/gnc-terminal|/usr/local/bin/gnc-terminal"
     # Checks right-handed Dvorak everywhere (console, login, disk unlock, desktop)
-    "bin/onehand-keyboard-check|/usr/local/bin/onehand-keyboard-check"
+    "bin/gnc-keyboard-check|/usr/local/bin/gnc-keyboard-check"
     # Administrators manage VMs without a password prompt (polkit)
     "virt/50-onehand-libvirt.rules|/etc/polkit-1/rules.d/50-onehand-libvirt.rules"
     # Welcome window: install from the live USB, then a first-login checklist
-    "bin/onehand-welcome|/usr/local/bin/onehand-welcome"
+    "bin/gnc-welcome|/usr/local/bin/gnc-welcome"
     "welcome/onehanded-welcome.desktop|/usr/share/applications/onehanded-welcome.desktop"
     # One-Handed Fedora Remix logo (os-release LOGO=onehanded-remix-logo)
     "branding/onehanded-remix-logo.svg|/usr/share/icons/hicolor/scalable/apps/onehanded-remix-logo.svg"
@@ -392,8 +392,8 @@ preflight() {
 # Folder holding files/ (works through a symlink, as in the spin's fedora-setup).
 KIT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 FILES_DIR="${KIT_DIR}/files"
-# The kit version, written to /etc/onehand/version (see onehand-version).
-KIT_VERSION_LINES="$(bash "${FILES_DIR}/bin/onehand-version" --of "$KIT_DIR" 2>/dev/null || echo VERSION=unknown)"
+# The kit version, written to /etc/onehand/version (see gnc-version).
+KIT_VERSION_LINES="$(bash "${FILES_DIR}/bin/gnc-version" --of "$KIT_DIR" 2>/dev/null || echo VERSION=unknown)"
 KIT_SOURCE="${KIT_SOURCE:-setup}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
@@ -537,7 +537,7 @@ systemctl --global enable onehand-wallpaper.service
 # Welcome window: opens at login until you tick "All done" (and on the live USB).
 mkdir -p /etc/onehand
 printf '%s\n' ${FLATPAKS[*]} > /etc/onehand/flatpaks
-# The kit version (onehand-version shows it and checks for a newer one).
+# The kit version (gnc-version shows it and checks for a newer one).
 cat > /etc/onehand/version <<'ONEHAND_VERSION'
 ${KIT_VERSION_LINES:-VERSION=unknown}
 SOURCE=${KIT_SOURCE:-setup}
@@ -552,7 +552,7 @@ ConditionPathExists=!%h/.local/state/onehand/welcome-done
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/onehand-welcome --launch
+ExecStart=/usr/local/bin/gnc-welcome --launch
 
 [Install]
 WantedBy=niri.service

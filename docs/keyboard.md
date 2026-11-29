@@ -50,8 +50,8 @@ edit a boot entry.
 **Check it** any time, or fix whatever is wrong:
 
 ```
-onehand-keyboard-check          # ✓ / ✗ for every place above
-onehand-keyboard-check --fix    # set it again where it's wrong
+gnc-keyboard-check          # ✓ / ✗ for every place above
+gnc-keyboard-check --fix    # set it again where it's wrong
 ```
 
 It's also in the Welcome window's checklist. The ISO build checks the same
@@ -65,7 +65,7 @@ is QWERTY) to the new system. On the **first boot**,
 `onehand-keyboard-firstboot.service` puts right-handed Dvorak back on the text
 console and the login screen before it appears (once; with an encrypted disk
 it also rebuilds the boot image, so the unlock prompt is Dvorak from the next
-boot). To check or fix it by hand any time: `onehand-keyboard-check`
+boot). To check or fix it by hand any time: `gnc-keyboard-check`
 (`--fix` to repair).
 
 ## Mod: hold Right Alt

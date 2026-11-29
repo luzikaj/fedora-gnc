@@ -101,13 +101,13 @@ and terminal keys.
 
 ## 4. One main screen, a second screen beside it
 
-- `onehand-monitors` (a small script that runs at every login) reads the
+- `gnc-monitors` (a small script that runs at every login) reads the
   connected screens from niri, finds the main and second screen by name, and writes
   `~/.config/niri/onehand-monitors.kdl` with their positions. The main screen
   sits in front and the second to its right, vertically centred.
 - All named workspaces (**`code`**, **`web`**, **`notes`**, **`vm`**) are pinned to
   the main screen. The second screen shows the cheat-sheet wallpaper.
-- `onehand-second-screen` (Mod + End) sends the focused window to the second
+- `gnc-second-screen` (Mod + End) sends the focused window to the second
   screen while you stay on the main screen, or brings it back; Mod + q puts the
   second screen to sleep or wakes it. `ONEHAND_SECOND_SCREEN=on-demand` keeps it
   asleep unless a window is sent there; `ONEHAND_LAYOUT=split` restores a fixed
@@ -225,13 +225,13 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
 | `/etc/xkb/symbols/dvorak_r_pl` | Keyboard layout |
 | `/etc/keyd/default.conf` | Right Alt / sticky Ctrl and Shift |
 | `/etc/greetd/config.toml` | Text login that starts niri |
-| `/usr/local/bin/onehand-monitors` | Screen detection at login |
-| `/usr/local/bin/onehand-welcome` | Welcome window / installer launcher / checklist |
-| `/usr/local/bin/onehand-version`, `/etc/onehand/version` | Installed kit version (ISO, setup or update), and whether a newer one exists |
-| `/usr/local/bin/onehand-dojo`, `onehand-dojo-solo`, `onehand-dojo.desktop` | niri Dojo: live-checked lessons (two screens / one screen) |
-| `/usr/local/bin/onehand-windows`, `onehand-breaks` | Window finder (Mod + .), break reminders (started at niri login) |
+| `/usr/local/bin/gnc-monitors` | Screen detection at login |
+| `/usr/local/bin/gnc-welcome` | Welcome window / installer launcher / checklist |
+| `/usr/local/bin/gnc-version`, `/etc/onehand/version` | Installed kit version (ISO, setup or update), and whether a newer one exists |
+| `/usr/local/bin/gnc-dojo`, `gnc-dojo-solo`, `onehand-dojo.desktop` | niri Dojo: live-checked lessons (two screens / one screen) |
+| `/usr/local/bin/gnc-windows`, `gnc-breaks` | Window finder (Mod + .), break reminders (started at niri login) |
 | `onehand-keyboard-firstboot.service` | First boot after installing: right-handed Dvorak back on the console / login screen (the installer writes its own choice) |
-| `/usr/local/bin/onehand-snapshots`, `onehand-snapshots-setup.service` | Snapshot commands; snapper set up on first boot |
+| `/usr/local/bin/gnc-snapshots`, `onehand-snapshots-setup.service` | Snapshot commands; snapper set up on first boot |
 | `/etc/dnf/libdnf5-plugins/actions.d/onehand-snapshots.actions` | Snapshot before/after every dnf transaction |
 | `/opt/jetbrains-toolbox`, `/usr/local/bin/jetbrains-toolbox` | JetBrains Toolbox App |
 | `/usr/local/bin/fedora-setup` | The setup script, to set up further users or machines |

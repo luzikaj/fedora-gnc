@@ -2,6 +2,14 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-11-29
+- **Commands renamed `onehand-*` -> `gnc-*`** (`gnc-version`, `gnc-monitors`,
+  `gnc-snapshots`, `gnc-dojo`, `gnc-breaks`, `gnc-keyboard-check`, …). The
+  update points the Welcome unit, desktop files and your niri / Mango / fish
+  configs at the new names, then removes the old commands. Services and config
+  files keep their names (`onehand-rules.kdl`, `onehand-ydotoold`, …). A new
+  check makes sure the update package holds every file `update.sh` installs.
+
 ## 2026-11-28
 - Rune removed; **Geany** added (light GTK IDE, from Fedora). Geany keeps its
   own Ctrl keys, but every shortcut that needed Alt (Right Alt is Mod) moved to

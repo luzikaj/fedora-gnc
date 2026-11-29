@@ -46,6 +46,15 @@ jobs:
           PY
       - name: Update package builds
         run: tools/make-update-package.sh
+      - name: Update package has every file update.sh installs
+        run: |
+          t=$(mktemp -d); tar xzf dist/onehand-update.tar.gz -C "$t"
+          bad=0
+          for p in $(grep -oE '\$F/[A-Za-z0-9_./-]+' update/update.sh | sed 's|^\$F/||' | sort -u); do
+            case $p in *-) continue ;; esac   # names finished by a variable
+            [ -e "$t/onehand-update/files/$p" ] || { echo "missing in package: files/$p"; bad=1; }
+          done
+          exit $bad
       - name: Package list page is current (docs/packages.md)
         run: python3 tools/list-packages.py --check
       - name: Command list page is current (docs/commands.md)

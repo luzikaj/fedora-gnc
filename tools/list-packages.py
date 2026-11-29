@@ -62,7 +62,7 @@ DESCRIBE = {
     "virt-viewer": "virtual machine screens", "qemu-kvm": "the virtual machine engine",
     "libvirt-daemon-kvm": "libvirt for KVM", "libvirt-daemon-config-network": "the VMs' default network",
     "edk2-ovmf": "UEFI firmware for VMs", "swtpm": "TPM for VMs (Windows 11 guests)",
-    "snapper": "Btrfs snapshots (onehand-snapshots)",
+    "snapper": "Btrfs snapshots (gnc-snapshots)",
     "xdg-desktop-portal-wlr": "Mango: screen sharing",
     "slurp": "Mango: picks the screen or area to share",
     "libdnf5-plugin-actions": "snapshot before/after every dnf change",
@@ -174,7 +174,7 @@ def build():
          "current).",
          "",
          "On a running system: `rpm -q <package>` shows the installed version,",
-         "`flatpak list --app` the Flatpaks, `onehand-version` the kit version.",
+         "`flatpak list --app` the Flatpaks, `gnc-version` the kit version.",
          ""]
     n_tools = sum(flag(f) for f in ("INSTALL_JETBRAINS_TOOLBOX", "INSTALL_K9S",
                                     "INSTALL_LFK", "INSTALL_FRESH_EDITOR"))

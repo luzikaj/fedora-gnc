@@ -101,7 +101,7 @@ cat > /usr/share/applications/onehanded-install.desktop <<'DESKTOP_EOF'
 Type=Application
 Name=Install One-Handed Fedora Remix
 Comment=Install this system on the computer's disk
-Exec=/usr/local/bin/onehand-welcome --launch install
+Exec=/usr/local/bin/gnc-welcome --launch install
 Icon=onehanded-remix-logo
 Terminal=false
 Categories=System;
