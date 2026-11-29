@@ -290,7 +290,7 @@ apps that may not be redistributed (see [License](#license)).
 - `systemctl status onehand-ydotoold`: dictation can't type into windows
 - `journalctl --user -b -u niri`: niri and shell (Dux / Noctalia) errors
 - `gnc-shell`: which shell is active; `gnc-shell noctalia` / `dux` switches
-- Login screen trouble: `/var/log/noctalia-greeter/greeter.log`; `sudo touch /etc/onehand/text-login` makes it always the text login
+- Login screen trouble: `sudo cat /var/log/noctalia-greeter/gnc-greeter.log` (why it fell back) and `greeter.log`; `sudo touch /etc/onehand/text-login` makes it always the text login
 - **"No Fedora NN repository at …"** (ISO build): a COPR isn't built for that
   release yet. Build with `RELEASE=` one lower.
 - **keyd misbehaving:** press Backspace + Escape + Enter together to stop it.

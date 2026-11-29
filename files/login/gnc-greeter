@@ -10,9 +10,22 @@
 tui=(tuigreet --time --remember --remember-session --asterisks
      --sessions /usr/share/wayland-sessions --cmd niri-session)
 
-if [[ ! -e /etc/onehand/text-login ]] && command -v noctalia-greeter-session >/dev/null; then
+# What happened is written to /var/log/noctalia-greeter/gnc-greeter.log
+# (/tmp/gnc-greeter.log if that folder isn't writable), so a fallback to the
+# text login always says why. Read it with: sudo cat /var/log/noctalia-greeter/gnc-greeter.log
+log=/var/log/noctalia-greeter/gnc-greeter.log
+{ : >>"$log"; } 2>/dev/null || log=/tmp/gnc-greeter.log
+note() { printf '%s gnc-greeter: %s\n' "$(date '+%F %T')" "$*" >>"$log" 2>/dev/null; }
+note "start (user $(id -un), PATH=$PATH)"
+
+if [[ -e /etc/onehand/text-login ]]; then
+    note "/etc/onehand/text-login exists: text login"
+elif ! command -v noctalia-greeter-session >/dev/null; then
+    note "noctalia-greeter-session not found: text login (sudo dnf install noctalia-greeter)"
+else
     export NOCTALIA_GREETER_LOG=/var/log/noctalia-greeter/greeter.log
-    noctalia-greeter-session && exit 0
-    echo "gnc-greeter: Noctalia greeter failed (exit $?); using the text login" >&2
+    note "starting $(command -v noctalia-greeter-session)"
+    noctalia-greeter-session 2>>"$log" && { note "greeter finished normally"; exit 0; }
+    note "Noctalia greeter failed (exit $?): text login"
 fi
 exec "${tui[@]}"

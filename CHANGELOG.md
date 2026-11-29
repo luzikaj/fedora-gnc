@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-29 (branch `shell-toggle`)
+- `gnc-greeter` writes why it chose the text login, plus the Noctalia
+  greeter's errors, to `/var/log/noctalia-greeter/gnc-greeter.log`.
 - **Commands renamed `onehand-*` -> `gnc-*`** (`gnc-shell`, `gnc-version`,
   `gnc-monitors`, `gnc-snapshots`, `gnc-dojo`, …, and `gnc-greeter`). The
   update points greetd, the Welcome unit, desktop files and your niri / Mango /
