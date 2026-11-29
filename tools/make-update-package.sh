@@ -18,7 +18,7 @@ cp "$ROOT/update/update.sh" "$ROOT/update/README.txt" "$P/"
 # The kit version this package installs (onehand-version reads it back).
 bash "$ROOT/files/bin/onehand-version" --of "$ROOT" | grep -v "^REPO=" > "$P/VERSION"
 chmod 755 "$P/update.sh"
-for d in keyd niri ghostty fish foot bin branding jetbrains virt snapshots lfk yazi helix geany keyboard dojo mango noctalia; do
+for d in keyd niri ghostty fish foot bin branding jetbrains virt snapshots lfk yazi helix geany keyboard dojo mango noctalia login; do
     cp -r "$ROOT/files/$d" "$F/"
 done
 cp "$ROOT"/files/wallpapers/onehanded-remix-*.png "$ROOT"/files/wallpapers/niri-helix-cheatsheet-1920x1080.png "$F/wallpapers/"

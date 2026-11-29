@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-29 (branch `shell-toggle`)
+- **Fix:** `update/update.sh` stopped with "cannot stat …/files/login/onehand-greeter":
+  the update package didn't include `files/login`. It does now, and a new
+  check makes sure the package holds every file `update.sh` installs.
+  `onehand-shell` also restores Mango's `shell.conf` if niri rejects a switch.
 - **Two desktop shells, switched per user:** Dux Shell and Noctalia are both
   installed; `onehand-shell noctalia` / `onehand-shell dux` picks one (from the
   next login, or `--now`). The shell's autostart and keys moved out of
