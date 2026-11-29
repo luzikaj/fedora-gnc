@@ -13,7 +13,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 | What | How many |
 |---|---|
 | Fedora packages | 69 |
-| From other repositories (COPR, vendors) | 12 |
+| From other repositories (COPR, vendors) | 13 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
 | Removed | 3 |
@@ -159,6 +159,7 @@ Repositories the kit enables, then these packages from them:
 | `keyd` | Right Alt: hold = Mod, tap = Polish letter | COPR alternateved/keyd |
 | `lazygit` | git screen (Space g g in LazyVim, lg in fish) | COPR atim/lazygit |
 | `yazi` | file manager, keys e h t d (y in fish) | COPR lihaohong/yazi |
+| `starship` | fish prompt: folder, git status, Kubernetes context, time | COPR chronoscrat/starship |
 | `mangowm` | MangoWM, the second session (login screen: F3 -> Mango) | Terra (Fyra Labs), limited to this package |
 
 ## Downloaded releases
@@ -199,6 +200,7 @@ release and checks it before installing.
 | COPR `alternateved/keyd` | keyd (not in Fedora's own repositories) |
 | COPR `atim/lazygit` | lazygit, LazyVim's git screen (Space g g) |
 | COPR `lihaohong/yazi` | yazi, the file manager (the COPR yazi's install docs name) |
+| COPR `chronoscrat/starship` | Starship, the fish prompt (not in Fedora's own repositories) |
 
 ## Removed
 

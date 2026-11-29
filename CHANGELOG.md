@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-29 (branch `shell-toggle`)
+- **Starship prompt** in fish (COPR `chronoscrat/starship`,
+  `files/starship/starship.toml`): folder, git branch and status, the current
+  Kubernetes context and namespace, the time on the right; how long a slow
+  command took and a failed command's exit code. Plain Unicode, no Nerd Font.
 - `gnc-greeter` writes why it chose the text login, plus the Noctalia
   greeter's errors, to `/var/log/noctalia-greeter/gnc-greeter.log`.
 - **Commands renamed `onehand-*` -> `gnc-*`** (`gnc-shell`, `gnc-version`,

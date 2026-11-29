@@ -104,6 +104,12 @@ ok "lfk: e h t d to move, ? for every key (docs: lfk.md)"
 run sudo dnf $DNF_SKIP copr enable -y lihaohong/yazi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable yazi poppler-utils ffmpegthumbnailer 7zip ImageMagick fd-find ripgrep
 put "$F/yazi/keymap.toml" "$HOME/.config/yazi/keymap.toml"
+
+# Starship: the fish prompt (folder, git status, Kubernetes context, time)
+run sudo dnf $DNF_SKIP copr enable -y chronoscrat/starship
+run sudo dnf $DNF_SKIP install -y --skip-unavailable starship
+put "$F/starship/starship.toml" "$HOME/.config/starship.toml"
+ok "prompt: Starship (folder, git, ⎈ Kubernetes context, time; ~/.config/starship.toml)"
 ok "yazi: type y in the terminal; e h t d to move, ~ for every key (docs: yazi.md)"
 
 # Helix: the same keys as LazyVim and Zed (command: hx)

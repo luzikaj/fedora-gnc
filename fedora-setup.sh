@@ -124,6 +124,7 @@ COPR_REPOS=(
     alternateved/keyd   # keyd (not in Fedora's own repositories)
     atim/lazygit        # lazygit, LazyVim's git screen (Space g g)
     lihaohong/yazi      # yazi, the file manager (the COPR yazi's install docs name)
+    chronoscrat/starship # Starship, the fish prompt (not in Fedora's own repositories)
 )
 
 # ---- Your one-handed setup: files in the files/ folder next to this script ----
@@ -148,6 +149,7 @@ USER_FILES=(
     "foot/foot.ini|.config/foot/foot.ini"
     "fish/onehand.fish|.config/fish/conf.d/onehand.fish"
     "yazi/keymap.toml|.config/yazi/keymap.toml"
+    "starship/starship.toml|.config/starship.toml"
     "helix/config.toml|.config/helix/config.toml"
     "mango/config.conf|.config/mango/config.conf"
     "mango/shell-dux.conf|.config/mango/shell-dux.conf"
@@ -283,6 +285,7 @@ EXTRA_REPO_PACKAGES=(
     keyd                     # Right Alt: hold = Mod, tap = Polish letter
     lazygit                  # from the COPR above
     yazi                     # file manager, keys e h t d (from the COPR above)
+    starship                 # fish prompt: folder, git status, Kubernetes context, time
     # code
 )
 
