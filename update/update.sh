@@ -131,7 +131,7 @@ if ! grep -qs '^\[terra\]' /etc/yum.repos.d/*.repo; then
     else
         sudo tee /etc/yum.repos.d/terra.repo >/dev/null <<'TERRA'
 [terra]
-name=Terra $releasever (only MangoWM; added by One-Handed Fedora Remix)
+name=Terra $releasever (only MangoWM + Noctalia greeter; added by One-Handed Fedora Remix)
 baseurl=https://repos.fyralabs.com/terra$releasever
 type=rpm
 skip_if_unavailable=True
@@ -140,13 +140,19 @@ repo_gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
 enabled=1
 metadata_expire=4h
-# Only MangoWM comes from Terra; everything else stays Fedora's.
-includepkgs=mangowm
+# Only MangoWM and the Noctalia login screen come from Terra; everything else stays Fedora's.
+includepkgs=mangowm noctalia-greeter
 TERRA
     fi
 fi
+if grep -qs 'added by One-Handed Fedora Remix' /etc/yum.repos.d/terra.repo \
+   && ! grep -qs 'noctalia-greeter' /etc/yum.repos.d/terra.repo; then
+    run sudo sed -i 's/^includepkgs=mangowm$/includepkgs=mangowm noctalia-greeter/' /etc/yum.repos.d/terra.repo
+fi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable mangowm xdg-desktop-portal-wlr slurp
 put "$F/mango/config.conf" "$HOME/.config/mango/config.conf"
+put "$F/mango/shell-dux.conf" "$HOME/.config/mango/shell-dux.conf"
+put "$F/mango/shell-noctalia.conf" "$HOME/.config/mango/shell-noctalia.conf"
 # The login screen lists every session and remembers the last one.
 if [[ -f /etc/greetd/config.toml ]] && grep -q 'tuigreet' /etc/greetd/config.toml \
         && ! grep -q -- '--remember-session' /etc/greetd/config.toml; then
@@ -185,12 +191,53 @@ put "$F/bin/onehand-dojo" /usr/local/bin/onehand-dojo sudo 755
 put "$F/bin/onehand-dojo-solo" /usr/local/bin/onehand-dojo-solo sudo 755
 put "$F/dojo/onehand-dojo.desktop" /usr/share/applications/onehand-dojo.desktop sudo
 put "$F/bin/onehand-breaks" /usr/local/bin/onehand-breaks sudo 755
+put "$F/bin/onehand-shell" /usr/local/bin/onehand-shell sudo 755
+# Login screen: Noctalia greeter (text login if it can't start). Only switched
+# when greetd is the login manager here; GDM / SDDM are left alone.
+run sudo dnf $DNF_SKIP install -y --skip-unavailable noctalia-greeter
+put "$F/login/onehand-greeter" /usr/local/bin/onehand-greeter sudo 755
+put "$F/login/noctalia-greeter.toml" /etc/onehand/noctalia-greeter.toml sudo
+if [[ -f /etc/greetd/config.toml ]] && grep -q 'tuigreet' /etc/greetd/config.toml \
+   && systemctl is-enabled --quiet greetd.service 2>/dev/null; then
+    if $DRY; then
+        printf '    [dry-run] switch greetd to the Noctalia login screen (onehand-greeter)\n'
+    elif command -v noctalia-greeter-session >/dev/null; then
+        sudo bash -c '
+            printf "d /var/lib/noctalia-greeter 0750 greetd greetd -\nd /var/log/noctalia-greeter 0750 greetd greetd -\n" > /etc/tmpfiles.d/noctalia-greeter.conf
+            systemd-tmpfiles --create noctalia-greeter.conf
+            GREETER_USER=greetd noctalia-greeter-apply-appearance --setup-system >/dev/null 2>&1 || true
+            grep -qs "One-Handed Fedora Remix" /var/lib/noctalia-greeter/greeter.toml \
+                || install -m 644 /etc/onehand/noctalia-greeter.toml /var/lib/noctalia-greeter/greeter.toml
+            chown -R greetd:greetd /var/lib/noctalia-greeter /var/log/noctalia-greeter
+            cp -a /etc/greetd/config.toml /etc/greetd/config.toml.bak.$(date +%Y%m%d-%H%M%S)
+            sed -i "s|^command = \".*tuigreet.*\"|command = \"/usr/local/bin/onehand-greeter\"|" /etc/greetd/config.toml'
+        ok "login screen: Noctalia (text login if it can't start; back: sudo touch /etc/onehand/text-login)"
+    else
+        warn "noctalia-greeter isn't installed (Terra unreachable?); keeping the text login"
+    fi
+fi
 put "$F/niri/onehand-rules.kdl" "$nd/onehand-rules.kdl"
 if [[ -e "$nd/onehand-monitors.kdl" ]]; then ok "keeping your onehand-monitors.kdl"
 else put "$F/niri/onehand-monitors.kdl" "$nd/onehand-monitors.kdl"; fi
 for f in colors layout alttab binds; do
     [[ -e "$nd/dms/$f.kdl" ]] || run install -D -m 644 /dev/null "$nd/dms/$f.kdl"
 done
+# Desktop shell: Dux or Noctalia, switched per user with `onehand-shell`.
+# Both are installed; the active one is shell.kdl / shell.conf (a copy).
+run sudo dnf $DNF_SKIP install -y --skip-unavailable noctalia
+put "$F/noctalia/10-onehand.toml" /etc/xdg/noctalia/10-onehand.toml sudo
+put "$F/niri/shell-dux.kdl" "$nd/shell-dux.kdl"
+put "$F/niri/shell-noctalia.kdl" "$nd/shell-noctalia.kdl"
+active="$(sed -n '1s|^// shell: *||p' "$nd/shell.kdl" 2>/dev/null)"
+[[ $active == dux || $active == noctalia ]] || active=dux
+# Refresh the active copy from the new version of its shell file.
+put "$F/niri/shell-$active.kdl" "$nd/shell.kdl"
+put "$F/mango/shell-$active.conf" "$HOME/.config/mango/shell.conf"
+ok "desktop shell: $active (switch: onehand-shell dux | onehand-shell noctalia)"
+# niri now starts the shell itself (shell.kdl): drop Dux's old systemd
+# autostart, or Dux would start twice.
+run sudo rm -f /etc/systemd/user/niri.service.wants/dms.service
+run rm -f "$HOME/.config/systemd/user/niri.service.wants/dms.service"
 old_cfg=""
 [[ -e "$nd/config.kdl" ]] && ! cmp -s "$F/niri/config.kdl" "$nd/config.kdl" && old_cfg="$nd/config.kdl.bak.$STAMP"
 put "$F/niri/config.kdl" "$nd/config.kdl"
@@ -268,14 +315,17 @@ step "9/10  One-Handed Fedora Remix wallpaper"
 walls="$HOME/Pictures/Wallpapers"
 for f in "$F"/wallpapers/*.png; do put "$f" "$walls/$(basename "$f")"; done
 put "$F/wallpapers/onehanded-remix-2560x1440.png" /usr/share/backgrounds/onehand/default.png sudo
-run sudo restorecon -R /etc/keyd /etc/brave /etc/opt/chrome /usr/local/bin /usr/share/icons/hicolor /usr/share/pixmaps /usr/share/backgrounds/onehand 2>/dev/null || true
+put "$F/wallpapers/niri-helix-cheatsheet-1920x1080.png" /usr/share/backgrounds/onehand/cheatsheet.png sudo
+run sudo restorecon -R /etc/xdg/noctalia /etc/keyd /etc/brave /etc/opt/chrome /usr/local/bin /usr/share/icons/hicolor /usr/share/pixmaps /usr/share/backgrounds/onehand 2>/dev/null || true
 pick="$walls/onehanded-remix-2560x1440.png"
 if $DRY; then
-    printf '    [dry-run] dms ipc call wallpaper set %s\n' "$pick"
+    printf '    [dry-run] set %s as wallpaper through the active shell\n' "$pick"
+elif pgrep -x noctalia >/dev/null && noctalia msg wallpaper-set "$pick" >/dev/null 2>&1; then
+    ok "set as wallpaper in Noctalia (per-monitor choice: Mod + PgDn)"
 elif command -v dms >/dev/null && dms ipc call wallpaper set "$pick" >/dev/null 2>&1; then
     ok "set as wallpaper (per-monitor choice, e.g. 1920x1080 on the BenQ: Mod + PgDn)"
 else
-    warn "couldn't set it automatically; pick it in Dux settings (Mod + PgDn)"
+    warn "couldn't set it automatically; pick it in the shell's settings (Mod + PgDn)"
 fi
 
 # ------------------------------------------------------------------ 9. snapshots

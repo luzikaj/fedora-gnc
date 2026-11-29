@@ -4,7 +4,7 @@
 #
 # Installs your apps, and your one-handed setup from the files/ folder next to
 # this script: right-handed Dvorak + Polish letters, keyd (hold Right Alt = Mod,
-# tap Right Alt = Polish letter), niri + Dux Shell, Zed, LazyVim, k9s, wallpapers.
+# tap Right Alt = Polish letter), niri + Dux Shell or Noctalia (onehand-shell), Zed, LazyVim, k9s, wallpapers.
 #
 # Usage:
 #   chmod +x fedora-setup.sh
@@ -61,6 +61,7 @@ DNF_PACKAGES=(
     geany       # Geany: light GTK IDE (tabs, symbols, build/run on F8 F9 F5); Alt keys moved to Ctrl
     # niri desktop
     niri                # compositor (25.11+ comes from duxlabs/dux-repo)
+    noctalia            # Noctalia shell, the alternative to Dux (onehand-shell noctalia)
     xwayland-satellite  # lets X11-only apps run under niri
     greetd tuigreet     # text login screen that starts niri
     xdg-desktop-portal-gnome xdg-desktop-portal-gtk   # screen sharing, file pickers
@@ -133,8 +134,14 @@ COPR_REPOS=(
 #   keep = only put it there if you don't have that file yet (never replaced)
 # Zed from Flathub may read its config from its own folder (~/.var/app/...),
 # so the Zed files go to both places.
+# Desktop shell for new users: dux or noctalia. Each user switches with
+# `onehand-shell dux|noctalia` (copies shell-<name>.kdl / .conf to shell.kdl / .conf).
+DEFAULT_SHELL="${DEFAULT_SHELL:-dux}"
+
 USER_FILES=(
     "niri/config.kdl|.config/niri/config.kdl"
+    "niri/shell-dux.kdl|.config/niri/shell-dux.kdl"
+    "niri/shell-noctalia.kdl|.config/niri/shell-noctalia.kdl"
     "niri/onehand-rules.kdl|.config/niri/onehand-rules.kdl"
     "niri/onehand-monitors.kdl|.config/niri/onehand-monitors.kdl|keep"
     "ghostty/config|.config/ghostty/config"
@@ -143,6 +150,8 @@ USER_FILES=(
     "yazi/keymap.toml|.config/yazi/keymap.toml"
     "helix/config.toml|.config/helix/config.toml"
     "mango/config.conf|.config/mango/config.conf"
+    "mango/shell-dux.conf|.config/mango/shell-dux.conf"
+    "mango/shell-noctalia.conf|.config/mango/shell-noctalia.conf"
     "geany/keybindings.conf|.config/geany/keybindings.conf"
     "nvim/init.lua|.config/nvim/init.lua"
     "nvim/lua/config/lazy.lua|.config/nvim/lua/config/lazy.lua"
@@ -173,10 +182,17 @@ SYSTEM_FILES=(
     "xkb/dvorak_r_pl|/etc/xkb/symbols/dvorak_r_pl"
     "keyd/default.conf|/etc/keyd/default.conf"
     "wallpapers/onehanded-remix-2560x1440.png|/usr/share/backgrounds/onehand/default.png"
+    # Cheat sheet that Mango opens on Mod + Insert under Noctalia (no keybind viewer there)
+    "wallpapers/niri-helix-cheatsheet-1920x1080.png|/usr/share/backgrounds/onehand/cheatsheet.png"
+    # Noctalia defaults: dark theme, the kit wallpaper (Settings / ~/.config win)
+    "noctalia/10-onehand.toml|/etc/xdg/noctalia/10-onehand.toml"
     "bin/onehand-monitors|/usr/local/bin/onehand-monitors"
     "bin/onehand-second-screen|/usr/local/bin/onehand-second-screen"
     # Mod + . : find any window by typing; Mod + , : pause the break reminders
     "bin/onehand-windows|/usr/local/bin/onehand-windows"
+    "bin/onehand-shell|/usr/local/bin/onehand-shell"
+    "login/onehand-greeter|/usr/local/bin/onehand-greeter"
+    "login/noctalia-greeter.toml|/etc/onehand/noctalia-greeter.toml"
     # Which kit version is installed, and is there a newer one?
     "bin/onehand-version|/usr/local/bin/onehand-version"
     # niri Dojo: live-checked niri lessons (two screens / one screen)
@@ -207,8 +223,9 @@ SYSTEM_FILES=(
     "branding/onehanded-remix-wordmark.svg|/usr/share/pixmaps/onehanded-remix-wordmark.svg"
 )
 
-# Set once, on each user's first niri login (through Dux Shell); after that
-# change it in Dux settings (Mod + PgDn).
+# Dux: set once on each user's first niri login; Noctalia: its system-wide
+# default (/etc/xdg/noctalia/10-onehand.toml). Change it in the shell's
+# settings (Mod + PgDn).
 DEFAULT_WALLPAPER=/usr/share/backgrounds/onehand/default.png
 
 # Keyboard: niri uses dvorak_r_pl (from niri/config.kdl). The text console and
@@ -219,9 +236,12 @@ CONSOLE_KEYMAP=dvorak-r
 BASE_XKB_LAYOUT=us
 BASE_XKB_VARIANT=dvorak-r
 
-# Login: if no login manager is set up, use greetd with tuigreet (a text login
-# screen that starts niri). An existing one (e.g. GDM) is kept; pick "niri" there.
+# Login: if no login manager is set up, use greetd. An existing one (e.g. GDM)
+# is kept; pick "niri" there.
 SETUP_LOGIN=true
+# Which login screen greetd shows: noctalia (graphical, falls back to the text
+# login when it can't start, e.g. in a VM without 3D) or tuigreet (text only).
+LOGIN_SCREEN=noctalia
 
 # JetBrains Toolbox App (installs and updates IntelliJ IDEA, PyCharm, Rider ...):
 # latest release from JetBrains, checksum-verified, into /opt/jetbrains-toolbox.
@@ -450,7 +470,7 @@ install_user_files() {
         fi
         place_file "${FILES_DIR}/${f}" "${HOME}/${dest}"
     done
-    if $DRY_RUN; then run "create niri's Dux include files and ~/Pictures/Screenshots"; return 0; fi
+    if $DRY_RUN; then run "create the active shell files (${DEFAULT_SHELL}), Dux's include files and ~/Pictures/Screenshots"; return 0; fi
     user_setup_commands "$HOME" | bash -s
     if command -v niri &>/dev/null; then
         niri validate -c "${HOME}/.config/niri/config.kdl" &>>"$LOG_FILE" \
@@ -464,13 +484,16 @@ user_setup_commands() {   # user_setup_commands HOME
 # niri's config.kdl includes these Dux-managed files and refuses to load if one
 # is missing; Dux fills them in on its first start.
 mkdir -p "$1/.config/niri/dms" "$1/Pictures/Screenshots"
+# The active shell: a copy of shell-<name>.kdl / .conf (onehand-shell switches it).
+[ -e "$1/.config/niri/shell.kdl" ] || cp "$1/.config/niri/shell-${DEFAULT_SHELL}.kdl" "$1/.config/niri/shell.kdl"
+[ -e "$1/.config/mango/shell.conf" ] || cp "$1/.config/mango/shell-${DEFAULT_SHELL}.conf" "$1/.config/mango/shell.conf"
 for f in colors layout alttab binds; do
     [ -e "$1/.config/niri/dms/\$f.kdl" ] || : > "$1/.config/niri/dms/\$f.kdl"
 done
 EOF
 }
 
-# Shell commands run as root: keyd, login screen, Dux autostart, first-login
+# Shell commands run as root: keyd, login screen, shell defaults, first-login
 # wallpaper. Also used by build-spin.sh, so the spin gets exactly the same.
 system_setup_commands() {   # system_setup_commands LOGIN(auto|greetd|none)
     cat <<EOF
@@ -486,28 +509,43 @@ fi
 if [ "\$login" != none ] && command -v tuigreet >/dev/null 2>&1; then
     mkdir -p /etc/greetd
     [ -f /etc/greetd/config.toml ] && cp -a /etc/greetd/config.toml /etc/greetd/config.toml.bak.$STAMP
-    cat > /etc/greetd/config.toml <<'GREETD'
-# greetd: text login on tty1 that starts niri (written by fedora-setup.sh)
+    greeter="tuigreet --time --remember --remember-session --asterisks --sessions /usr/share/wayland-sessions --cmd niri-session"
+    if [ "${LOGIN_SCREEN}" = noctalia ] && command -v noctalia-greeter-session >/dev/null 2>&1; then
+        # Noctalia login screen (text login if it can't start): its state and settings
+        greeter=/usr/local/bin/onehand-greeter
+        echo "d /var/lib/noctalia-greeter 0750 greetd greetd -" > /etc/tmpfiles.d/noctalia-greeter.conf
+        echo "d /var/log/noctalia-greeter 0750 greetd greetd -" >> /etc/tmpfiles.d/noctalia-greeter.conf
+        systemd-tmpfiles --create noctalia-greeter.conf 2>/dev/null || mkdir -p /var/lib/noctalia-greeter /var/log/noctalia-greeter
+        GREETER_USER=greetd noctalia-greeter-apply-appearance --setup-system >/dev/null 2>&1 || true
+        if ! grep -qs 'One-Handed Fedora Remix' /var/lib/noctalia-greeter/greeter.toml; then
+            install -m 644 /etc/onehand/noctalia-greeter.toml /var/lib/noctalia-greeter/greeter.toml
+        fi
+        chown -R greetd:greetd /var/lib/noctalia-greeter /var/log/noctalia-greeter 2>/dev/null || true
+    fi
+    cat > /etc/greetd/config.toml <<GREETD
+# greetd: login screen on tty1 (written by fedora-setup.sh)
 [terminal]
 vt = 1
 
 [default_session]
-command = "tuigreet --time --remember --remember-session --asterisks --sessions /usr/share/wayland-sessions --cmd niri-session"
+command = "\$greeter"
 user = "greetd"
 GREETD
     systemctl enable greetd.service
     systemctl set-default graphical.target
 fi
 
-# Dux Shell starts with every niri session, for every user.
-systemctl --global add-wants niri.service dms.service 2>/dev/null \
-    || echo "couldn't register dms with niri.service; per user: systemctl --user add-wants niri.service dms" >&2
+# The shell (Dux or Noctalia) starts from niri's / Mango's shell.kdl / shell.conf,
+# not from systemd: drop the old Dux autostart so it never runs twice.
+rm -f /etc/systemd/user/niri.service.wants/dms.service
 
 # Default wallpaper: set once per user through Dux, on the first niri login.
 mkdir -p /usr/libexec/onehand /etc/systemd/user
 cat > /usr/libexec/onehand/set-default-wallpaper <<'SH'
 #!/bin/bash
 # Dux Shell draws the wallpaper. Wait for it to start, then set ours once.
+# Under Noctalia nothing to do: it uses /etc/xdg/noctalia/10-onehand.toml.
+sed -n '1p' "\$HOME/.config/niri/shell.kdl" 2>/dev/null | grep -q noctalia && exit 0
 for i in \$(seq 1 30); do
     if dms ipc call wallpaper set "$DEFAULT_WALLPAPER" >/dev/null 2>&1; then
         mkdir -p "\$HOME/.local/state/onehand"
@@ -595,7 +633,7 @@ rm -f /etc/brave/policies/managed/onehand-vimium-c.json /etc/opt/chrome/policies
 systemctl enable onehand-keyboard-firstboot.service 2>/dev/null || true
 systemctl start onehand-snapshots-setup.service 2>/dev/null || true   # no-op while building the ISO
 
-command -v restorecon >/dev/null 2>&1 && restorecon -R /etc/onehand /etc/dnf/libdnf5-plugins /etc/systemd/system /usr/share/applications /etc/xkb /etc/brave /etc/opt/chrome /usr/local/bin /etc/keyd /etc/greetd /usr/libexec/onehand /usr/share/backgrounds/onehand 2>/dev/null || true
+command -v restorecon >/dev/null 2>&1 && restorecon -R /etc/onehand /etc/xdg/noctalia /etc/dnf/libdnf5-plugins /etc/systemd/system /usr/share/applications /etc/xkb /etc/brave /etc/opt/chrome /usr/local/bin /etc/keyd /etc/greetd /usr/libexec/onehand /usr/share/backgrounds/onehand 2>/dev/null || true
 EOF
 }
 
@@ -631,15 +669,15 @@ setup_system() {
     local login=none
     $SETUP_LOGIN && login=auto
     if $DRY_RUN; then
-        run "enable keyd, login screen (${login}), Dux autostart, first-login wallpaper, dictation (ydotoold)"
+        run "enable keyd, login screen (${login}), shell defaults, first-login wallpaper, dictation (ydotoold)"
         return 0
     fi
     system_setup_commands "$login" | sudo bash -s 2>&1 | tee -a "$LOG_FILE"
     [[ "${PIPESTATUS[1]}" -eq 0 ]] || return 1
     sudo systemctl restart keyd 2>/dev/null || true
     sudo systemctl start onehand-ydotoold.service 2>/dev/null || true
-    # Also register Dux for this user right away (the global one covers new users).
-    systemctl --user add-wants niri.service dms.service &>/dev/null || true
+    # The shell starts from niri's config now: remove a per-user Dux autostart.
+    rm -f "${HOME}/.config/systemd/user/niri.service.wants/dms.service"
 }
 
 # Latest .rpm from a GitHub release, verified against the release's checksum.
@@ -753,13 +791,14 @@ install_jetbrains_toolbox() {
 }
 
 install_mango() {
-    # Terra, limited to mangowm (unless Terra is already set up, as on Ultramarine).
+    # Terra, limited to mangowm + noctalia-greeter (unless Terra is already set up,
+    # as on Ultramarine).
     if ! grep -qs '^\[terra\]' /etc/yum.repos.d/*.repo; then
         if $DRY_RUN; then run "write /etc/yum.repos.d/terra.repo (only mangowm)"
         else
             sudo tee /etc/yum.repos.d/terra.repo >/dev/null <<'TERRA'
 [terra]
-name=Terra $releasever (only MangoWM; added by One-Handed Fedora Remix)
+name=Terra $releasever (only MangoWM + Noctalia greeter; added by One-Handed Fedora Remix)
 baseurl=https://repos.fyralabs.com/terra$releasever
 type=rpm
 skip_if_unavailable=True
@@ -768,12 +807,19 @@ repo_gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
 enabled=1
 metadata_expire=4h
-# Only MangoWM comes from Terra; everything else stays Fedora's.
-includepkgs=mangowm
+# Only MangoWM and the Noctalia login screen come from Terra; everything else stays Fedora's.
+includepkgs=mangowm noctalia-greeter
 TERRA
         fi
     fi
+    # An older kit's Terra file allowed only mangowm: add the login screen.
+    if grep -qs 'added by One-Handed Fedora Remix' /etc/yum.repos.d/terra.repo \
+       && ! grep -qs 'noctalia-greeter' /etc/yum.repos.d/terra.repo; then
+        $DRY_RUN || sudo sed -i 's/^includepkgs=mangowm$/includepkgs=mangowm noctalia-greeter/' /etc/yum.repos.d/terra.repo
+    fi
     dnf_ install -y mangowm
+    [[ $LOGIN_SCREEN == noctalia ]] && dnf_ install -y noctalia-greeter
+    return 0
 }
 
 install_k9s() {
@@ -963,7 +1009,7 @@ main() {
     $ENABLE_FLATHUB    && step "Set up Flathub/Flatpaks" setup_flathub
     $SET_KEYBOARD      && step "Set console keyboard"    setup_keyboard
     step "Install system files (layout, keyd, wallpaper)" install_system_files
-    step "Set up keyd, login, Dux, wallpaper"            setup_system
+    step "Set up keyd, login, shell, wallpaper"            setup_system
     step "Install your configs (niri, Zed, LazyVim, k9s ...)" install_user_files
     step "Download LazyVim's plugins"                    setup_lazyvim
     ((${#GITHUB_SCRIPTS[@]})) && step "Run GitHub config scripts" run_github_scripts
@@ -974,7 +1020,7 @@ main() {
         warn "Details in ${LOG_FILE}"
         exit 1
     fi
-    ok "All done. Reboot, then log in: niri starts with Dux Shell."
+    ok "All done. Reboot, then log in: niri starts with ${DEFAULT_SHELL} (switch: onehand-shell dux|noctalia)."
     info "Mod = hold Right Alt (or Win). Tap Right Alt, then a letter, for ą ć ę ł ń ó ś ż ź."
     info "Mod + Insert lists every shortcut; tutorial: ~/Documents/niri-tutorial.pdf"
 }

@@ -1,0 +1,12 @@
+# One-Handed Fedora Remix defaults for Noctalia (/etc/xdg/noctalia/10-onehand.toml).
+# Loaded before your own ~/.config/noctalia/*.toml and the Settings window
+# (Mod + PgDn), so anything you set there wins.
+[theme]
+mode = "dark"
+
+[wallpaper]
+enabled = true
+fill_mode = "crop"
+
+[wallpaper.default]
+path = "/usr/share/backgrounds/onehand/default.png"

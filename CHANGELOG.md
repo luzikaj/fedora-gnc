@@ -2,6 +2,22 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-11-29 (branch `shell-toggle`)
+- **Two desktop shells, switched per user:** Dux Shell and Noctalia are both
+  installed; `onehand-shell noctalia` / `onehand-shell dux` picks one (from the
+  next login, or `--now`). The shell's autostart and keys moved out of
+  `config.kdl` / `config.conf` into `shell-dux.*` and `shell-noctalia.*`; the
+  active one is copied to `~/.config/niri/shell.kdl` and
+  `~/.config/mango/shell.conf`. Same keys with both. Dux now starts from niri
+  (`spawn-at-startup "dms" "run"`) instead of systemd, so the old
+  `niri.service.wants/dms.service` link is removed. New users get Dux
+  (`DEFAULT_SHELL` in `fedora-setup.sh`).
+- **Noctalia login screen** (greetd): right-handed Dvorak, kit wallpaper, niri
+  preselected. `onehand-greeter` falls back to the text login (tuigreet) when
+  it can't start, e.g. in a VM without 3D; `sudo touch /etc/onehand/text-login`
+  keeps the text login. `LOGIN_SCREEN=tuigreet` in `fedora-setup.sh` skips it.
+  Terra now allows `mangowm` and `noctalia-greeter`.
+
 ## 2026-11-28
 - Rune removed; **Geany** added (light GTK IDE, from Fedora). Geany keeps its
   own Ctrl keys, but every shortcut that needed Alt (Right Alt is Mod) moved to

@@ -4,7 +4,8 @@
 niri. Its **scroller** layout works like niri (windows on a strip that slides
 left and right), and on any workspace it can switch to classic **tiling**,
 **monocle** (one window at a time) or **dwindle** (spiral splits) with one key.
-Dux Shell runs on it too, so the bar, launcher, notifications, lock screen,
+The desktop shell (Dux or Noctalia, whichever `onehand-shell` picked) runs on
+it too, so the bar, launcher, notifications, lock screen,
 power menu, clipboard and screenshots are the same as under niri.
 
 ## Starting it
@@ -39,9 +40,9 @@ keycaps.
 | `'` | launcher | same |
 | `[` / `]` | notifications / clipboard | same |
 | Backspace / Pause | close / force-close | same |
-| Insert | all shortcuts (Dux) | same |
+| Insert | all shortcuts (Dux: its list; Noctalia: niri's list / the cheat-sheet image) | same |
 | Delete | lock | same |
-| PgDn | Dux settings | same |
+| PgDn | shell settings (Dux or Noctalia) | same |
 | F8 | power menu | same |
 | F9 / F10 / F12 | screenshot: window / area / screen | same |
 | F11 | audio devices | same |

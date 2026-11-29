@@ -1,0 +1,87 @@
+#!/bin/bash
+# onehand-shell: switch the desktop shell between Dux and Noctalia.
+#
+# The shell gives you the bar, launcher, notifications, clipboard, lock screen,
+# power menu and wallpaper. Your keys stay the same with either one
+# (Mod + ' launcher, [ notifications, ] clipboard, Delete lock, F8 power menu,
+# PgDn settings). The switch is per user and covers niri and Mango: it copies
+# ~/.config/niri/shell-<name>.kdl to shell.kdl and
+# ~/.config/mango/shell-<name>.conf to shell.conf.
+#
+#   onehand-shell              show which shell is active
+#   onehand-shell noctalia     use Noctalia from the next login
+#   onehand-shell dux          use Dux Shell from the next login
+#   onehand-shell dux --now    switch right away, without logging out
+
+set -uo pipefail
+
+niri_dir="$HOME/.config/niri"
+mango_dir="$HOME/.config/mango"
+
+current() {
+    local f="$niri_dir/shell.kdl"
+    [[ -r $f ]] || { echo "none"; return; }
+    sed -n '1s|^// shell: *||p' "$f"
+}
+
+usage() { sed -n '2,15s/^# \{0,1\}//p' "$0"; }
+
+want="${1:-}"
+now=false; [[ ${2:-} == --now || ${1:-} == --now ]] && now=true
+[[ $want == --now ]] && want="${2:-}"
+
+case "$want" in
+    "") echo "Active shell: $(current)"; echo "Switch: onehand-shell dux | onehand-shell noctalia"; exit 0 ;;
+    -h|--help) usage; exit 0 ;;
+    dux|noctalia) ;;
+    *) echo "Unknown shell '$want': use dux or noctalia." >&2; exit 2 ;;
+esac
+
+case "$want" in
+    dux)      bin=dms;      pkgs="dms quickshell matugen" ;;
+    noctalia) bin=noctalia; pkgs="noctalia" ;;
+esac
+if ! command -v "$bin" >/dev/null; then
+    echo "$want is not installed. Install it with:  sudo dnf install $pkgs" >&2
+    exit 1
+fi
+
+for f in "$niri_dir/shell-$want.kdl" "$mango_dir/shell-$want.conf"; do
+    [[ -r $f ]] || { echo "Missing $f: run the kit's update (update/update.sh) first." >&2; exit 1; }
+done
+
+if [[ $(current) == "$want" ]]; then
+    echo "$want is already the active shell."
+else
+    old_kdl=""
+    [[ -e $niri_dir/shell.kdl ]] && old_kdl="$(cat "$niri_dir/shell.kdl")"
+    # Dux's include files must exist before niri reads them (Dux fills them in).
+    if [[ $want == dux ]]; then
+        mkdir -p "$niri_dir/dms"
+        for f in colors layout alttab binds; do
+            [[ -e $niri_dir/dms/$f.kdl ]] || : > "$niri_dir/dms/$f.kdl"
+        done
+    fi
+    cp "$niri_dir/shell-$want.kdl" "$niri_dir/shell.kdl"
+    cp "$mango_dir/shell-$want.conf" "$mango_dir/shell.conf"
+    if command -v niri >/dev/null && ! niri validate -c "$niri_dir/config.kdl" >/dev/null 2>&1; then
+        echo "niri doesn't accept the new config; keeping the old shell." >&2
+        niri validate -c "$niri_dir/config.kdl" 2>&1 | tail -5 >&2
+        if [[ -n $old_kdl ]]; then printf '%s\n' "$old_kdl" > "$niri_dir/shell.kdl"; fi
+        exit 1
+    fi
+    echo "Shell set to $want (niri and Mango)."
+fi
+
+if $now && [[ -n ${WAYLAND_DISPLAY:-} ]]; then
+    pkill -f '^dms run' 2>/dev/null; pkill -x qs 2>/dev/null; pkill -x quickshell 2>/dev/null
+    pkill -x noctalia 2>/dev/null
+    sleep 1
+    case "$want" in
+        dux)      setsid -f dms run >/dev/null 2>&1 ;;
+        noctalia) setsid -f noctalia >/dev/null 2>&1 ;;
+    esac
+    echo "Started $want. Under Mango, log out and back in for its keys."
+else
+    echo "Log out and back in (Mod + F8) to start it, or run: onehand-shell $want --now"
+fi

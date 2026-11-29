@@ -1,0 +1,48 @@
+// shell: noctalia
+// Noctalia for niri: autostart, its overview backdrop and its keys.
+// Active copy: ~/.config/niri/shell.kdl (switch with: onehand-shell dux).
+
+spawn-at-startup "noctalia"
+
+// Lets Noctalia's notifications focus the app they came from.
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+// Noctalia's settings window floats at a fixed size.
+window-rule {
+    match app-id="^dev\\.noctalia\\.Noctalia$"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+// The overview shows Noctalia's blurred copy of the wallpaper behind the workspaces.
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+
+binds {
+    // Noctalia's session menu: lock, suspend, log out, reboot, power off
+    // (h / t or arrows, Enter to choose).
+    Mod+F8 repeat=false hotkey-overlay-title="Power menu [F8]" { spawn "noctalia" "msg" "panel-toggle" "session"; }
+    Mod+apostrophe repeat=false hotkey-overlay-title="Launcher [']" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+bracketleft repeat=false hotkey-overlay-title="Notifications & quick settings [[]" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+    Mod+bracketright repeat=false hotkey-overlay-title="Clipboard []]" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+    Mod+Insert repeat=false hotkey-overlay-title="All shortcuts [Insert]" { show-hotkey-overlay; }
+    Mod+Delete repeat=false hotkey-overlay-title="Lock screen [Delete]" { spawn "noctalia" "msg" "session" "lock"; }
+    Mod+Page_Down repeat=false hotkey-overlay-title="Noctalia settings [PgDn]" { spawn "noctalia" "msg" "settings-toggle"; }
+
+    // Media / volume / brightness keys, through Noctalia (with its on-screen pop-up).
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
+    XF86AudioMute         allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioPlay         allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
+    XF86AudioPause        allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
+    XF86AudioNext         allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
+    XF86AudioPrev         allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+}

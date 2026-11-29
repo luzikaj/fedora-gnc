@@ -14,6 +14,7 @@ CI checks this page is current.
 | [`onehand-keyboard-check`](#onehand-keyboard-check) | is right-handed Dvorak set everywhere? `--fix` repairs it |  | `--fix` asks for sudo; `--firstboot` runs as root (service) | `--firstboot` once after installing (onehand-keyboard-firstboot.service) |
 | [`onehand-monitors`](#onehand-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
 | [`onehand-second-screen`](#onehand-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
+| [`onehand-shell`](#onehand-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`onehand-snapshots`](#onehand-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
 | [`onehand-terminal`](#onehand-terminal) | Ghostty, or foot when Ghostty can't start (VMs) | Mod + Enter | no |  |
 | [`onehand-version`](#onehand-version) | installed kit version; is a newer one available? |  | no | `--notify` once a day after login |
@@ -170,6 +171,26 @@ onehand-second-screen: send windows to the second screen; wake / sleep it.
   onehand-second-screen on | off | status
 
 Which screen is which comes from onehand-monitors (run at every login).
+```
+
+## onehand-shell
+
+Installed as `/usr/local/bin/onehand-shell`.
+
+```
+onehand-shell: switch the desktop shell between Dux and Noctalia.
+
+The shell gives you the bar, launcher, notifications, clipboard, lock screen,
+power menu and wallpaper. Your keys stay the same with either one
+(Mod + ' launcher, [ notifications, ] clipboard, Delete lock, F8 power menu,
+PgDn settings). The switch is per user and covers niri and Mango: it copies
+~/.config/niri/shell-<name>.kdl to shell.kdl and
+~/.config/mango/shell-<name>.conf to shell.conf.
+
+  onehand-shell              show which shell is active
+  onehand-shell noctalia     use Noctalia from the next login
+  onehand-shell dux          use Dux Shell from the next login
+  onehand-shell dux --now    switch right away, without logging out
 ```
 
 ## onehand-snapshots
