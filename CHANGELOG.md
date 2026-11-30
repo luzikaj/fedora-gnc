@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- Starship prompt in bash and zsh too, not only fish: `/etc/profile.d/onehand-starship.sh`,
+  and the update adds one line to `~/.zshrc` when zsh is your shell.
 - `gnc-update`: one command for everything: the kit (git pull in your clone +
   `update.sh`), then the system (`dnf upgrade --refresh`, `flatpak update`),
   and whether to reboot. `gnc-update kit` / `system` / `--check`. The kit

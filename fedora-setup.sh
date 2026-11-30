@@ -188,6 +188,8 @@ SYSTEM_FILES=(
     "wallpapers/niri-helix-cheatsheet-1920x1080.png|/usr/share/backgrounds/onehand/cheatsheet.png"
     # Noctalia defaults: dark theme, the kit wallpaper (Settings / ~/.config win)
     "noctalia/10-onehand.toml|/etc/xdg/noctalia/10-onehand.toml"
+    # Starship prompt in bash and zsh too (fish loads it from its own config)
+    "starship/onehand-starship.sh|/etc/profile.d/onehand-starship.sh"
     "bin/gnc-monitors|/usr/local/bin/gnc-monitors"
     "bin/gnc-second-screen|/usr/local/bin/gnc-second-screen"
     # Mod + . : find any window by typing; Mod + , : pause the break reminders
