@@ -3,8 +3,9 @@
 # own changes in a copy and point STARSHIP_CONFIG at it if you want them kept.
 #
 # Left: you@machine, the folder you're in (from ~, inside a git repo from the
-# repo's top), git branch and status, the current Kubernetes context (and
-# namespace), then the arrow. Right: the time. Shown only when they matter:
+# repo's top), git branch and status, lines added / removed since the last
+# commit, the current Kubernetes context (and namespace), then the arrow, with
+# "sudo" before it while sudo still remembers your password. Right: the time. Shown only when they matter:
 # how long the last command took (over 2 s), its exit code when it failed,
 # the Python venv. Plain Unicode only: no Nerd Font needed.
 #
@@ -16,9 +17,9 @@ add_newline = false
 command_timeout = 800
 
 format = """
-$username$hostname$directory$git_branch$git_state$git_status\
+$username$hostname$directory$git_branch$git_state$git_status$git_metrics\
 $kubernetes$python$cmd_duration$status$jobs
-$character"""
+$sudo$character"""
 right_format = '$time'
 
 [time]
@@ -59,6 +60,20 @@ modified = '*'
 staged = '+'
 renamed = '»'
 deleted = '-'
+
+# Lines added / removed in uncommitted changes: +12 -3 (only when there are some)
+[git_metrics]
+disabled = false
+format = '([+$added]($added_style) )([-$deleted]($deleted_style) )'
+added_style = 'green'
+deleted_style = 'red'
+
+# "sudo" before the arrow while sudo won't ask for your password
+[sudo]
+disabled = false
+symbol = 'sudo'
+format = '[$symbol]($style) '
+style = 'bold yellow'
 
 [git_state]
 format = '[$state( $progress_current/$progress_total)]($style) '

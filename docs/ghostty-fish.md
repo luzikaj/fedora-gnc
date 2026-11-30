@@ -59,8 +59,8 @@ Neovim is also set as `$EDITOR` (git commit messages, `sudoedit` …).
 ### The prompt (Starship)
 
 ```
-andrzej@ultramarine in ~/g/fedora-gnc (shell-toggle) *+↑1 ⎈ prod-cluster (default)   20:04:31
-❯
+andrzej@ultramarine in ~/g/fedora-gnc (shell-toggle) *+↑1 +12 -3 ⎈ prod-cluster (default)   20:04:31
+sudo ❯
 ```
 
 | Part | Shows |
@@ -70,9 +70,11 @@ andrzej@ultramarine in ~/g/fedora-gnc (shell-toggle) *+↑1 ⎈ prod-cluster (de
 | `(shell-toggle)` | the git branch |
 | `* + ? - » ≡ !` | changed, staged, untracked, deleted, renamed files; a stash; a conflict |
 | `↑1` / `↓2` | commits not pushed yet / not pulled yet |
+| `+12 -3` | lines added / removed since the last commit |
 | `⎈ prod-cluster (default)` | the current Kubernetes context and namespace (`kubectl config use-context …`) |
 | right side | the time |
 | `took 12s`, `✗ 1` | only when a command took over 2 s / failed |
+| `sudo` | before the arrow: sudo still remembers your password (the next `sudo` won't ask; `sudo -k` forgets it) |
 | `❯` | green; red after a failed command |
 
 Settings: `~/.config/starship.toml` (the kit's update replaces it; to keep your
