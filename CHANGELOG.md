@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- **Fix:** updating from `main` a machine that had the Noctalia login screen
+  (`shell-toggle`) left greetd pointing at `gnc-greeter`, which `main` doesn't
+  install: no login screen at the next boot. The update now puts the text login back.
 - fastfetch with the kit's logo (a real picture in Ghostty, coloured blocks in
   foot and the console) and the kit version: run `fastfetch`.
 - Starship: battery level on the laptop when it's at 30 % or less (red at 15 %);

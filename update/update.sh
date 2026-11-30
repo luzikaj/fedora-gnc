@@ -166,6 +166,14 @@ fi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable mangowm xdg-desktop-portal-wlr slurp
 put "$F/mango/config.conf" "$HOME/.config/mango/config.conf"
 # The login screen lists every session and remembers the last one.
+# A machine that was on the shell-toggle branch logs in through gnc-greeter
+# (the Noctalia screen), which this branch doesn't install: without this, the
+# next boot would have no login screen. Put the text login back.
+if [[ -f /etc/greetd/config.toml ]] && grep -q 'gnc-greeter' /etc/greetd/config.toml \
+        && [[ ! -x /usr/local/bin/gnc-greeter ]]; then
+    run sudo sed -i 's|^command = .*gnc-greeter.*|command = "tuigreet --time --remember --remember-session --asterisks --sessions /usr/share/wayland-sessions --cmd niri-session"|' /etc/greetd/config.toml
+    ok "login screen: back to the text login (the Noctalia screen is on the shell-toggle branch)"
+fi
 if [[ -f /etc/greetd/config.toml ]] && grep -q 'tuigreet' /etc/greetd/config.toml \
         && ! grep -q -- '--remember-session' /etc/greetd/config.toml; then
     run sudo sed -i 's|tuigreet --time --remember |tuigreet --time --remember --remember-session --sessions /usr/share/wayland-sessions |' /etc/greetd/config.toml
