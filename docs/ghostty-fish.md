@@ -59,13 +59,14 @@ Neovim is also set as `$EDITOR` (git commit messages, `sudoedit` …).
 ### The prompt (Starship)
 
 ```
-~/g/fedora-gnc (shell-toggle) *+↑1 ⎈ prod-cluster (default)          20:04:31
+andrzej@ultramarine in ~/g/fedora-gnc (shell-toggle) *+↑1 ⎈ prod-cluster (default)   20:04:31
 ❯
 ```
 
 | Part | Shows |
 |---|---|
-| `~/g/fedora-gnc` | the folder (parent folders shortened to one letter) |
+| `andrzej@ultramarine` | you and the machine (red if you're root) |
+| `in ~/g/fedora-gnc` | the folder you're in (parent folders shortened to one letter) |
 | `(shell-toggle)` | the git branch |
 | `* + ? - » ≡ !` | changed, staged, untracked, deleted, renamed files; a stash; a conflict |
 | `↑1` / `↓2` | commits not pushed yet / not pulled yet |

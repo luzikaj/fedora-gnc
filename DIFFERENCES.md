@@ -179,7 +179,7 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
 - fish setup: no greeting, zoxide (`z folder`, `zi`), fzf key bindings
   (Ctrl+R history, Ctrl+T files, Alt+C directories), short abbreviations
   (`v` nvim, `g` git, `lg` lazygit), Neovim as `$EDITOR`.
-- **Starship prompt** in fish, bash and zsh (COPR `chronoscrat/starship`; bash / zsh via `/etc/profile.d/onehand-starship.sh` and a line in `~/.zshrc`): folder, git branch and
+- **Starship prompt** in fish, bash and zsh (COPR `chronoscrat/starship`; bash / zsh via `/etc/profile.d/onehand-starship.sh` and a line in `~/.zshrc`): you@machine, folder, git branch and
   status, the current Kubernetes context, the time on the right
   (`~/.config/starship.toml`).
 - **foot** is included as a lightweight terminal that works without GPU
