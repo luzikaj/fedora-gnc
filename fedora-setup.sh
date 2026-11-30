@@ -197,6 +197,8 @@ SYSTEM_FILES=(
     "login/noctalia-greeter.toml|/etc/onehand/noctalia-greeter.toml"
     # Which kit version is installed, and is there a newer one?
     "bin/gnc-version|/usr/local/bin/gnc-version"
+    # gnc-update: the kit (git pull + update.sh) and the system (dnf, Flatpaks) in one go
+    "bin/gnc-update|/usr/local/bin/gnc-update"
     # niri Dojo: live-checked niri lessons (two screens / one screen)
     "bin/gnc-dojo|/usr/local/bin/gnc-dojo"
     "bin/gnc-dojo-solo|/usr/local/bin/gnc-dojo-solo"

@@ -1,0 +1,134 @@
+#!/bin/bash
+# gnc-update: update everything with one command: the kit, then the system.
+#
+#   gnc-update            the kit (your clone: git pull + update.sh), then the
+#                         system (dnf upgrade, Flatpaks)
+#   gnc-update kit        only the kit: configs, keys, gnc-* commands
+#   gnc-update system     only the system: sudo dnf upgrade --refresh, flatpak update
+#   gnc-update --check    only look: is a newer kit there, how many packages
+#                         and Flatpaks have updates (changes nothing)
+#
+# The kit comes from your clone of luzikaj/fedora-gnc: the one the last
+# update ran from (REPO in /etc/onehand/version), or GNC_REPO=~/path, or
+# ~/git/fedora-gnc. No clone yet: it clones it to ~/git/fedora-gnc.
+# Every dnf run takes a snapshot first (gnc-snapshots list / undo).
+# At the end it says whether to reboot (new kernel, Mesa, niri, Dux Shell).
+
+set -uo pipefail
+# The kit update replaces this very file; bash reads scripts as it goes, so run
+# from a private copy.
+if [[ -z "${GNC_UPDATE_COPY:-}" ]]; then
+    copy="$(mktemp)"; cp "$0" "$copy"
+    GNC_UPDATE_COPY="$copy" exec bash "$copy" "$@"
+fi
+trap 'rm -f "$GNC_UPDATE_COPY"' EXIT
+VFILE="${ONEHAND_VERSION_FILE:-/etc/onehand/version}"
+URL="https://github.com/luzikaj/fedora-gnc.git"
+DNF_SKIP="--setopt=skip_if_unavailable=True"
+
+info() { printf '\e[1;34m==>\e[0m %s\n' "$*"; }
+ok()   { printf '\e[1;32m ✓\e[0m  %s\n' "$*"; }
+warn() { printf '\e[1;33m !\e[0m  %s\n' "$*" >&2; }
+die()  { printf '\e[1;31m ✗\e[0m  %s\n' "$*" >&2; exit 1; }
+
+what="${1:-all}"
+case "$what" in
+    all|kit|system|--check) ;;
+    -h|--help) sed -n '2,/^$/p' "$GNC_UPDATE_COPY" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) die "Unknown: $what (gnc-update, gnc-update kit, gnc-update system, gnc-update --check)" ;;
+esac
+[[ $EUID -ne 0 ]] || die "Run it as yourself (not with sudo); it asks for sudo where needed."
+
+# ------------------------------------------------------------ the clone
+find_repo() {
+    local r="${GNC_REPO:-${ONEHAND_REPO:-}}"
+    [[ -z "$r" && -r "$VFILE" ]] && r="$(sed -n 's/^REPO=//p' "$VFILE")"
+    for d in "$r" "$HOME/git/fedora-gnc"; do
+        [[ -n "$d" && -x "$d/update/update.sh" && -d "$d/.git" ]] && { echo "$d"; return 0; }
+    done
+    return 1
+}
+
+# Packages whose update wants a reboot (or a new login, for the desktop).
+REBOOT_PKGS="kernel-core mesa-dri-drivers mesa-vulkan-drivers niri dms systemd glibc keyd"
+pkg_versions() { rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE}\n' $REBOOT_PKGS 2>/dev/null | grep -v 'not installed' | sort; }
+
+# ------------------------------------------------------------ --check
+if [[ "$what" == --check ]]; then
+    info "Kit"
+    if command -v gnc-version >/dev/null; then gnc-version; else warn "gnc-version is missing"; fi
+    echo
+    info "System packages (dnf)"
+    n="$(dnf $DNF_SKIP check-upgrade --refresh -q 2>/dev/null | awk 'NF>=3 && $1 ~ /\./' | wc -l)"
+    echo "    ${n} package(s) can be updated"
+    if command -v flatpak >/dev/null; then
+        info "Flatpaks"
+        n="$(flatpak remote-ls --updates --columns=application 2>/dev/null | grep -c . || true)"
+        echo "    ${n} Flatpak(s) can be updated"
+    fi
+    echo
+    echo "Update all of it: gnc-update"
+    exit 0
+fi
+
+sudo -v || die "This needs sudo."
+before="$(pkg_versions)"
+failed=0
+
+# ------------------------------------------------------------ kit
+if [[ "$what" == all || "$what" == kit ]]; then
+    info "Kit: One-Handed Fedora Remix (configs, keys, gnc-* commands)"
+    if ! repo="$(find_repo)"; then
+        info "No clone of the kit yet: cloning it to ~/git/fedora-gnc"
+        mkdir -p "$HOME/git" && git clone -q "$URL" "$HOME/git/fedora-gnc" \
+            || die "Couldn't clone ${URL} (network?)"
+        repo="$HOME/git/fedora-gnc"
+    fi
+    echo "    from ${repo}"
+    branch="$(git -C "$repo" branch --show-current)"
+    [[ "$branch" == main ]] || warn "the clone is on branch '${branch}', not main"
+    if ! git -C "$repo" pull --ff-only -q; then
+        warn "git pull failed in ${repo} (local changes or commits? see: git -C ${repo} status)"
+        warn "updating from the clone as it is"
+    fi
+    if (cd "$repo/update" && ./update.sh); then
+        ok "kit: $(gnc-version --short 2>/dev/null || echo updated)"
+    else
+        warn "the kit update stopped with an error (its messages are above); the system update still runs"
+        failed=1
+    fi
+    echo
+fi
+
+# ------------------------------------------------------------ system
+if [[ "$what" == all || "$what" == system ]]; then
+    info "System: every package (sudo dnf upgrade --refresh)"
+    echo "    A snapshot is taken first: gnc-snapshots list / undo"
+    if sudo dnf $DNF_SKIP upgrade --refresh -y; then
+        ok "packages up to date"
+    else
+        warn "dnf stopped with an error (above). Often a mirror hiccup: run gnc-update system again"
+        failed=1
+    fi
+    if command -v flatpak >/dev/null; then
+        info "Flatpaks (Flathub apps: Speech Note, Obsidian, …)"
+        if flatpak update -y --noninteractive; then ok "Flatpaks up to date"
+        else warn "flatpak update stopped with an error (above)"; failed=1; fi
+    fi
+    echo
+fi
+
+# ------------------------------------------------------------ afterwards
+after="$(pkg_versions)"
+changed="$(comm -13 <(echo "$before") <(echo "$after") | awk '{print $1}' | sort -u | tr '\n' ' ')"
+if [[ " $changed " == *" niri "* ]] && command -v niri >/dev/null; then
+    if niri validate >/dev/null 2>&1; then ok "niri config still valid with the new niri"
+    else warn "niri's new version doesn't accept your config: run  niri validate  and send the output"; failed=1; fi
+fi
+newest_kernel="$(rpm -q kernel-core --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' 2>/dev/null | sort -V | tail -1)"
+if [[ -n "$changed" ]] || { [[ -n "$newest_kernel" ]] && [[ "$newest_kernel" != "$(uname -r)" ]]; }; then
+    warn "updated: ${changed:-kernel }-> reboot when it suits you:  sudo reboot"
+else
+    ok "no reboot needed"
+fi
+exit "$failed"

@@ -123,7 +123,7 @@ and terminal keys.
   asleep unless a window is sent there; `ONEHAND_LAYOUT=split` restores a fixed
   two-screen layout.
 - **Window rules** (`onehand-rules.kdl`) open apps where they belong:
-  - Brave, Brave Nightly, Chrome → `web` (two-thirds width)
+  - Brave, Brave Nightly, Chrome: two-thirds width, on the workspace you're on
   - Zed, Ghostty, JetBrains IDEs → `code`
   - Obsidian → `notes`
   - Speech Note, the volume mixer, picture-in-picture and file pickers float;

@@ -4,16 +4,16 @@
 // onehand-monitors.kdl, which `gnc-monitors` writes at every login,
 // all on the main screen (the second screen shows the cheat sheet; Mod + End sends windows there):
 //   code   -> Zed, Ghostty, JetBrains IDEs
-//   web    -> Brave, Brave Nightly, Chrome
+//   web    -> (free; browsers open where you are)
 //   notes  -> Obsidian
 //   vm     -> virt-manager, VM windows
 // To stop an app moving, delete its `open-on-workspace` line.
 
-// ---- your main browsers -> "web", two thirds wide
+// ---- your main browsers: two thirds wide, opened on the strip you're on
+// (next to the window you're in), not moved to another workspace.
 // (Brave, Brave Nightly, Chrome)
 window-rule {
     match app-id=r#"^(brave-browser|brave-browser-nightly|google-chrome)$"#
-    open-on-workspace "web"
     default-column-width { proportion 0.66667; }
 }
 

@@ -296,7 +296,19 @@ GitHub through `gh` if you're logged in. Once a day after login a notification
 also says when a newer kit exists. `gnc-version --check` exits 0 (up to
 date), 10 (newer kit) or 2 (can't tell), for scripts.
 
-Then, from the repository, on the machine to update:
+The short way: **`gnc-update`** does all of it. It pulls your clone (or clones
+the kit to `~/git/fedora-gnc` the first time), runs `update/update.sh`, then
+updates the whole system (`sudo dnf upgrade --refresh`, `flatpak update`), and
+says at the end whether to reboot. Run it as yourself; it asks for sudo.
+
+```
+gnc-update            # the kit, then the system
+gnc-update kit        # only the kit
+gnc-update system     # only dnf + Flatpaks
+gnc-update --check    # only look: newer kit? how many updates?
+```
+
+By hand instead, from the repository, on the machine to update:
 
 ```
 git pull

@@ -17,6 +17,7 @@ CI checks this page is current.
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
 | [`gnc-terminal`](#gnc-terminal) | Ghostty, or foot when Ghostty can't start (VMs) | Mod + Enter | no |  |
+| [`gnc-update`](#gnc-update) | update everything: the kit, then the system (dnf, Flatpaks); says when to reboot |  | asks for sudo itself; run it as you |  |
 | [`gnc-version`](#gnc-version) | installed kit version; is a newer one available? |  | no | `--notify` once a day after login |
 | [`gnc-welcome`](#gnc-welcome) | the Welcome window: install, first steps, keys, updates |  | no | on the live USB and at the first login |
 | [`gnc-windows`](#gnc-windows) | find any open window by typing, jump to it | Mod + . | no |  |
@@ -233,6 +234,27 @@ Ghostty needs working 3D graphics; in virtual machines without them it closes
 straight away. Then foot (drawn without the GPU) opens instead, and is used
 directly for the rest of this login.
   gnc-terminal [ARGS…]   extra arguments go to the terminal
+```
+
+## gnc-update
+
+Installed as `/usr/local/bin/gnc-update`. More in [../BUILDING.md](../BUILDING.md#8-update-machines-that-are-already-set-up).
+
+```
+gnc-update: update everything with one command: the kit, then the system.
+
+  gnc-update            the kit (your clone: git pull + update.sh), then the
+                        system (dnf upgrade, Flatpaks)
+  gnc-update kit        only the kit: configs, keys, gnc-* commands
+  gnc-update system     only the system: sudo dnf upgrade --refresh, flatpak update
+  gnc-update --check    only look: is a newer kit there, how many packages
+                        and Flatpaks have updates (changes nothing)
+
+The kit comes from your clone of luzikaj/fedora-gnc: the one the last
+update ran from (REPO in /etc/onehand/version), or GNC_REPO=~/path, or
+~/git/fedora-gnc. No clone yet: it clones it to ~/git/fedora-gnc.
+Every dnf run takes a snapshot first (gnc-snapshots list / undo).
+At the end it says whether to reboot (new kernel, Mesa, niri, Dux Shell).
 ```
 
 ## gnc-version
