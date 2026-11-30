@@ -110,7 +110,7 @@ case "${1:-}" in
             notify-send -a "One-Handed Fedora Remix" -i system-software-update \
                 "Kit update available: $NEW change(s)" \
                 "$(head -3 <<<"$LOG")
-Run: gnc-version   (then git pull && update/update.sh)" 2>/dev/null || true
+Update: gnc-update   (details: gnc-version)" 2>/dev/null || true
         fi
         exit 0 ;;
     ""|--status) ;;
@@ -134,12 +134,7 @@ if check; then
         sed 's/^/    /' <<<"$LOG"
         (( NEW > 15 )) && echo "    …"
         echo
-        if [[ -n "$REPO" ]]; then
-            echo "  Update:  cd $REPO && git pull && update/update.sh"
-        else
-            echo "  Update:  git pull in your clone of the repo, then update/update.sh"
-            echo "           (or run the newest onehand-update package)"
-        fi
+        echo "  Update:  gnc-update   (the kit and the system; gnc-update kit for the kit only)"
     fi
 else
     echo "${D}  Can't check for a newer kit: $WHY.${R}"

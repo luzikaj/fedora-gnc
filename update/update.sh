@@ -317,6 +317,7 @@ fi
 
 # Record the kit version (gnc-version reads it).
 put "$F/bin/gnc-version" /usr/local/bin/gnc-version sudo 755
+put "$F/bin/gnc-update" /usr/local/bin/gnc-update sudo 755
 
 # The kit's commands were renamed onehand-* -> gnc-* (2026-11-29): point the
 # places that call them at the new names, then remove the old copies.
