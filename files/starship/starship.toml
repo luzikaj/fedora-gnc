@@ -18,7 +18,7 @@ command_timeout = 800
 
 format = """
 $username$hostname$directory$git_branch$git_state$git_status$git_metrics\
-$kubernetes$python$cmd_duration$status$jobs
+$kubernetes$python$cmd_duration$status$jobs$battery
 $sudo$character"""
 right_format = '$time'
 
@@ -67,6 +67,24 @@ disabled = false
 format = '([+$added]($added_style) )([-$deleted]($deleted_style) )'
 added_style = 'green'
 deleted_style = 'red'
+
+# Battery: only on a machine that has one (the laptop), and only when it runs
+# low: yellow at 30 % and below, red at 15 % and below. ⚡ = charging.
+[battery]
+full_symbol = 'bat '
+charging_symbol = '⚡'
+discharging_symbol = 'bat '
+unknown_symbol = 'bat '
+empty_symbol = 'bat '
+format = '[$symbol$percentage]($style) '
+
+[[battery.display]]
+threshold = 15
+style = 'bold red'
+
+[[battery.display]]
+threshold = 30
+style = 'bold yellow'
 
 # "sudo" before the arrow while sudo won't ask for your password
 [sudo]

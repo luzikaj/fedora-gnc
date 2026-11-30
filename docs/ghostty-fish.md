@@ -74,6 +74,7 @@ sudo ❯
 | `⎈ prod-cluster (default)` | the current Kubernetes context and namespace (`kubectl config use-context …`) |
 | right side | the time |
 | `took 12s`, `✗ 1` | only when a command took over 2 s / failed |
+| `bat 18%` | laptop only, when the battery is at 30 % or less (red at 15 %); `⚡` = charging |
 | `sudo` | before the arrow: sudo still remembers your password (the next `sudo` won't ask; `sudo -k` forgets it) |
 | `❯` | green; red after a failed command |
 
