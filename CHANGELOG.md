@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- `gnc-login`: switch to the kit's login screen (`gnc-login greetd`: Noctalia where
+  the kit has it, else the text login; `gnc-login text`) and back to the one you
+  had (`gnc-login back`: SDDM on Ultramarine / KDE, GDM on GNOME). Machines
+  that came with another login manager kept it until now. `docs/login.md`.
 - Starship prompt in bash and zsh too, not only fish: `/etc/profile.d/onehand-starship.sh`,
   and the update adds one line to `~/.zshrc` when zsh is your shell.
 - `gnc-update`: one command for everything: the kit (git pull in your clone +

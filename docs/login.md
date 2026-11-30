@@ -1,0 +1,40 @@
+# Login screen
+
+A fresh install of the kit (the ISO, or `fedora-setup.sh` on a machine
+without a login screen) logs in through **greetd**: the kit's text login
+(niri preselected, F3 for the session list, remembers your last pick), or on
+the `shell-toggle` branch the **Noctalia** login screen, which falls back to
+the text login when it can't start (a VM without 3D).
+
+A machine that already had a login screen keeps it: on **Ultramarine** or
+Fedora KDE that's **SDDM** (the KDE screen), on Fedora Workstation **GDM**.
+The kit only sets right-handed Dvorak there. To switch, use `gnc-login`:
+
+```
+gnc-login             # which login screen is in use
+gnc-login greetd      # the kit's: Noctalia where the kit has it, else the text login
+gnc-login text        # the kit's text login only
+gnc-login back        # back to the one you had (SDDM, GDM, …)
+```
+
+Run it as yourself (it asks for sudo). The change shows from the **next boot**;
+switching straight away would end your session. Nothing is uninstalled, so
+`gnc-login back` always works; the one you had is remembered in
+`/etc/onehand/previous-login`.
+
+## If the new login screen doesn't come up
+
+Black screen or a blinking cursor after the reboot:
+
+1. **Ctrl + Alt + F3**, log in with your user name and password.
+2. `gnc-login back`, then `sudo reboot`.
+
+The Noctalia screen writes why it fell back to the text login to
+`/var/log/noctalia-greeter/gnc-greeter.log`. To keep the text login for good:
+`gnc-login text` (or `sudo touch /etc/onehand/text-login`).
+
+## Keyboard
+
+The text login uses the console's keyboard layout, the Noctalia screen and
+SDDM their own; all should be right-handed Dvorak. If one isn't:
+`gnc-keyboard-check --fix` (see [keyboard.md](keyboard.md)).

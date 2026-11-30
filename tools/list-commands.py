@@ -23,6 +23,7 @@ DOC = {
     "gnc-snapshots": "snapshots.md",
     "gnc-version": "../BUILDING.md",
     "gnc-update": "../BUILDING.md#8-update-machines-that-are-already-set-up",
+    "gnc-login": "login.md",
     "gnc-welcome": "welcome.md",
     "gnc-windows": "niri.md#finding-a-window",
     "install-lfk": "lfk.md",
@@ -32,6 +33,7 @@ ROOT_NOTE = {
     "gnc-keyboard-check": "`--fix` asks for sudo; `--firstboot` runs as root (service)",
     "gnc-snapshots": "`setup`, `undo` (sudo); `list` / `files` work as you (wheel group)",
     "gnc-update": "asks for sudo itself; run it as you",
+    "gnc-login": "asks for sudo itself; run it as you",
     "install-jetbrains-toolbox": "yes (run with sudo)",
     "install-lfk": "yes (run with sudo)",
 }
@@ -55,6 +57,7 @@ SUMMARY = {
     "gnc-snapshots": "Btrfs snapshots: list, undo an update, get back a file",
     "gnc-terminal": "Ghostty, or foot when Ghostty can't start (VMs)",
     "gnc-version": "installed kit version; is a newer one available?",
+    "gnc-login": "the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM",
     "gnc-update": "update everything: the kit, then the system (dnf, Flatpaks); says when to reboot",
     "gnc-welcome": "the Welcome window: install, first steps, keys, updates",
     "gnc-windows": "find any open window by typing, jump to it",
