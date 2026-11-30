@@ -99,6 +99,30 @@ holds `code` and `vm`, the second `web` and `notes`, and it stays awake.
 and whenever it's empty, waking it only for Mod + End. After plugging in a screen, run
 `gnc-monitors`.
 
+### Resolution and scale
+
+Leave the **resolution** at each screen's native one (niri picks it by itself)
+and make text bigger or smaller with the **scale**: niri scales sharply, also
+in steps like 1.25. A good start: 24″ 1080p and 27″ 1440p at scale 1 (1.25 if
+text feels small), 27″ 4K at 1.5, the 14″ laptop (1080p) at 1.25.
+
+`gnc-monitors` writes `~/.config/niri/onehand-monitors.kdl` at every login, so
+don't edit that file; set these in `~/.config/environment.d/onehand.conf`:
+
+```
+ONEHAND_MAIN_SCALE=1.25
+ONEHAND_MAIN_MODE=2560x1440@143.912     # only to pick a mode other than the best one
+ONEHAND_SECOND_SCALE=1
+ONEHAND_SECOND_MODE=
+```
+
+Then log in again; `gnc-monitors` places the screens side by side for the
+sizes they end up with. `MAIN_*` also apply when there's only one screen (the
+laptop). `gnc-monitors --modes` lists each screen's size, resolutions (`*` in
+use, `+` the screen's preferred) and current scale. To try a value without
+logging out: `ONEHAND_MAIN_SCALE=1.25 gnc-monitors` (it lasts until the next
+login). Mango sets screens by itself (the screen's best mode, scale 1).
+
 ## Voice (Speech Note)
 
 | Mod + | Action | Keycap |

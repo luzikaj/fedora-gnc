@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- Screen resolution and scale in `gnc-monitors`: `ONEHAND_MAIN_MODE` / `_SCALE`,
+  `ONEHAND_SECOND_MODE` / `_SCALE` in `~/.config/environment.d/onehand.conf` (the
+  screens are placed side by side for their scaled size); `gnc-monitors --modes`
+  lists the resolutions. `docs/niri.md`, "Resolution and scale".
 - `gnc-login`: switch to the kit's login screen (`gnc-login greetd`: Noctalia where
   the kit has it, else the text login; `gnc-login text`) and back to the one you
   had (`gnc-login back`: SDDM on Ultramarine / KDE, GDM on GNOME). Machines
