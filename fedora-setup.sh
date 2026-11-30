@@ -185,6 +185,8 @@ SYSTEM_FILES=(
     "bin/gnc-version|/usr/local/bin/gnc-version"
     # gnc-update: the kit (git pull + update.sh) and the system (dnf, Flatpaks) in one go
     "bin/gnc-update|/usr/local/bin/gnc-update"
+    # gnc-login: the kit's login screen (greetd) or back to SDDM / GDM
+    "bin/gnc-login|/usr/local/bin/gnc-login"
     # niri Dojo: live-checked niri lessons (two screens / one screen)
     "bin/gnc-dojo|/usr/local/bin/gnc-dojo"
     "bin/gnc-dojo-solo|/usr/local/bin/gnc-dojo-solo"

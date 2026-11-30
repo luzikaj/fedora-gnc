@@ -1,0 +1,125 @@
+#!/bin/bash
+# gnc-login: choose the login screen: the kit's (greetd) or the one you had.
+#
+#   gnc-login             which login screen is in use
+#   gnc-login greetd      the kit's login screen: the Noctalia screen where the
+#                         kit has it (branch shell-toggle), else the text login;
+#                         niri preselected, F3 for the session list
+#   gnc-login text        the kit's text login (tuigreet) only
+#   gnc-login back        back to the login screen you had before (SDDM on
+#                         Ultramarine / KDE, GDM on GNOME, …)
+#
+# The change shows from the next boot (switching now would end your session).
+# Nothing is uninstalled, so `gnc-login back` always works. If the new login
+# screen doesn't come up: Ctrl + Alt + F3, log in, gnc-login back, sudo reboot.
+
+set -euo pipefail
+PREV_FILE=/etc/onehand/previous-login
+TUI='tuigreet --time --remember --remember-session --asterisks --sessions /usr/share/wayland-sessions --cmd niri-session'
+
+info() { printf '\e[1;34m==>\e[0m %s\n' "$*"; }
+ok()   { printf '\e[1;32m ✓\e[0m  %s\n' "$*"; }
+warn() { printf '\e[1;33m !\e[0m  %s\n' "$*" >&2; }
+die()  { printf '\e[1;31m ✗\e[0m  %s\n' "$*" >&2; exit 1; }
+
+current() {
+    local l=/etc/systemd/system/display-manager.service
+    [[ -L "$l" ]] && basename "$(readlink -f "$l")" .service || echo none
+}
+
+describe() {
+    local dm; dm="$(current)"
+    case "$dm" in
+        greetd)
+            if grep -qs 'gnc-greeter' /etc/greetd/config.toml; then
+                if [[ -e /etc/onehand/text-login ]]; then echo "greetd: text login (/etc/onehand/text-login is set)"
+                else echo "greetd: Noctalia login screen (text login if it can't start)"; fi
+            else echo "greetd: text login (tuigreet)"; fi ;;
+        sddm) echo "SDDM (the KDE / Ultramarine login screen)" ;;
+        gdm)  echo "GDM (the GNOME login screen)" ;;
+        none) echo "none (text console login)" ;;
+        *)    echo "$dm" ;;
+    esac
+}
+
+mode="${1:-status}"
+case "$mode" in
+    status)
+        echo "Login screen: $(describe)"
+        [[ -r "$PREV_FILE" ]] && echo "Before the kit's: $(cat "$PREV_FILE")  (gnc-login back)"
+        exit 0 ;;
+    greetd|text|back) ;;
+    -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) die "Unknown: $mode (gnc-login, gnc-login greetd, gnc-login text, gnc-login back)" ;;
+esac
+[[ $EUID -ne 0 ]] || die "Run it as yourself; it asks for sudo."
+sudo -v || die "This needs sudo."
+dm="$(current)"
+
+# ------------------------------------------------------------------ back
+if [[ "$mode" == back ]]; then
+    prev="$(cat "$PREV_FILE" 2>/dev/null || true)"
+    if [[ -z "$prev" ]]; then
+        for d in sddm gdm lightdm lxdm; do
+            systemctl cat "$d.service" >/dev/null 2>&1 && { prev="$d"; break; }
+        done
+    fi
+    [[ -n "$prev" ]] || die "No other login manager is installed (sudo dnf install sddm, then gnc-login back)."
+    [[ "$dm" == "$prev" ]] && { ok "already using $prev"; exit 0; }
+    systemctl cat "$prev.service" >/dev/null 2>&1 || die "$prev isn't installed any more (sudo dnf install $prev)."
+    info "Switching the login screen: $dm -> $prev"
+    [[ "$dm" == none ]] || sudo systemctl disable "$dm.service"
+    sudo systemctl enable --force "$prev.service"
+    ok "from the next boot: $prev. Reboot when it suits you: sudo reboot"
+    exit 0
+fi
+
+# ------------------------------------------------------------------ greetd / text
+info "Installing greetd and the text login (if needed)"
+sudo dnf install -y --setopt=skip_if_unavailable=True greetd tuigreet >/dev/null \
+    || die "Couldn't install greetd / tuigreet (network?)."
+
+noctalia=false
+if [[ "$mode" == greetd && -x /usr/local/bin/gnc-greeter ]]; then
+    if command -v noctalia-greeter-session >/dev/null \
+       || sudo dnf install -y --setopt=skip_if_unavailable=True noctalia-greeter >/dev/null 2>&1; then
+        command -v noctalia-greeter-session >/dev/null && noctalia=true
+    fi
+    $noctalia || warn "the Noctalia login screen isn't available here; using the text login"
+fi
+
+if $noctalia; then
+    info "Setting up the Noctalia login screen"
+    sudo bash -c '
+        printf "d /var/lib/noctalia-greeter 0750 greetd greetd -\nd /var/log/noctalia-greeter 0750 greetd greetd -\n" > /etc/tmpfiles.d/noctalia-greeter.conf
+        systemd-tmpfiles --create noctalia-greeter.conf
+        GREETER_USER=greetd noctalia-greeter-apply-appearance --setup-system >/dev/null 2>&1 || true
+        if [ -f /etc/onehand/noctalia-greeter.toml ] && ! grep -qs "One-Handed Fedora Remix" /var/lib/noctalia-greeter/greeter.toml; then
+            install -m 644 /etc/onehand/noctalia-greeter.toml /var/lib/noctalia-greeter/greeter.toml
+        fi
+        chown -R greetd:greetd /var/lib/noctalia-greeter /var/log/noctalia-greeter
+        rm -f /etc/onehand/text-login'
+    cmd="/usr/local/bin/gnc-greeter"
+else
+    cmd="$TUI"
+fi
+
+info "Writing /etc/greetd/config.toml"
+sudo mkdir -p /etc/greetd /etc/onehand
+[[ -f /etc/greetd/config.toml ]] && sudo cp -a /etc/greetd/config.toml "/etc/greetd/config.toml.bak.$(date +%Y%m%d-%H%M%S)"
+printf '# greetd: login screen on tty1 (written by gnc-login)\n[terminal]\nvt = 1\n\n[default_session]\ncommand = "%s"\nuser = "greetd"\n' "$cmd" \
+    | sudo tee /etc/greetd/config.toml >/dev/null
+
+if [[ "$dm" != greetd ]]; then
+    [[ "$dm" == none ]] || echo "$dm" | sudo tee "$PREV_FILE" >/dev/null
+    info "Switching the login screen: $dm -> greetd"
+    [[ "$dm" == none ]] || sudo systemctl disable "$dm.service"
+    sudo systemctl enable --force greetd.service
+fi
+command -v restorecon >/dev/null && sudo restorecon -R /etc/greetd /etc/onehand 2>/dev/null || true
+
+if $noctalia; then ok "from the next boot: the Noctalia login screen (text login if it can't start)"
+else ok "from the next boot: the text login (niri preselected, F3 = session list)"; fi
+echo "    Reboot when it suits you: sudo reboot"
+echo "    Doesn't come up? Ctrl + Alt + F3, log in, gnc-login back, sudo reboot"
+echo "    Wrong keyboard on the text login? gnc-keyboard-check --fix"

@@ -326,6 +326,11 @@ fi
 # Record the kit version (gnc-version reads it).
 put "$F/bin/gnc-version" /usr/local/bin/gnc-version sudo 755
 put "$F/bin/gnc-update" /usr/local/bin/gnc-update sudo 755
+put "$F/bin/gnc-login" /usr/local/bin/gnc-login sudo 755
+if [[ -L /etc/systemd/system/display-manager.service ]] \
+   && ! systemctl is-enabled --quiet greetd.service 2>/dev/null; then
+    ok "login screen: $(basename "$(readlink -f /etc/systemd/system/display-manager.service)" .service) kept; the kit's: gnc-login greetd (docs: login.md)"
+fi
 
 # The kit's commands were renamed onehand-* -> gnc-* (2026-11-29): point the
 # places that call them at the new names, then remove the old copies.

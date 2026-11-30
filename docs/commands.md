@@ -12,6 +12,7 @@ CI checks this page is current.
 | [`gnc-dojo`](#gnc-dojo) | hands-on niri lessons, checked live (two screens; one-screen course by itself) |  | no |  |
 | [`gnc-dojo-solo`](#gnc-dojo-solo) | the one-screen (laptop) niri lessons |  | no |  |
 | [`gnc-keyboard-check`](#gnc-keyboard-check) | is right-handed Dvorak set everywhere? `--fix` repairs it |  | `--fix` asks for sudo; `--firstboot` runs as root (service) | `--firstboot` once after installing (onehand-keyboard-firstboot.service) |
+| [`gnc-login`](#gnc-login) | the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM |  | asks for sudo itself; run it as you |  |
 | [`gnc-monitors`](#gnc-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
@@ -123,6 +124,26 @@ Layers checked:
   login screen                         the login manager in use (SDDM keeps
                                        its own file; the others follow X11)
   key remapping                        keyd (Right Alt, sticky Ctrl/Shift)
+```
+
+## gnc-login
+
+Installed as `/usr/local/bin/gnc-login`. More in [login.md](login.md).
+
+```
+gnc-login: choose the login screen: the kit's (greetd) or the one you had.
+
+  gnc-login             which login screen is in use
+  gnc-login greetd      the kit's login screen: the Noctalia screen where the
+                        kit has it (branch shell-toggle), else the text login;
+                        niri preselected, F3 for the session list
+  gnc-login text        the kit's text login (tuigreet) only
+  gnc-login back        back to the login screen you had before (SDDM on
+                        Ultramarine / KDE, GDM on GNOME, …)
+
+The change shows from the next boot (switching now would end your session).
+Nothing is uninstalled, so `gnc-login back` always works. If the new login
+screen doesn't come up: Ctrl + Alt + F3, log in, gnc-login back, sudo reboot.
 ```
 
 ## gnc-monitors
