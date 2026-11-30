@@ -2,10 +2,11 @@
 # Lives in ~/.config/starship.toml; the kit's update replaces it, so keep your
 # own changes in a copy and point STARSHIP_CONFIG at it if you want them kept.
 #
-# Left: folder, git branch and status, the current Kubernetes context (and
+# Left: you@machine, the folder you're in (from ~, inside a git repo from the
+# repo's top), git branch and status, the current Kubernetes context (and
 # namespace), then the arrow. Right: the time. Shown only when they matter:
 # how long the last command took (over 2 s), its exit code when it failed,
-# the Python venv, user@host over SSH. Plain Unicode only: no Nerd Font needed.
+# the Python venv. Plain Unicode only: no Nerd Font needed.
 #
 # Docs: https://starship.rs/config/   Check it: starship explain
 
@@ -31,10 +32,13 @@ success_symbol = '[❯](bold green)'
 error_symbol = '[❯](bold red)'
 
 [directory]
-truncation_length = 3
+# The whole path from ~ (or from the repo's top), long folder names cut to
+# their first letter except the last one: ~/g/fedora-gnc/update
+truncation_length = 8
 truncation_symbol = '…/'
 fish_style_pwd_dir_length = 1
 style = 'bold cyan'
+format = 'in [$path]($style)[$read_only]($read_only_style) '
 read_only = ' (read-only)'
 
 [git_branch]
@@ -89,9 +93,14 @@ detect_files = []
 detect_extensions = []
 detect_folders = []
 
+# you@machine at the start, always (red when you're root).
 [username]
-format = '[$user]($style)@'
+show_always = true
+style_user = 'bold green'
+style_root = 'bold red'
+format = '[$user]($style)'
 
 [hostname]
-ssh_only = true
-format = '[$hostname]($style) '
+ssh_only = false
+style = 'bold green'
+format = '@[$hostname]($style) '

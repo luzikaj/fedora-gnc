@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- Starship prompt starts with you@machine and the folder you're in:
+  `andrzej@ultramarine in ~/g/fedora-gnc/update (main) ❯`.
 - Screen resolution and scale in `gnc-monitors`: `ONEHAND_MAIN_MODE` / `_SCALE`,
   `ONEHAND_SECOND_MODE` / `_SCALE` in `~/.config/environment.d/onehand.conf` (the
   screens are placed side by side for their scaled size); `gnc-monitors --modes`
