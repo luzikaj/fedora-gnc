@@ -13,6 +13,11 @@ status is-interactive; or exit
 set -g fish_greeting
 
 if type -q zoxide
+    # fish 4.8+ keeps cd.fish inside the fish binary; zoxide before 0.9.9 looks
+    # for it on disk and warns at every terminal. Give it its copy of cd first.
+    if not functions -q __zoxide_cd_internal
+        functions cd | string replace --regex -- '^function cd\s' 'function __zoxide_cd_internal ' | source
+    end
     zoxide init fish | source
 end
 

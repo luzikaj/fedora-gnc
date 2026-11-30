@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- **Fix:** fish 4.8 printed "Path '/usr/share/fish/functions' does not exist" at
+  every new terminal (zoxide before 0.9.9 reads fish's `cd.fish` from disk).
 - fastfetch with the kit's logo (a real picture in Ghostty, coloured blocks in
   foot and the console) and the kit version: run `fastfetch`.
 - Starship: battery level on the laptop when it's at 30 % or less (red at 15 %);
