@@ -175,6 +175,8 @@ SYSTEM_FILES=(
     "xkb/dvorak_r_pl|/etc/xkb/symbols/dvorak_r_pl"
     "keyd/default.conf|/etc/keyd/default.conf"
     "wallpapers/onehanded-remix-2560x1440.png|/usr/share/backgrounds/onehand/default.png"
+    # Starship prompt in bash and zsh too (fish loads it from its own config)
+    "starship/onehand-starship.sh|/etc/profile.d/onehand-starship.sh"
     "bin/gnc-monitors|/usr/local/bin/gnc-monitors"
     "bin/gnc-second-screen|/usr/local/bin/gnc-second-screen"
     # Mod + . : find any window by typing; Mod + , : pause the break reminders

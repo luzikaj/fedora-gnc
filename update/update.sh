@@ -109,7 +109,15 @@ put "$F/yazi/keymap.toml" "$HOME/.config/yazi/keymap.toml"
 run sudo dnf $DNF_SKIP copr enable -y chronoscrat/starship
 run sudo dnf $DNF_SKIP install -y --skip-unavailable starship
 put "$F/starship/starship.toml" "$HOME/.config/starship.toml"
-ok "prompt: Starship (folder, git, ⎈ Kubernetes context, time; ~/.config/starship.toml)"
+# The same prompt in bash and zsh: bash through /etc/profile.d; zsh doesn't read
+# that for every terminal, so ~/.zshrc gets one line (if zsh is your shell).
+put "$F/starship/onehand-starship.sh" /etc/profile.d/onehand-starship.sh sudo
+if [[ "${SHELL:-}" == */zsh || -f "$HOME/.zshrc" ]] && ! grep -qs 'starship init zsh' "$HOME/.zshrc"; then
+    if $DRY; then printf '    [dry-run] add the Starship line to ~/.zshrc\n'
+    else printf '\n# One-Handed Fedora Remix: Starship prompt (~/.config/starship.toml)\ncommand -v starship >/dev/null && eval "$(starship init zsh)"\n' >> "$HOME/.zshrc"
+    fi
+fi
+ok "prompt: Starship in fish, bash and zsh (folder, git, ⎈ Kubernetes context, time; ~/.config/starship.toml)"
 ok "yazi: type y in the terminal; e h t d to move, ~ for every key (docs: yazi.md)"
 
 # Helix: the same keys as LazyVim and Zed (command: hx)
