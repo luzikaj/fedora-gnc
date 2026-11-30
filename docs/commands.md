@@ -8,7 +8,7 @@ CI checks this page is current.
 
 | Command | What it does | Key | Needs sudo | Runs by itself |
 |---|---|---|---|---|
-| [`gnc-breaks`](#gnc-breaks) | break reminders for the working hand; pause, status, a break now | Mod + , (`pause`) | no | `daemon` at every niri / Mango login |
+| [`gnc-breaks`](#gnc-breaks) | break reminders for the working hand; pause, status, a break now | Mod + , (`pause`) | no | `daemon` at every niri login |
 | [`gnc-dojo`](#gnc-dojo) | hands-on niri lessons, checked live (two screens; one-screen course by itself) |  | no |  |
 | [`gnc-dojo-solo`](#gnc-dojo-solo) | the one-screen (laptop) niri lessons |  | no |  |
 | [`gnc-keyboard-check`](#gnc-keyboard-check) | is right-handed Dvorak set everywhere? `--fix` repairs it |  | `--fix` asks for sudo; `--firstboot` runs as root (service) | `--firstboot` once after installing (onehand-keyboard-firstboot.service) |
@@ -135,9 +135,9 @@ Installed as `/usr/local/bin/gnc-login`. More in [login.md](login.md).
 gnc-login: choose the login screen: the kit's (greetd) or the one you had.
 
   gnc-login             which login screen is in use
-  gnc-login greetd      the kit's login screen: the Noctalia screen where the
-                        kit has it (branch shell-toggle), else the text login;
-                        niri preselected, F3 for the session list
+  gnc-login greetd      the kit's login screen: the Noctalia screen (the text
+                        login when it isn't installed or can't start); niri
+                        preselected
   gnc-login text        the kit's text login (tuigreet) only
   gnc-login back        back to the login screen you had before (SDDM on
                         Ultramarine / KDE, GDM on GNOME, …)
@@ -205,9 +205,8 @@ gnc-shell: switch the desktop shell between Dux and Noctalia.
 The shell gives you the bar, launcher, notifications, clipboard, lock screen,
 power menu and wallpaper. Your keys stay the same with either one
 (Mod + ' launcher, [ notifications, ] clipboard, Delete lock, F8 power menu,
-PgDn settings). The switch is per user and covers niri and Mango: it copies
-~/.config/niri/shell-<name>.kdl to shell.kdl and
-~/.config/mango/shell-<name>.conf to shell.conf.
+PgDn settings). The switch is per user: it copies
+~/.config/niri/shell-<name>.kdl to shell.kdl.
 
   gnc-shell              show which shell is active
   gnc-shell noctalia     use Noctalia from the next login

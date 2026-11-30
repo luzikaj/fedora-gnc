@@ -39,7 +39,7 @@ ROOT_NOTE = {
 }
 # Started by themselves (not by you).
 AUTO = {
-    "gnc-breaks": "`daemon` at every niri / Mango login",
+    "gnc-breaks": "`daemon` at every niri login",
     "gnc-monitors": "`--login` at every niri login",
     "gnc-version": "`--notify` once a day after login",
     "gnc-keyboard-check": "`--firstboot` once after installing (onehand-keyboard-firstboot.service)",

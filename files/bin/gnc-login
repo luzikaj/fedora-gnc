@@ -2,9 +2,9 @@
 # gnc-login: choose the login screen: the kit's (greetd) or the one you had.
 #
 #   gnc-login             which login screen is in use
-#   gnc-login greetd      the kit's login screen: the Noctalia screen where the
-#                         kit has it (branch shell-toggle), else the text login;
-#                         niri preselected, F3 for the session list
+#   gnc-login greetd      the kit's login screen: the Noctalia screen (the text
+#                         login when it isn't installed or can't start); niri
+#                         preselected
 #   gnc-login text        the kit's text login (tuigreet) only
 #   gnc-login back        back to the login screen you had before (SDDM on
 #                         Ultramarine / KDE, GDM on GNOME, …)

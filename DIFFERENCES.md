@@ -17,7 +17,7 @@ The shortcuts of each tool are described in detail in [`docs/`](docs/README.md).
 
 | Area | Fedora (default) | One-Handed Fedora Remix |
 |---|---|---|
-| Desktop | GNOME (Workstation) | **niri** (scrollable tiling Wayland compositor) + **Dux Shell** or **Noctalia** (bar, launcher, notifications, lock screen; switch with `gnc-shell`); Noctalia login screen; **Mango** as a second session (scroller + tiling layouts, same keys) |
+| Desktop | GNOME (Workstation) | **niri** (scrollable tiling Wayland compositor) + **Dux Shell** or **Noctalia** (bar, launcher, notifications, lock screen; switch with `gnc-shell`); Noctalia login screen |
 | Login screen | GDM | **greetd + tuigreet** (text login that starts niri) |
 | Keyboard layout | US QWERTY (or locale) | **Right-handed Dvorak** with **Polish letters** on AltGr |
 | Modifier keys | Standard | **keyd**: Right Alt = Mod when held, AltGr (Polish letters) when tapped; **sticky** Right Ctrl / Right Shift |
@@ -60,9 +60,8 @@ The shortcuts of each tool are described in detail in [`docs/`](docs/README.md).
   and settings.
 - **Noctalia** (v5, from Fedora's repositories) does the same jobs; both are
   installed. `gnc-shell dux` / `gnc-shell noctalia` picks one per user
-  (it copies `shell-<name>.kdl` / `.conf` to `~/.config/niri/shell.kdl` and
-  `~/.config/mango/shell.conf`); the keys are the same with both. niri and
-  Mango start the chosen shell themselves. Noctalia's kit defaults (dark
+  (it copies `shell-<name>.kdl` to `~/.config/niri/shell.kdl`); the keys are
+  the same with both. niri starts the chosen shell itself. Noctalia's kit defaults (dark
   theme, wallpaper) are `/etc/xdg/noctalia/10-onehand.toml`.
 - **Login screen:** the Noctalia greeter on greetd (right-handed Dvorak, kit
   wallpaper, niri preselected). If it can't start (e.g. a VM without 3D) the
@@ -152,7 +151,7 @@ v2, ydotool, pavucontrol, playerctl, wev, NetworkManager TUI, development basics
 | Ghostty | COPR `scottames/ghostty` (listed in Ghostty's install docs) |
 | Dux Shell, Quickshell, matugen, newer niri | COPR `duxlabs/dms`, `duxlabs/dux-repo` |
 | Noctalia shell | Fedora (44+) |
-| Noctalia login screen (noctalia-greeter), MangoWM | Terra (limited to these two) |
+| Noctalia login screen (noctalia-greeter) | Terra (limited to this one) |
 | keyd | COPR `alternateved/keyd` |
 | lazygit | COPR `atim/lazygit` |
 | k9s, lfk, Fresh editor | Latest GitHub release RPMs, checksum-verified; lfk's keys set to e h t d |

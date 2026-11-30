@@ -1,10 +1,8 @@
 # Login screen
 
 A fresh install of the kit (the ISO, or `fedora-setup.sh` on a machine
-without a login screen) logs in through **greetd**: the kit's text login
-(niri preselected, F3 for the session list, remembers your last pick), or on
-the `shell-toggle` branch the **Noctalia** login screen, which falls back to
-the text login when it can't start (a VM without 3D).
+without a login screen) logs in through **greetd** with the **Noctalia** login screen (niri preselected), which falls
+back to the kit's text login when it can't start (a VM without 3D).
 
 A machine that already had a login screen keeps it: on **Ultramarine** or
 Fedora KDE that's **SDDM** (the KDE screen), on Fedora Workstation **GDM**.
@@ -12,7 +10,7 @@ The kit only sets right-handed Dvorak there. To switch, use `gnc-login`:
 
 ```
 gnc-login             # which login screen is in use
-gnc-login greetd      # the kit's: Noctalia where the kit has it, else the text login
+gnc-login greetd      # the kit's: the Noctalia screen (text login as the fallback)
 gnc-login text        # the kit's text login only
 gnc-login back        # back to the one you had (SDDM, GDM, …)
 ```

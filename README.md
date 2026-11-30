@@ -161,7 +161,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 
 | Area | What it includes |
 |---|---|
-| Desktop | **niri** + **Dux Shell** or **Noctalia** (bar, launcher, notifications, clipboard, lock screen, settings; `gnc-shell` switches); **Noctalia login screen** (greetd; falls back to the text login tuigreet when it can't start). Second session: **Mango** (scrolling + tiling, same keys and Dux Shell; login screen F3) |
+| Desktop | **niri** + **Dux Shell** or **Noctalia** (bar, launcher, notifications, clipboard, lock screen, settings; `gnc-shell` switches); **Noctalia login screen** (greetd; falls back to the text login tuigreet when it can't start). |
 | Keyboard | `dvorak_r_pl` layout; keyd: Mod, Polish letters, sticky Ctrl/Shift |
 | Screens | named workspaces `code` · `web` · `notes` · `vm` on the main screen; second screen shows the cheat sheet and takes windows on request (Mod + End) |
 | Voice | Speech Note dictation and read-aloud |

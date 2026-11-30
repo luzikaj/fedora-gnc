@@ -122,7 +122,7 @@ sizes they end up with. `MAIN_*` also apply when there's only one screen (the
 laptop). `gnc-monitors --modes` lists each screen's size, resolutions (`*` in
 use, `+` the screen's preferred) and current scale. To try a value without
 logging out: `ONEHAND_MAIN_SCALE=1.25 gnc-monitors` (it lasts until the next
-login). Mango sets screens by itself (the screen's best mode, scale 1).
+login).
 
 ## Voice (Speech Note)
 

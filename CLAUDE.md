@@ -22,9 +22,10 @@
   ISOs live only in the private `onehand-iso` repo, never here.
 - **Editors:** primary are **Neovim (LazyVim)** and **Fresh**; Zed, Helix and
   Geany are extras. Prioritise nvim / Fresh when keys or features conflict.
-- **Sessions:** niri (main) and Mango (second, `files/mango/config.conf`,
-  login screen F3). Their keys mirror each other: when a niri key changes,
-  change Mango's too (and `docs/mango.md`).
+- **Session:** niri, with the shell switched per user between **Dux** and
+  **Noctalia** (`gnc-shell`; `files/niri/shell-dux.kdl` / `shell-noctalia.kdl`).
+  Shell-specific keys live in those two files; keep them in step. One branch:
+  **main** (no Mango, no shell-toggle branch any more).
 - **Conventions:** every user-facing change updates the docs (`docs/`, README,
   DIFFERENCES, CHANGELOG), the wallpaper (`tools/wallpaper/build.sh`) and the
   trainer (`tools/learn/build.py`) when shortcuts change; new files go into

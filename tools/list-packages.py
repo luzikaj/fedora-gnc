@@ -63,8 +63,6 @@ DESCRIBE = {
     "libvirt-daemon-kvm": "libvirt for KVM", "libvirt-daemon-config-network": "the VMs' default network",
     "edk2-ovmf": "UEFI firmware for VMs", "swtpm": "TPM for VMs (Windows 11 guests)",
     "snapper": "Btrfs snapshots (gnc-snapshots)",
-    "xdg-desktop-portal-wlr": "Mango: screen sharing",
-    "slurp": "Mango: picks the screen or area to share",
     "libdnf5-plugin-actions": "snapshot before/after every dnf change",
     "brave-browser": "Brave", "brave-browser-nightly": "Brave Nightly",
     "google-chrome-stable": "Google Chrome",
@@ -91,10 +89,14 @@ SOURCE = {
     "dms": "COPR duxlabs/dms", "quickshell": "COPR duxlabs/dux-repo", "matugen": "COPR duxlabs/dms",
     "keyd": "COPR alternateved/keyd", "starship": "COPR chronoscrat/starship", "lazygit": "COPR atim/lazygit", "yazi": "COPR lihaohong/yazi",
     "niri": "COPR duxlabs/dux-repo (newer than Fedora's)",
-    "noctalia-greeter": "Terra (limited to mangowm and noctalia-greeter)",
-    "mangowm": "Terra (Fyra Labs), limited to this package",
+    "noctalia-greeter": "Terra (Fyra Labs), limited to this package",
 }
 
+
+
+def greeter():
+    """1 if the kit installs the Noctalia login screen (LOGIN_SCREEN=noctalia)."""
+    return int(bool(re.search(r"^LOGIN_SCREEN=noctalia\b", CONFIG, re.M)))
 
 def bash_array(name, text=CONFIG):
     """[(group_comment, package, inline_comment)] for NAME=( ... ), commented-out lines skipped."""
@@ -182,7 +184,7 @@ def build():
     n_tools = sum(flag(f) for f in ("INSTALL_JETBRAINS_TOOLBOX", "INSTALL_K9S",
                                     "INSTALL_LFK", "INSTALL_FRESH_EDITOR"))
     p += [table([["Fedora packages", str(len(dnf))],
-                 ["From other repositories (COPR, vendors)", str(len(extra) + flag("INSTALL_MANGO"))],
+                 ["From other repositories (COPR, vendors)", str(len(extra) + greeter())],
                  ["Downloaded releases (GitHub, JetBrains)", str(n_tools)],
                  ["Flatpaks (Flathub)", str(len(flat))],
                  ["Removed", str(len(remove) + len(fremove))]],
@@ -207,8 +209,8 @@ def build():
           "Repositories the kit enables, then these packages from them:", ""]
     rows = [[f"`{pkg}`", describe(pkg, comment), SOURCE.get(pkg, group or "")]
             for group, pkg, comment in extra]
-    if flag("INSTALL_MANGO"):
-        rows.append(["`mangowm`", "MangoWM, the second session (login screen: F3 -> Mango)", SOURCE["mangowm"]])
+    if greeter():
+        rows.append(["`noctalia-greeter`", "the Noctalia login screen (text login if it can't start)", SOURCE["noctalia-greeter"]])
     p += [table(rows, ["Package", "What it's for", "From"]), ""]
 
     # ---- downloaded releases
@@ -238,8 +240,8 @@ def build():
         rows.append([name, url])
     if flag("ENABLE_GOOGLE_CHROME_REPO"):
         rows.append(["google-chrome", "Google Chrome"])
-    if flag("INSTALL_MANGO"):
-        rows.append(["Terra", "MangoWM only (`includepkgs=mangowm`); left as is where Terra is already set up (Ultramarine)"])
+    if greeter():
+        rows.append(["Terra", "the Noctalia login screen only (`includepkgs=noctalia-greeter`); left as is where Terra is already set up (Ultramarine)"])
     if flag("ENABLE_CLAUDE_CODE_REPO"):
         rows.append(["Claude Code", "Anthropic's dnf repository (channel: "
                      + (re.search(r"^CLAUDE_CODE_CHANNEL=(\w+)", CONFIG, re.M) or [None, "stable"])[1] + ")"])

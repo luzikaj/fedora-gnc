@@ -86,6 +86,15 @@ if [[ "$what" == all || "$what" == kit ]]; then
     fi
     echo "    from ${repo}"
     branch="$(git -C "$repo" branch --show-current)"
+    # shell-toggle (Dux / Noctalia) and noctalia were merged into main: move over.
+    if [[ "$branch" == shell-toggle || "$branch" == noctalia ]]; then
+        info "the '${branch}' branch is now part of main: switching your clone to main"
+        if git -C "$repo" fetch -q origin main && git -C "$repo" checkout -q main; then
+            branch=main
+        else
+            warn "couldn't switch (local changes? see: git -C ${repo} status); staying on ${branch}"
+        fi
+    fi
     [[ "$branch" == main ]] || warn "the clone is on branch '${branch}', not main"
     if ! git -C "$repo" pull --ff-only -q; then
         warn "git pull failed in ${repo} (local changes or commits? see: git -C ${repo} status)"

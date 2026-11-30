@@ -1,7 +1,7 @@
 # Noctalia login screen settings (One-Handed Fedora Remix). Copied once to
 # /var/lib/noctalia-greeter/greeter.toml; edit that copy to change them.
 
-# niri by default; pick Mango in the session list.
+# niri by default.
 [session]
 default = "niri"
 

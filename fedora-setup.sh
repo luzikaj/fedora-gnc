@@ -83,8 +83,6 @@ DNF_PACKAGES=(
     # Everyday safety
     swayidle            # idle detection for the break reminders (gnc-breaks)
     snapper libdnf5-plugin-actions   # Btrfs snapshots before/after every dnf change
-    # Mango (second session): screen sharing for wlroots compositors + its picker
-    xdg-desktop-portal-wlr slurp
 )
 
 # Packages to remove if installed (done after the new browsers are in place).
@@ -153,9 +151,6 @@ USER_FILES=(
     "starship/starship.toml|.config/starship.toml"
     "fastfetch/config.jsonc|.config/fastfetch/config.jsonc"
     "helix/config.toml|.config/helix/config.toml"
-    "mango/config.conf|.config/mango/config.conf"
-    "mango/shell-dux.conf|.config/mango/shell-dux.conf"
-    "mango/shell-noctalia.conf|.config/mango/shell-noctalia.conf"
     "geany/keybindings.conf|.config/geany/keybindings.conf"
     "nvim/init.lua|.config/nvim/init.lua"
     "nvim/lua/config/lazy.lua|.config/nvim/lua/config/lazy.lua"
@@ -186,8 +181,6 @@ SYSTEM_FILES=(
     "xkb/dvorak_r_pl|/etc/xkb/symbols/dvorak_r_pl"
     "keyd/default.conf|/etc/keyd/default.conf"
     "wallpapers/onehanded-remix-2560x1440.png|/usr/share/backgrounds/onehand/default.png"
-    # Cheat sheet that Mango opens on Mod + Insert under Noctalia (no keybind viewer there)
-    "wallpapers/niri-helix-cheatsheet-1920x1080.png|/usr/share/backgrounds/onehand/cheatsheet.png"
     # Noctalia defaults: dark theme, the kit wallpaper (Settings / ~/.config win)
     "noctalia/10-onehand.toml|/etc/xdg/noctalia/10-onehand.toml"
     # Starship prompt in bash and zsh too (fish loads it from its own config)
@@ -256,12 +249,6 @@ LOGIN_SCREEN=noctalia
 # JetBrains Toolbox App (installs and updates IntelliJ IDEA, PyCharm, Rider ...):
 # latest release from JetBrains, checksum-verified, into /opt/jetbrains-toolbox.
 INSTALL_JETBRAINS_TOOLBOX=true
-
-# MangoWM: a second session next to niri (scrolling like niri, plus tiling),
-# picked at the login screen (F3). From Terra (Fyra Labs, Ultramarine's
-# repository), limited to the mangowm package; left as is where Terra is
-# already set up (Ultramarine).
-INSTALL_MANGO=true
 
 # k9s (Kubernetes TUI): latest .rpm from its GitHub releases, checksum-verified.
 INSTALL_K9S=true
@@ -497,7 +484,6 @@ user_setup_commands() {   # user_setup_commands HOME
 mkdir -p "$1/.config/niri/dms" "$1/Pictures/Screenshots"
 # The active shell: a copy of shell-<name>.kdl / .conf (gnc-shell switches it).
 [ -e "$1/.config/niri/shell.kdl" ] || cp "$1/.config/niri/shell-${DEFAULT_SHELL}.kdl" "$1/.config/niri/shell.kdl"
-[ -e "$1/.config/mango/shell.conf" ] || cp "$1/.config/mango/shell-${DEFAULT_SHELL}.conf" "$1/.config/mango/shell.conf"
 for f in colors layout alttab binds; do
     [ -e "$1/.config/niri/dms/\$f.kdl" ] || : > "$1/.config/niri/dms/\$f.kdl"
 done
@@ -546,7 +532,7 @@ GREETD
     systemctl set-default graphical.target
 fi
 
-# The shell (Dux or Noctalia) starts from niri's / Mango's shell.kdl / shell.conf,
+# The shell (Dux or Noctalia) starts from niri's shell.kdl,
 # not from systemd: drop the old Dux autostart so it never runs twice.
 rm -f /etc/systemd/user/niri.service.wants/dms.service
 
@@ -801,15 +787,15 @@ install_jetbrains_toolbox() {
     return "${PIPESTATUS[0]}"
 }
 
-install_mango() {
-    # Terra, limited to mangowm + noctalia-greeter (unless Terra is already set up,
-    # as on Ultramarine).
+install_login_screen() {
+    # The Noctalia login screen, from Terra limited to that one package (unless
+    # Terra is already set up, as on Ultramarine).
     if ! grep -qs '^\[terra\]' /etc/yum.repos.d/*.repo; then
-        if $DRY_RUN; then run "write /etc/yum.repos.d/terra.repo (only mangowm)"
+        if $DRY_RUN; then run "write /etc/yum.repos.d/terra.repo (only noctalia-greeter)"
         else
             sudo tee /etc/yum.repos.d/terra.repo >/dev/null <<'TERRA'
 [terra]
-name=Terra $releasever (only MangoWM + Noctalia greeter; added by One-Handed Fedora Remix)
+name=Terra $releasever (only the Noctalia login screen; added by One-Handed Fedora Remix)
 baseurl=https://repos.fyralabs.com/terra$releasever
 type=rpm
 skip_if_unavailable=True
@@ -818,18 +804,12 @@ repo_gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
 enabled=1
 metadata_expire=4h
-# Only MangoWM and the Noctalia login screen come from Terra; everything else stays Fedora's.
-includepkgs=mangowm noctalia-greeter
+# Only the Noctalia login screen comes from Terra; everything else stays Fedora's.
+includepkgs=noctalia-greeter
 TERRA
         fi
     fi
-    # An older kit's Terra file allowed only mangowm: add the login screen.
-    if grep -qs 'added by One-Handed Fedora Remix' /etc/yum.repos.d/terra.repo \
-       && ! grep -qs 'noctalia-greeter' /etc/yum.repos.d/terra.repo; then
-        $DRY_RUN || sudo sed -i 's/^includepkgs=mangowm$/includepkgs=mangowm noctalia-greeter/' /etc/yum.repos.d/terra.repo
-    fi
-    dnf_ install -y mangowm
-    [[ $LOGIN_SCREEN == noctalia ]] && dnf_ install -y noctalia-greeter
+    dnf_ install -y noctalia-greeter
     return 0
 }
 
@@ -1013,7 +993,7 @@ main() {
     step "Install packages"              install_dnf_packages
     $INSTALL_FRESH_EDITOR && step "Install Fresh editor" install_fresh_editor
     $INSTALL_K9S       && step "Install k9s"             install_k9s
-    $INSTALL_MANGO     && step "Install MangoWM (second session)" install_mango
+    [[ $LOGIN_SCREEN == noctalia ]] && step "Install the Noctalia login screen" install_login_screen
     $INSTALL_LFK       && step "Install lfk"             install_lfk
     $INSTALL_JETBRAINS_TOOLBOX && step "Install JetBrains Toolbox" install_jetbrains_toolbox
     step "Remove unwanted packages"      remove_packages

@@ -178,15 +178,14 @@ collect_repos() {
         add_repo "$name" "$baseurl"
     done
 
-    if $INSTALL_MANGO; then
-        info "Repo terra (only mangowm and the Noctalia login screen)"
-        KS_REPOS+=("repo --name=spin-terra --baseurl=https://repos.fyralabs.com/terra${RELEASE} --includepkgs=mangowm,noctalia-greeter")
+    if [[ ${LOGIN_SCREEN:-tuigreet} == noctalia ]]; then
+        info "Repo terra (only the Noctalia login screen)"
+        KS_REPOS+=("repo --name=spin-terra --baseurl=https://repos.fyralabs.com/terra${RELEASE} --includepkgs=noctalia-greeter")
         CHECK_REPOS+=("terra|https://repos.fyralabs.com/terra${RELEASE}")
-        EXTRA_PKGS+=(mangowm)
-        [[ ${LOGIN_SCREEN:-tuigreet} == noctalia ]] && EXTRA_PKGS+=(noctalia-greeter)
+        EXTRA_PKGS+=(noctalia-greeter)
         cat > "$WORK/yum.repos.d/terra.repo" <<'EOF'
 [terra]
-name=Terra $releasever (only MangoWM + Noctalia greeter; added by One-Handed Fedora Remix)
+name=Terra $releasever (only the Noctalia login screen; added by One-Handed Fedora Remix)
 baseurl=https://repos.fyralabs.com/terra$releasever
 type=rpm
 skip_if_unavailable=True
@@ -195,8 +194,8 @@ repo_gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
 enabled=1
 metadata_expire=4h
-# Only MangoWM and the Noctalia login screen come from Terra; everything else stays Fedora's.
-includepkgs=mangowm noctalia-greeter
+# Only the Noctalia login screen comes from Terra; everything else stays Fedora's.
+includepkgs=noctalia-greeter
 EOF
     fi
 

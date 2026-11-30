@@ -77,7 +77,7 @@ else
 fi
 
 # ------------------------------------------------------------------ 2. development
-step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, yazi, Helix, Geany, Mango, virt-manager; Helium and Rune removed"
+step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, yazi, Helix, Geany, virt-manager; Helium, Rune and Mango removed"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable python3 python3-devel python3-pip pipx uv dotnet-sdk-10.0 \
     libXtst libXi libXrender xcb-util-keysyms gtk3 curl jq
 if $DRY; then
@@ -142,14 +142,15 @@ if [[ -e /opt/rune || -e /usr/local/bin/rune ]]; then
     ok "Rune removed (Geany is the IDE now)"
 fi
 
-# MangoWM: second session (login screen: F3 -> Mango), from Terra limited to mangowm
+# Terra, limited to the Noctalia login screen (left as is where Terra is
+# already set up, as on Ultramarine). An older kit allowed MangoWM too.
 if ! grep -qs '^\[terra\]' /etc/yum.repos.d/*.repo; then
     if $DRY; then
-        printf '    [dry-run] write /etc/yum.repos.d/terra.repo (only mangowm)\n'
+        printf '    [dry-run] write /etc/yum.repos.d/terra.repo (only noctalia-greeter)\n'
     else
         sudo tee /etc/yum.repos.d/terra.repo >/dev/null <<'TERRA'
 [terra]
-name=Terra $releasever (only MangoWM + Noctalia greeter; added by One-Handed Fedora Remix)
+name=Terra $releasever (only the Noctalia login screen; added by One-Handed Fedora Remix)
 baseurl=https://repos.fyralabs.com/terra$releasever
 type=rpm
 skip_if_unavailable=True
@@ -158,28 +159,29 @@ repo_gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
 enabled=1
 metadata_expire=4h
-# Only MangoWM and the Noctalia login screen come from Terra; everything else stays Fedora's.
-includepkgs=mangowm noctalia-greeter
+# Only the Noctalia login screen comes from Terra; everything else stays Fedora's.
+includepkgs=noctalia-greeter
 TERRA
     fi
+elif grep -qs 'added by One-Handed Fedora Remix' /etc/yum.repos.d/terra.repo; then
+    run sudo sed -i -e 's/^includepkgs=.*/includepkgs=noctalia-greeter/' \
+        -e 's/^name=Terra .*/name=Terra $releasever (only the Noctalia login screen; added by One-Handed Fedora Remix)/' \
+        -e 's/^# Only MangoWM and the Noctalia.*/# Only the Noctalia login screen comes from Terra; everything else stays Fedora'"'"'s./' \
+        /etc/yum.repos.d/terra.repo
 fi
-if grep -qs 'added by One-Handed Fedora Remix' /etc/yum.repos.d/terra.repo \
-   && ! grep -qs 'noctalia-greeter' /etc/yum.repos.d/terra.repo; then
-    run sudo sed -i 's/^includepkgs=mangowm$/includepkgs=mangowm noctalia-greeter/' /etc/yum.repos.d/terra.repo
+
+# Mango is no longer part of the kit: remove it and its kit-written config.
+if rpm -q mangowm >/dev/null 2>&1; then
+    run sudo dnf $DNF_SKIP remove -y mangowm xdg-desktop-portal-wlr
+    ok "Mango removed (niri is the one session; Dux or Noctalia: gnc-shell)"
 fi
-run sudo dnf $DNF_SKIP install -y --skip-unavailable mangowm xdg-desktop-portal-wlr slurp
-put "$F/mango/config.conf" "$HOME/.config/mango/config.conf"
-put "$F/mango/shell-dux.conf" "$HOME/.config/mango/shell-dux.conf"
-put "$F/mango/shell-noctalia.conf" "$HOME/.config/mango/shell-noctalia.conf"
+[[ -d "$HOME/.config/mango" ]] && run rm -rf "$HOME/.config/mango"
+[[ -e /usr/share/backgrounds/onehand/cheatsheet.png ]] && run sudo rm -f /usr/share/backgrounds/onehand/cheatsheet.png
+
 # The login screen lists every session and remembers the last one.
 if [[ -f /etc/greetd/config.toml ]] && grep -q 'tuigreet' /etc/greetd/config.toml \
         && ! grep -q -- '--remember-session' /etc/greetd/config.toml; then
     run sudo sed -i 's|tuigreet --time --remember |tuigreet --time --remember --remember-session --sessions /usr/share/wayland-sessions |' /etc/greetd/config.toml
-fi
-if $DRY || rpm -q mangowm >/dev/null 2>&1; then
-    ok "Mango: at the login screen press F3 and pick Mango (docs: mango.md)"
-else
-    warn "Mango isn't installed (Terra unreachable?); run the update again later"
 fi
 
 # Virtual machines: KVM + libvirt + virt-manager, no password prompts for admins
@@ -250,7 +252,6 @@ active="$(sed -n '1s|^// shell: *||p' "$nd/shell.kdl" 2>/dev/null)"
 [[ $active == dux || $active == noctalia ]] || active=dux
 # Refresh the active copy from the new version of its shell file.
 put "$F/niri/shell-$active.kdl" "$nd/shell.kdl"
-put "$F/mango/shell-$active.conf" "$HOME/.config/mango/shell.conf"
 ok "desktop shell: $active (switch: gnc-shell dux | gnc-shell noctalia)"
 # niri now starts the shell itself (shell.kdl): drop Dux's old systemd
 # autostart, or Dux would start twice.
@@ -333,7 +334,6 @@ step "9/10  One-Handed Fedora Remix wallpaper"
 walls="$HOME/Pictures/Wallpapers"
 for f in "$F"/wallpapers/*.png; do put "$f" "$walls/$(basename "$f")"; done
 put "$F/wallpapers/onehanded-remix-2560x1440.png" /usr/share/backgrounds/onehand/default.png sudo
-put "$F/wallpapers/niri-helix-cheatsheet-1920x1080.png" /usr/share/backgrounds/onehand/cheatsheet.png sudo
 run sudo restorecon -R /etc/xdg/noctalia /etc/keyd /etc/brave /etc/opt/chrome /usr/local/bin /usr/share/icons/hicolor /usr/share/pixmaps /usr/share/backgrounds/onehand 2>/dev/null || true
 pick="$walls/onehanded-remix-2560x1440.png"
 if $DRY; then
@@ -393,7 +393,7 @@ if [[ -e /usr/local/bin/onehand-welcome ]]; then put "$F/bin/gnc-welcome" /usr/l
 rename_re="s#onehand-(dojo-solo|second-screen|keyboard-check|snapshots|monitors|version|welcome|windows|terminal|breaks|shell|dojo|greeter)([^a-z0-9.-]|\$)#gnc-\1\2#g"
 sys_refs=(/etc/greetd/config.toml /etc/systemd/user/onehand-welcome.service
           /usr/share/applications/onehanded-welcome.desktop /usr/share/applications/onehand-dojo.desktop)
-user_refs=("$HOME"/.config/autostart/*.desktop "$HOME"/.config/niri/*.kdl "$HOME"/.config/mango/*.conf
+user_refs=("$HOME"/.config/autostart/*.desktop "$HOME"/.config/niri/*.kdl
            "$HOME"/.config/fish/config.fish "$HOME"/.config/fish/conf.d/*.fish)
 if $DRY; then
     printf '    [dry-run] rename onehand-* commands to gnc-* in your configs; remove the old ones\n'

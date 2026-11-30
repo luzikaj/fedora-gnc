@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 71 |
+| Fedora packages | 69 |
 | From other repositories (COPR, vendors) | 13 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -135,15 +135,6 @@ KVM + libvirt + virt-manager (3D in guests via virtio-GPU).
 | `snapper` | Btrfs snapshots before/after every dnf change |
 | `libdnf5-plugin-actions` | Btrfs snapshots before/after every dnf change |
 
-### Mango (second session)
-
-Screen sharing for wlroots compositors + its picker.
-
-| Package | What it's for |
-|---|---|
-| `xdg-desktop-portal-wlr` | Mango: screen sharing |
-| `slurp` | Mango: picks the screen or area to share |
-
 ## From other repositories
 
 Repositories the kit enables, then these packages from them:
@@ -162,7 +153,7 @@ Repositories the kit enables, then these packages from them:
 | `lazygit` | git screen (Space g g in LazyVim, lg in fish) | COPR atim/lazygit |
 | `yazi` | file manager, keys e h t d (y in fish) | COPR lihaohong/yazi |
 | `starship` | fish prompt: folder, git status, Kubernetes context, time | COPR chronoscrat/starship |
-| `mangowm` | MangoWM, the second session (login screen: F3 -> Mango) | Terra (Fyra Labs), limited to this package |
+| `noctalia-greeter` | the Noctalia login screen (text login if it can't start) | Terra (Fyra Labs), limited to this package |
 
 ## Downloaded releases
 
@@ -194,7 +185,7 @@ release and checks it before installing.
 | brave-browser | https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo |
 | brave-browser-nightly | https://brave-browser-rpm-nightly.s3.brave.com/brave-browser-nightly.repo |
 | google-chrome | Google Chrome |
-| Terra | MangoWM only (`includepkgs=mangowm`); left as is where Terra is already set up (Ultramarine) |
+| Terra | the Noctalia login screen only (`includepkgs=noctalia-greeter`); left as is where Terra is already set up (Ultramarine) |
 | Claude Code | Anthropic's dnf repository (channel: stable) |
 | COPR `scottames/ghostty` | Ghostty (the COPR Ghostty's own install docs name) |
 | COPR `duxlabs/dms` | Dux Shell (package dms) and companions (matugen ...) |

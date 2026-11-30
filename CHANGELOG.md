@@ -3,6 +3,12 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- **One kit, one branch:** `main` now has everything `shell-toggle` had: Dux or
+  Noctalia per user (`gnc-shell`) and the Noctalia login screen. Machines on
+  `shell-toggle` move to `main` by themselves at the next `gnc-update`.
+- **Mango removed** (the second session): the update uninstalls `mangowm` and
+  `xdg-desktop-portal-wlr` and deletes `~/.config/mango`; Terra now provides
+  only the Noctalia login screen. `docs/mango.md` is gone.
 - **Fix:** fish 4.8 printed "Path '/usr/share/fish/functions' does not exist" at
   every new terminal (zoxide before 0.9.9 reads fish's `cd.fish` from disk).
 - fastfetch with the kit's logo (a real picture in Ghostty, coloured blocks in

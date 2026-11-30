@@ -4,9 +4,8 @@
 # The shell gives you the bar, launcher, notifications, clipboard, lock screen,
 # power menu and wallpaper. Your keys stay the same with either one
 # (Mod + ' launcher, [ notifications, ] clipboard, Delete lock, F8 power menu,
-# PgDn settings). The switch is per user and covers niri and Mango: it copies
-# ~/.config/niri/shell-<name>.kdl to shell.kdl and
-# ~/.config/mango/shell-<name>.conf to shell.conf.
+# PgDn settings). The switch is per user: it copies
+# ~/.config/niri/shell-<name>.kdl to shell.kdl.
 #
 #   gnc-shell              show which shell is active
 #   gnc-shell noctalia     use Noctalia from the next login
@@ -16,7 +15,6 @@
 set -uo pipefail
 
 niri_dir="$HOME/.config/niri"
-mango_dir="$HOME/.config/mango"
 
 current() {
     local f="$niri_dir/shell.kdl"
@@ -24,7 +22,7 @@ current() {
     sed -n '1s|^// shell: *||p' "$f"
 }
 
-usage() { sed -n '2,15s/^# \{0,1\}//p' "$0"; }
+usage() { sed -n '2,14s/^# \{0,1\}//p' "$0"; }
 
 want="${1:-}"
 now=false; [[ ${2:-} == --now || ${1:-} == --now ]] && now=true
@@ -46,16 +44,14 @@ if ! command -v "$bin" >/dev/null; then
     exit 1
 fi
 
-for f in "$niri_dir/shell-$want.kdl" "$mango_dir/shell-$want.conf"; do
-    [[ -r $f ]] || { echo "Missing $f: run the kit's update (update/update.sh) first." >&2; exit 1; }
-done
+f="$niri_dir/shell-$want.kdl"
+[[ -r $f ]] || { echo "Missing $f: run the kit's update (gnc-update kit) first." >&2; exit 1; }
 
 if [[ $(current) == "$want" ]]; then
     echo "$want is already the active shell."
 else
-    old_kdl="" old_conf=""
+    old_kdl=""
     [[ -e $niri_dir/shell.kdl ]] && old_kdl="$(cat "$niri_dir/shell.kdl")"
-    [[ -e $mango_dir/shell.conf ]] && old_conf="$(cat "$mango_dir/shell.conf")"
     # Dux's include files must exist before niri reads them (Dux fills them in).
     if [[ $want == dux ]]; then
         mkdir -p "$niri_dir/dms"
@@ -64,15 +60,13 @@ else
         done
     fi
     cp "$niri_dir/shell-$want.kdl" "$niri_dir/shell.kdl"
-    cp "$mango_dir/shell-$want.conf" "$mango_dir/shell.conf"
     if command -v niri >/dev/null && ! niri validate -c "$niri_dir/config.kdl" >/dev/null 2>&1; then
         echo "niri doesn't accept the new config; keeping the old shell." >&2
         niri validate -c "$niri_dir/config.kdl" 2>&1 | tail -5 >&2
         if [[ -n $old_kdl ]]; then printf '%s\n' "$old_kdl" > "$niri_dir/shell.kdl"; fi
-        if [[ -n $old_conf ]]; then printf '%s\n' "$old_conf" > "$mango_dir/shell.conf"; fi
         exit 1
     fi
-    echo "Shell set to $want (niri and Mango)."
+    echo "Shell set to $want."
 fi
 
 if $now && [[ -n ${WAYLAND_DISPLAY:-} ]]; then
@@ -83,7 +77,7 @@ if $now && [[ -n ${WAYLAND_DISPLAY:-} ]]; then
         dux)      setsid -f dms run >/dev/null 2>&1 ;;
         noctalia) setsid -f noctalia >/dev/null 2>&1 ;;
     esac
-    echo "Started $want. Under Mango, log out and back in for its keys."
+    echo "Started $want."
 else
     echo "Log out and back in (Mod + F8) to start it, or run: gnc-shell $want --now"
 fi
