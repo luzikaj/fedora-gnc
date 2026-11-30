@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- **Fix:** fish 4.8 printed "Path '/usr/share/fish/functions' does not exist" at
+  every new terminal (zoxide before 0.9.9 reads fish's `cd.fish` from disk).
 - **Fix:** updating from `main` a machine that had the Noctalia login screen
   (`shell-toggle`) left greetd pointing at `gnc-greeter`, which `main` doesn't
   install: no login screen at the next boot. The update now puts the text login back.
