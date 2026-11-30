@@ -22,19 +22,28 @@ SECOND="${ONEHAND_SECOND_MONITOR:-BenQ}"      # second screen
 SIDE="${ONEHAND_SECOND_SIDE:-right}"          # second screen stands right / left of the main one
 LAYOUT="${ONEHAND_LAYOUT:-primary}"           # primary | split
 MODE="${ONEHAND_SECOND_SCREEN:-on}"           # on | on-demand   (primary layout only)
+# Resolution and scale (empty = niri's choice: the screen's best mode, scale
+# picked from its size). MODE = WIDTHxHEIGHT or WIDTHxHEIGHT@HZ, as listed by
+# `gnc-monitors --modes`; SCALE = 1, 1.25, 1.5, 2 … (bigger = larger text).
+# The MAIN_* ones also apply when there's only one screen (the laptop).
+MAIN_RES="${ONEHAND_MAIN_MODE:-}"
+MAIN_SCALE="${ONEHAND_MAIN_SCALE:-}"
+SECOND_RES="${ONEHAND_SECOND_MODE:-}"
+SECOND_SCALE="${ONEHAND_SECOND_SCALE:-}"
 #
 # Options: --print  only show what would be written
+#          --modes  list the screens with their resolutions and current scale
 #          --login  also apply the login state (on-demand: second screen to standby)
 
 set -euo pipefail
 out="${XDG_CONFIG_HOME:-$HOME/.config}/niri/onehand-monitors.kdl"
 state="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/onehand-screens"
-print_only=false login=false
+print_only=false login=false list_modes=false
 for a in "$@"; do
-    case "$a" in --print) print_only=true ;; --login) login=true ;; esac
+    case "$a" in --print) print_only=true ;; --login) login=true ;; --modes) list_modes=true ;; esac
 done
 
-if [[ -f "$out" ]] && grep -qxE '[[:space:]]*//[[:space:]]*KEEP-MINE[[:space:]]*' "$out"; then
+if ! $list_modes && [[ -f "$out" ]] && grep -qxE '[[:space:]]*//[[:space:]]*KEEP-MINE[[:space:]]*' "$out"; then
     echo "gnc-monitors: $out is marked KEEP-MINE; not changing it."
     exit 0
 fi
@@ -47,6 +56,23 @@ for _ in 1 2 3 4 5 6 7 8 9 10; do
 done
 [[ -n "$json" ]] || { echo "gnc-monitors: niri isn't answering" >&2; exit 1; }
 
+if $list_modes; then
+    jq -r 'to_entries[] | .value as $o |
+        "\(.key): \($o.make // "") \($o.model // "")" +
+        (if $o.physical_size then "  (\($o.physical_size[0] / 25.4 * 10 | round / 10)×\($o.physical_size[1] / 25.4 * 10 | round / 10)″, " +
+            "\((($o.physical_size[0] * $o.physical_size[0] + $o.physical_size[1] * $o.physical_size[1]) | sqrt) / 25.4 | round)″ diagonal)" else "" end) +
+        "\n    scale now: \($o.logical.scale // "off")" +
+        "\n    modes (* = now, + = the screen'"'"'s preferred):" +
+        ([$o.modes | to_entries[] | "\n      \(.value.width)x\(.value.height)@\(.value.refresh_rate / 1000 | . * 1000 | round / 1000)" +
+            (if .key == $o.current_mode then " *" else "" end) + (if .value.is_preferred then " +" else "" end)] | unique | join(""))' <<<"$json"
+    echo
+    echo "Set them in ~/.config/environment.d/onehand.conf, e.g.:"
+    echo "  ONEHAND_MAIN_MODE=2560x1440@143.912"
+    echo "  ONEHAND_MAIN_SCALE=1.25"
+    echo "and log in again. To try one first:  ONEHAND_MAIN_SCALE=1.25 gnc-monitors"
+    exit 0
+fi
+
 # One line per connected screen, including one that's asleep:
 # name<TAB>maker model<TAB>width<TAB>height<TAB>on|off
 # (A sleeping screen has no logical size; its preferred mode stands in.)
@@ -55,7 +81,9 @@ mapfile -t screens < <(jq -r '
     ( if $o.logical != null then [$o.logical.width, $o.logical.height, "on"]
       else ( ($o.modes // []) | (map(select(.is_preferred)) + .)[0] // {width: 1920, height: 1080}
              | [.width, .height, "off"] ) end ) as $s |
-    [.key, (($o.make // "") + " " + ($o.model // "")), ($s[0]|tostring), ($s[1]|tostring), $s[2]] | @tsv' <<<"$json")
+    ( ($o.modes // []) as $m | ($m[$o.current_mode // -1] // (($m | map(select(.is_preferred))) + $m)[0] // {width: $s[0], height: $s[1]}) ) as $p |
+    [.key, (($o.make // "") + " " + ($o.model // "")), ($s[0]|tostring), ($s[1]|tostring), $s[2],
+     ($p.width|tostring), ($p.height|tostring), (($o.logical.scale // 1)|tostring)] | @tsv' <<<"$json")
 
 field() { cut -f"$2" <<<"${screens[$1]}"; }
 find_screen() {   # index of the screen whose maker/model contains $1, or empty
@@ -67,6 +95,22 @@ find_screen() {   # index of the screen whose maker/model contains $1, or empty
     done
 }
 
+# Logical size (what positions use) of screen $1 with mode $2 and scale $3 set:
+# the mode's (or the current) pixels divided by the scale.
+logical() {
+    local i=$1 res=$2 sc=$3 w h
+    if [[ -z "$res" && -z "$sc" ]]; then echo "$(field "$i" 3) $(field "$i" 4)"; return; fi
+    if [[ -n "$res" ]]; then w="${res%%x*}"; h="${res#*x}"; h="${h%%@*}"
+    else w="$(field "$i" 6)"; h="$(field "$i" 7)"; fi
+    [[ -n "$sc" ]] || sc="$(field "$i" 8)"
+    awk -v w="$w" -v h="$h" -v s="$sc" 'BEGIN { printf "%d %d\n", w / s + 0.5, h / s + 0.5 }'
+}
+output_lines() {   # mode and scale lines for an output block
+    [[ -n "$1" ]] && echo "    mode \"$1\""
+    [[ -n "$2" ]] && echo "    scale $2"
+    return 0
+}
+
 mn="" sn=""
 {
     echo "// onehand-monitors.kdl: written by gnc-monitors on $(date '+%Y-%m-%d %H:%M')."
@@ -74,6 +118,11 @@ mn="" sn=""
     echo
     if (( ${#screens[@]} < 2 )); then
         echo "// One screen: all workspaces on it."
+        if [[ ${#screens[@]} -eq 1 && ( -n "$MAIN_RES" || -n "$MAIN_SCALE" ) ]]; then
+            echo "output \"$(field 0 1)\" {"
+            output_lines "$MAIN_RES" "$MAIN_SCALE"
+            echo "}"
+        fi
         printf 'workspace "%s"\n' code web notes vm
     else
         m="$(find_screen "$MAIN")"
@@ -90,18 +139,20 @@ mn="" sn=""
         if [[ -z "$s" || "$s" == "$m" ]]; then
             for i in "${!screens[@]}"; do [[ "$i" != "$m" ]] && { s=$i; break; }; done
         fi
-        mn="$(field "$m" 1)"; mw="$(field "$m" 3)"; mh="$(field "$m" 4)"
-        sn="$(field "$s" 1)"; sw="$(field "$s" 3)"; sh="$(field "$s" 4)"
+        mn="$(field "$m" 1)"; read -r mw mh < <(logical "$m" "$MAIN_RES" "$MAIN_SCALE")
+        sn="$(field "$s" 1)"; read -r sw sh < <(logical "$s" "$SECOND_RES" "$SECOND_SCALE")
         # Side by side, the second screen centred vertically against the main one.
         sy=$(( (mh - sh) / 2 ))
         if [[ "$SIDE" == left ]]; then mx=$sw; sx=0; else mx=0; sx=$mw; fi
         echo "// Main: $(field "$m" 2) ($mn). Second, on the $SIDE: $(field "$s" 2) ($sn)."
         echo "// Layout: $LAYOUT."
         echo "output \"$mn\" {"
+        output_lines "$MAIN_RES" "$MAIN_SCALE"
         echo "    position x=$mx y=0"
         echo "    focus-at-startup"
         echo "}"
         echo "output \"$sn\" {"
+        output_lines "$SECOND_RES" "$SECOND_SCALE"
         echo "    position x=$sx y=$sy"
         echo "}"
         echo
