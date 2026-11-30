@@ -38,6 +38,7 @@ DNF_PACKAGES=(
     wget
     vim
     htop
+    fastfetch chafa   # system summary with the kit's logo (chafa: the logo outside Ghostty)
     tmux
     zsh
     fzf
@@ -150,6 +151,7 @@ USER_FILES=(
     "fish/onehand.fish|.config/fish/conf.d/onehand.fish"
     "yazi/keymap.toml|.config/yazi/keymap.toml"
     "starship/starship.toml|.config/starship.toml"
+    "fastfetch/config.jsonc|.config/fastfetch/config.jsonc"
     "helix/config.toml|.config/helix/config.toml"
     "mango/config.conf|.config/mango/config.conf"
     "mango/shell-dux.conf|.config/mango/shell-dux.conf"
