@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 68 |
+| Fedora packages | 70 |
 | From other repositories (COPR, vendors) | 13 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -34,6 +34,8 @@ Command-line tools.
 | `wget` | downloads from the command line |
 | `vim` | classic Vim (for quick edits as root) |
 | `htop` | process viewer |
+| `fastfetch` | system summary with the kit's logo (chafa: the logo outside Ghostty) |
+| `chafa` | system summary with the kit's logo (chafa: the logo outside Ghostty) |
 | `tmux` | terminal multiplexer |
 | `zsh` | Z shell (fish is the default in Ghostty) |
 | `fzf` | fuzzy finder (shell history, file pickers, window finder Mod + .) |

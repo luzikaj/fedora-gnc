@@ -117,6 +117,10 @@ if [[ "${SHELL:-}" == */zsh || -f "$HOME/.zshrc" ]] && ! grep -qs 'starship init
     else printf '\n# One-Handed Fedora Remix: Starship prompt (~/.config/starship.toml)\ncommand -v starship >/dev/null && eval "$(starship init zsh)"\n' >> "$HOME/.zshrc"
     fi
 fi
+# fastfetch: system summary with the kit's logo
+run sudo dnf $DNF_SKIP install -y --skip-unavailable fastfetch chafa ImageMagick
+put "$F/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+ok "fastfetch: run fastfetch (the kit's logo; ~/.config/fastfetch/config.jsonc)"
 ok "prompt: Starship in fish, bash and zsh (folder, git, ⎈ Kubernetes context, time; ~/.config/starship.toml)"
 ok "yazi: type y in the terminal; e h t d to move, ~ for every key (docs: yazi.md)"
 

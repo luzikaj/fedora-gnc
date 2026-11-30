@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- fastfetch with the kit's logo (a real picture in Ghostty, coloured blocks in
+  foot and the console) and the kit version: run `fastfetch`.
 - Starship: battery level on the laptop when it's at 30 % or less (red at 15 %);
   machines without a battery never show it.
 - Starship: `+12 -3` (lines added / removed since the last commit) and

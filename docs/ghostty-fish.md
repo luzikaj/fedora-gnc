@@ -56,6 +56,15 @@ the history shows the full command.
 
 Neovim is also set as `$EDITOR` (git commit messages, `sudoedit` …).
 
+### System summary (fastfetch)
+
+`fastfetch` prints your system at a glance next to the kit's logo: Fedora
+release, **kit version**, kernel, desktop (niri / Mango), shell, screens, CPU,
+GPU, memory, disk, and the battery on the laptop. In Ghostty the logo is the
+real picture; in foot and the text console it's drawn with coloured blocks.
+Settings: `~/.config/fastfetch/config.jsonc` (the kit's update replaces it).
+Changed the logo picture and still see the old one: `fastfetch --logo-cache regen`.
+
 ### The prompt (Starship)
 
 ```
