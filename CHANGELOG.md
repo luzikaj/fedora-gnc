@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-11-30
+- Starship: battery level on the laptop when it's at 30 % or less (red at 15 %);
+  machines without a battery never show it.
 - Starship: `+12 -3` (lines added / removed since the last commit) and
   `sudo` before the arrow while sudo remembers your password.
 - Starship prompt starts with you@machine and the folder you're in:
