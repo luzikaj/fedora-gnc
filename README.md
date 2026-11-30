@@ -131,9 +131,11 @@ their own files. niri reloads it the moment it's saved, `niri validate`
 checks it, and `niri msg` lets scripts query and drive it: `gnc-monitors`
 and the Welcome window are built on that.
 
-**A small core, the panels from Dux.** niri does windows and input only. Dux
-Shell adds the bar, launcher, notifications and lock screen, without a full
-desktop environment's background services and settings to work around.
+**A small core, the panels from a shell you choose.** niri does windows and
+input only. A desktop shell adds the bar, launcher, notifications and lock
+screen: **Dux Shell** or **Noctalia**, switched per user with
+`gnc-shell dux` / `gnc-shell noctalia` (same keys with both), without
+a full desktop environment's background services and settings to work around.
 
 **Modern and maintained.** It's Wayland-native (X11 apps run through
 xwayland-satellite), smooth on 4K and mixed-DPI screens, actively developed, and
@@ -159,7 +161,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 
 | Area | What it includes |
 |---|---|
-| Desktop | **niri** + **Dux Shell** (bar, launcher, notifications, clipboard, lock screen, settings); text login (greetd + tuigreet). Second session: **Mango** (scrolling + tiling, same keys and Dux Shell; login screen F3) |
+| Desktop | **niri** + **Dux Shell** or **Noctalia** (bar, launcher, notifications, clipboard, lock screen, settings; `gnc-shell` switches); **Noctalia login screen** (greetd; falls back to the text login tuigreet when it can't start). Second session: **Mango** (scrolling + tiling, same keys and Dux Shell; login screen F3) |
 | Keyboard | `dvorak_r_pl` layout; keyd: Mod, Polish letters, sticky Ctrl/Shift |
 | Screens | named workspaces `code` · `web` · `notes` · `vm` on the main screen; second screen shows the cheat sheet and takes windows on request (Mod + End) |
 | Voice | Speech Note dictation and read-aloud |
@@ -286,7 +288,9 @@ apps that may not be redistributed (see [License](#license)).
   console, login, disk unlock); `--fix` repairs it
 - `systemctl status keyd`: is the Right Alt / sticky-key remapping running
 - `systemctl status onehand-ydotoold`: dictation can't type into windows
-- `journalctl --user -b -u niri`: niri and Dux errors
+- `journalctl --user -b -u niri`: niri and shell (Dux / Noctalia) errors
+- `gnc-shell`: which shell is active; `gnc-shell noctalia` / `dux` switches
+- Login screen trouble: `sudo cat /var/log/noctalia-greeter/gnc-greeter.log` (why it fell back) and `greeter.log`; `sudo touch /etc/onehand/text-login` makes it always the text login
 - **"No Fedora NN repository at …"** (ISO build): a COPR isn't built for that
   release yet. Build with `RELEASE=` one lower.
 - **keyd misbehaving:** press Backspace + Escape + Enter together to stop it.

@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 70 |
+| Fedora packages | 71 |
 | From other repositories (COPR, vendors) | 13 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -84,6 +84,7 @@ Neovim plus what its plugins need.
 | Package | What it's for |
 |---|---|
 | `niri` | compositor (25.11+ comes from duxlabs/dux-repo) |
+| `noctalia` | Noctalia shell, the alternative to Dux (gnc-shell noctalia) |
 | `xwayland-satellite` | lets X11-only apps run under niri |
 | `greetd` | text login screen that starts niri |
 | `tuigreet` | text login screen that starts niri |

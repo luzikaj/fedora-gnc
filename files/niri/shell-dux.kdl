@@ -1,0 +1,32 @@
+// shell: dux
+// Dux Shell for niri: autostart, its overview backdrop and its keys.
+// Active copy: ~/.config/niri/shell.kdl (switch with: gnc-shell noctalia).
+
+spawn-at-startup "dms" "run"
+
+// Dux's panels sit in the backdrop of the overview.
+layer-rule {
+    match namespace="^quickshell$"
+    place-within-backdrop true
+}
+
+// Dux-managed files (theme colors, gaps, alt-tab, media keys with OSD).
+// Dux fills them in on its first start; empty files are fine until then.
+// Dux's own defaults use Mod+V / M / N / Y: the one-handed binds in
+// config.kdl come later and win.
+include "dms/colors.kdl"
+include "dms/layout.kdl"
+include "dms/alttab.kdl"
+include "dms/binds.kdl"
+
+binds {
+    // Dux's power menu. In it: L lock, S suspend, X log out, R reboot,
+    // P power off (hold the letter a moment to confirm), h / t or arrows + Enter.
+    Mod+F8 repeat=false hotkey-overlay-title="Power menu [F8]" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+apostrophe repeat=false hotkey-overlay-title="Launcher [']" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+bracketleft repeat=false hotkey-overlay-title="Notifications [[]" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+    Mod+bracketright repeat=false hotkey-overlay-title="Clipboard []]" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+Insert repeat=false hotkey-overlay-title="All shortcuts [Insert]" { spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"; }
+    Mod+Delete repeat=false hotkey-overlay-title="Lock screen [Delete]" { spawn "dms" "ipc" "call" "lock" "lock"; }
+    Mod+Page_Down repeat=false hotkey-overlay-title="Dux settings [PgDn]" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
+}

@@ -28,7 +28,7 @@
 //                v send column to workspace up   g send column down
 //                ' launcher
 //   Nav cluster  Insert all shortcuts   Delete lock   PgUp previous workspace
-//                PgDn Dux settings      Home other monitor   End send column
+//                PgDn shell settings    Home other monitor   End send column
 //                to other monitor
 //   Free keys    c dictate into the window (Speech Note)   i stop dictating
 //                a read the clipboard aloud   x stop reading / cancel
@@ -42,7 +42,9 @@
 // Two monitors: workspaces "code" (main screen), "web" and "notes" (second
 // screen) come from onehand-monitors.kdl; app placement from onehand-rules.kdl.
 //
-// Needs niri 25.11+ (for `include`) and Dux Shell's files in ~/.config/niri/dms/.
+// Needs niri 25.11+ (for `include`). The desktop shell (Dux or Noctalia) lives in
+// shell.kdl, a copy of shell-dux.kdl or shell-noctalia.kdl: switch with
+// `gnc-shell dux` / `gnc-shell noctalia`.
 
 input {
     keyboard {
@@ -110,8 +112,9 @@ layout {
 
 prefer-no-csd
 
-// Dux Shell provides the bar, launcher, notifications and lock screen,
-// so waybar / fuzzel / swaylock are no longer started here.
+// The shell (Dux or Noctalia, see shell.kdl) provides the bar, launcher,
+// notifications, lock screen and wallpaper, so waybar / fuzzel / swaylock
+// are not started here.
 
 hotkey-overlay {
     skip-at-startup
@@ -119,11 +122,6 @@ hotkey-overlay {
 
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
-// Dux Shell's panels sit in the backdrop of the overview.
-layer-rule {
-    match namespace="^quickshell$"
-    place-within-backdrop true
-}
 
 // ---- One-handed extras: screens + named workspaces, and where apps open.
 include "onehand-monitors.kdl"
@@ -138,14 +136,12 @@ spawn-at-startup "gnc-version" "--notify"
 // Speech Note waits in the tray, so dictation starts instantly.
 spawn-sh-at-startup "flatpak info net.mkiol.SpeechNote >/dev/null 2>&1 && flatpak run net.mkiol.SpeechNote --start-in-tray"
 
-// ---- Dux Shell managed files (theme colors, gaps, alt-tab, its own binds).
-// They come AFTER the layout above, so the Dux theme wins on colors and gaps,
-// but BEFORE the binds below, so the one-handed binds win on any clash
-// (Dux's defaults use Mod+V / M / N / Y, which are our [,] [7] [N] [O] keys).
-include "dms/colors.kdl"
-include "dms/layout.kdl"
-include "dms/alttab.kdl"
-include "dms/binds.kdl"
+// ---- The desktop shell: Dux or Noctalia (gnc-shell dux|noctalia).
+// shell.kdl comes AFTER the layout above (Dux's theme may set colors and gaps)
+// and BEFORE the binds below, so the one-handed binds win on any clash. It
+// holds the shell's autostart and its keys: Mod + ' [ ] Insert Delete PgDn F8
+// and the media / volume / brightness keys.
+include "shell.kdl"
 
 binds {
     // Mod + one key, no Shift anywhere. [brackets] = physical key.
@@ -164,17 +160,14 @@ binds {
 
     // ------------------------------------------------ audio: arrow keys
     // (focus already lives on e h t d, so the arrows do sound instead).
-    // wpctl talks to PipeWire directly, so these work even if Dux is down;
-    // Dux still shows its volume pop-up when the level changes.
+    // wpctl talks to PipeWire directly, so these work even if the shell is down;
+    // the shell still shows its volume pop-up when the level changes.
     Mod+Up    allow-when-locked=true hotkey-overlay-title="Volume up [Up]" { spawn-sh "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"; }
     Mod+Down  allow-when-locked=true hotkey-overlay-title="Volume down [Down]" { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
     Mod+Left  allow-when-locked=true repeat=false hotkey-overlay-title="Mute on/off [Left]" { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     Mod+Right allow-when-locked=true repeat=false hotkey-overlay-title="Play/pause [Right]" { spawn-sh "playerctl play-pause"; }
     // Choose speakers / headphones / microphone in a window.
     Mod+F11 repeat=false hotkey-overlay-title="Audio devices [F11]" { spawn "pavucontrol"; }
-    // Dux's power menu. In it: L lock, S suspend, X log out, R reboot,
-    // P power off (hold the letter a moment to confirm), h / t or arrows + Enter.
-    Mod+F8 repeat=false hotkey-overlay-title="Power menu [F8]" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
 
     // ------------------------------------------------ top row: move windows
     // o r s u sit right above e h t d: same directions, but MOVE instead of focus.
@@ -193,7 +186,6 @@ binds {
     Mod+w hotkey-overlay-title="Workspace down [w]" { focus-workspace-down; }
     Mod+v hotkey-overlay-title="Send column to workspace up [v]" { move-column-to-workspace-up; }
     Mod+g hotkey-overlay-title="Send column to workspace down [g]" { move-column-to-workspace-down; }
-    Mod+apostrophe repeat=false hotkey-overlay-title="Launcher [']" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     // Every open window in one list, the last used first: type to find, Enter to jump.
     // Mod + . then Enter flips between your last two windows.
     Mod+period repeat=false hotkey-overlay-title="Find a window [.]" { spawn "gnc-windows"; }
@@ -204,15 +196,10 @@ binds {
     Mod+f hotkey-overlay-title="Wider [f]" { set-column-width "+10%"; }
     Mod+p hotkey-overlay-title="Center column [p]" { center-column; }
     Mod+slash repeat=false hotkey-overlay-title="Tabbed column [/]" { toggle-column-tabbed-display; }
-    Mod+bracketleft repeat=false hotkey-overlay-title="Notifications [[]" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
-    Mod+bracketright repeat=false hotkey-overlay-title="Clipboard []]" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
     Mod+BackSpace repeat=false hotkey-overlay-title="Close window [Backspace]" { close-window; }
 
     // ------------------------------------------------ nav cluster: less frequent
-    Mod+Insert repeat=false hotkey-overlay-title="All shortcuts [Insert]" { spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"; }
-    Mod+Delete repeat=false hotkey-overlay-title="Lock screen [Delete]" { spawn "dms" "ipc" "call" "lock" "lock"; }
     Mod+Page_Up repeat=false hotkey-overlay-title="Previous workspace [PgUp]" { focus-workspace-previous; }
-    Mod+Page_Down repeat=false hotkey-overlay-title="Dux settings [PgDn]" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
     Mod+Home repeat=false hotkey-overlay-title="Other monitor [Home]" { focus-monitor-next; }
     // Second screen: Mod+End sends the window there (waking the screen if it's
     // asleep; you stay on the main screen), or from there brings it back.
@@ -251,5 +238,6 @@ binds {
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
 
-    // Media / volume / brightness keys come from dms/binds.kdl (with on-screen OSD).
+    // Shell keys (launcher, notifications, clipboard, lock, settings, power menu,
+    // all shortcuts, media keys) are in shell.kdl.
 }

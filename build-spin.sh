@@ -179,13 +179,14 @@ collect_repos() {
     done
 
     if $INSTALL_MANGO; then
-        info "Repo terra (only mangowm, for the second session)"
-        KS_REPOS+=("repo --name=spin-terra --baseurl=https://repos.fyralabs.com/terra${RELEASE} --includepkgs=mangowm")
+        info "Repo terra (only mangowm and the Noctalia login screen)"
+        KS_REPOS+=("repo --name=spin-terra --baseurl=https://repos.fyralabs.com/terra${RELEASE} --includepkgs=mangowm,noctalia-greeter")
         CHECK_REPOS+=("terra|https://repos.fyralabs.com/terra${RELEASE}")
         EXTRA_PKGS+=(mangowm)
+        [[ ${LOGIN_SCREEN:-tuigreet} == noctalia ]] && EXTRA_PKGS+=(noctalia-greeter)
         cat > "$WORK/yum.repos.d/terra.repo" <<'EOF'
 [terra]
-name=Terra $releasever (only MangoWM; added by One-Handed Fedora Remix)
+name=Terra $releasever (only MangoWM + Noctalia greeter; added by One-Handed Fedora Remix)
 baseurl=https://repos.fyralabs.com/terra$releasever
 type=rpm
 skip_if_unavailable=True
@@ -194,8 +195,8 @@ repo_gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
 enabled=1
 metadata_expire=4h
-# Only MangoWM comes from Terra; everything else stays Fedora's.
-includepkgs=mangowm
+# Only MangoWM and the Noctalia login screen come from Terra; everything else stays Fedora's.
+includepkgs=mangowm noctalia-greeter
 EOF
     fi
 
@@ -385,7 +386,7 @@ POST_EOF
         echo "%end"
         echo
         echo "%post --erroronfail"
-        echo "# keyd, greetd login screen, Dux autostart, first-login wallpaper"
+        echo "# keyd, greetd login screen, shell defaults, first-login wallpaper"
         system_setup_commands greetd
         echo "# Check the niri config (warning only)"
         echo "niri validate -c /etc/skel/.config/niri/config.kdl || echo 'WARNING: niri validate failed for the shipped config (needs niri 25.11+)' >&2"

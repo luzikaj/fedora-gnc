@@ -5,9 +5,6 @@ Newest first. Note what changed and why; the ISO name carries the build date.
 ## 2026-11-30
 - **Fix:** fish 4.8 printed "Path '/usr/share/fish/functions' does not exist" at
   every new terminal (zoxide before 0.9.9 reads fish's `cd.fish` from disk).
-- **Fix:** updating from `main` a machine that had the Noctalia login screen
-  (`shell-toggle`) left greetd pointing at `gnc-greeter`, which `main` doesn't
-  install: no login screen at the next boot. The update now puts the text login back.
 - fastfetch with the kit's logo (a real picture in Ghostty, coloured blocks in
   foot and the console) and the kit version: run `fastfetch`.
 - Starship: battery level on the laptop when it's at 30 % or less (red at 15 %);
@@ -34,17 +31,36 @@ Newest first. Note what changed and why; the ISO name carries the build date.
   to your window, instead of jumping to `web` (niri and Mango). Still two
   thirds wide under niri.
 
-## 2026-11-29
+## 2026-11-29 (branch `shell-toggle`)
 - **Starship prompt** in fish (COPR `chronoscrat/starship`,
   `files/starship/starship.toml`): folder, git branch and status, the current
   Kubernetes context and namespace, the time on the right; how long a slow
   command took and a failed command's exit code. Plain Unicode, no Nerd Font.
-- **Commands renamed `onehand-*` -> `gnc-*`** (`gnc-version`, `gnc-monitors`,
-  `gnc-snapshots`, `gnc-dojo`, `gnc-breaks`, `gnc-keyboard-check`, …). The
-  update points the Welcome unit, desktop files and your niri / Mango / fish
-  configs at the new names, then removes the old commands. Services and config
-  files keep their names (`onehand-rules.kdl`, `onehand-ydotoold`, …). A new
-  check makes sure the update package holds every file `update.sh` installs.
+- `gnc-greeter` writes why it chose the text login, plus the Noctalia
+  greeter's errors, to `/var/log/noctalia-greeter/gnc-greeter.log`.
+- **Commands renamed `onehand-*` -> `gnc-*`** (`gnc-shell`, `gnc-version`,
+  `gnc-monitors`, `gnc-snapshots`, `gnc-dojo`, …, and `gnc-greeter`). The
+  update points greetd, the Welcome unit, desktop files and your niri / Mango /
+  fish configs at the new names, then removes the old commands. Services and
+  config files keep their names (`onehand-rules.kdl`, `onehand-ydotoold`, …).
+- **Fix:** `update/update.sh` stopped with "cannot stat …/files/login/onehand-greeter":
+  the update package didn't include `files/login`. It does now, and a new
+  check makes sure the package holds every file `update.sh` installs.
+  `onehand-shell` also restores Mango's `shell.conf` if niri rejects a switch.
+- **Two desktop shells, switched per user:** Dux Shell and Noctalia are both
+  installed; `onehand-shell noctalia` / `onehand-shell dux` picks one (from the
+  next login, or `--now`). The shell's autostart and keys moved out of
+  `config.kdl` / `config.conf` into `shell-dux.*` and `shell-noctalia.*`; the
+  active one is copied to `~/.config/niri/shell.kdl` and
+  `~/.config/mango/shell.conf`. Same keys with both. Dux now starts from niri
+  (`spawn-at-startup "dms" "run"`) instead of systemd, so the old
+  `niri.service.wants/dms.service` link is removed. New users get Dux
+  (`DEFAULT_SHELL` in `fedora-setup.sh`).
+- **Noctalia login screen** (greetd): right-handed Dvorak, kit wallpaper, niri
+  preselected. `onehand-greeter` falls back to the text login (tuigreet) when
+  it can't start, e.g. in a VM without 3D; `sudo touch /etc/onehand/text-login`
+  keeps the text login. `LOGIN_SCREEN=tuigreet` in `fedora-setup.sh` skips it.
+  Terra now allows `mangowm` and `noctalia-greeter`.
 
 ## 2026-11-28
 - Rune removed; **Geany** added (light GTK IDE, from Fedora). Geany keeps its

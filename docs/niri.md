@@ -1,7 +1,8 @@
 # niri: the desktop
 
 niri arranges windows as **columns on an endless horizontal strip**. Each
-monitor has its own **vertical stack of workspaces**. Dux Shell adds the bar,
+monitor has its own **vertical stack of workspaces**. The desktop shell (Dux
+or Noctalia: `gnc-shell dux|noctalia`, same keys) adds the bar,
 launcher, notifications, clipboard history, lock screen and settings.
 
 Every shortcut is **Mod + one key** (Mod = hold Right Alt). None needs Shift.
@@ -141,7 +142,7 @@ Details: [Speech Note](speech-note.md).
 | Mod + Insert | show every shortcut |
 | Mod + Delete | lock the screen |
 | Mod + F8 | **power menu**: `L` lock, `S` suspend, `X` log out, `R` reboot, `P` power off (hold the letter a moment to confirm); Esc closes |
-| Mod + PgDn | Dux settings (wallpaper, display, theme…) |
+| Mod + PgDn | shell settings: Dux or Noctalia (wallpaper, display, theme…) |
 | Mod + ↑ / ↓ | volume up / down (also on the lock screen) |
 | Mod + ← | mute on/off |
 | Mod + → | play / pause |
@@ -155,7 +156,7 @@ Details: [Speech Note](speech-note.md).
 | Mod + mouse wheel | workspace up / down |
 
 Media, volume and brightness keys on the keyboard work as usual, with an
-on-screen display from Dux.
+on-screen display from the shell (Dux or Noctalia).
 
 Screenshots are saved in `~/Pictures/Screenshots` and copied to the clipboard.
 

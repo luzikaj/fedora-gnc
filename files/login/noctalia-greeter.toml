@@ -1,0 +1,17 @@
+# Noctalia login screen settings (One-Handed Fedora Remix). Copied once to
+# /var/lib/noctalia-greeter/greeter.toml; edit that copy to change them.
+
+# niri by default; pick Mango in the session list.
+[session]
+default = "niri"
+
+# Right-handed Dvorak, like the text console (no Polish letters on this screen).
+[keyboard]
+layout = "us"
+variant = "dvorak-r"
+
+[appearance.wallpaper]
+path = "/usr/share/backgrounds/onehand/default.png"
+fill_mode = "crop"
+blur = 0.35
+tint = 0.25

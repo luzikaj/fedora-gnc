@@ -15,6 +15,7 @@ CI checks this page is current.
 | [`gnc-login`](#gnc-login) | the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM |  | asks for sudo itself; run it as you |  |
 | [`gnc-monitors`](#gnc-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
+| [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
 | [`gnc-terminal`](#gnc-terminal) | Ghostty, or foot when Ghostty can't start (VMs) | Mod + Enter | no |  |
 | [`gnc-update`](#gnc-update) | update everything: the kit, then the system (dnf, Flatpaks); says when to reboot |  | asks for sudo itself; run it as you |  |
@@ -192,6 +193,26 @@ gnc-second-screen: send windows to the second screen; wake / sleep it.
   gnc-second-screen on | off | status
 
 Which screen is which comes from gnc-monitors (run at every login).
+```
+
+## gnc-shell
+
+Installed as `/usr/local/bin/gnc-shell`.
+
+```
+gnc-shell: switch the desktop shell between Dux and Noctalia.
+
+The shell gives you the bar, launcher, notifications, clipboard, lock screen,
+power menu and wallpaper. Your keys stay the same with either one
+(Mod + ' launcher, [ notifications, ] clipboard, Delete lock, F8 power menu,
+PgDn settings). The switch is per user and covers niri and Mango: it copies
+~/.config/niri/shell-<name>.kdl to shell.kdl and
+~/.config/mango/shell-<name>.conf to shell.conf.
+
+  gnc-shell              show which shell is active
+  gnc-shell noctalia     use Noctalia from the next login
+  gnc-shell dux          use Dux Shell from the next login
+  gnc-shell dux --now    switch right away, without logging out
 ```
 
 ## gnc-snapshots

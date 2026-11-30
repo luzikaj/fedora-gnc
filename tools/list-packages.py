@@ -69,6 +69,8 @@ DESCRIBE = {
     "brave-browser": "Brave", "brave-browser-nightly": "Brave Nightly",
     "google-chrome-stable": "Google Chrome",
     "dms": "Dux Shell: bar, launcher, notifications, lock, wallpaper",
+    "noctalia": "Noctalia shell: the alternative to Dux (gnc-shell)",
+    "noctalia-greeter": "Noctalia login screen (text login tuigreet as fallback)",
     "quickshell": "Dux Shell's toolkit", "matugen": "Dux Shell: colours from the wallpaper",
     "ghostty": "the terminal (Mod + Enter), with fish",
     "lazygit": "git screen (Space g g in LazyVim, lg in fish)",
@@ -89,6 +91,7 @@ SOURCE = {
     "dms": "COPR duxlabs/dms", "quickshell": "COPR duxlabs/dux-repo", "matugen": "COPR duxlabs/dms",
     "keyd": "COPR alternateved/keyd", "starship": "COPR chronoscrat/starship", "lazygit": "COPR atim/lazygit", "yazi": "COPR lihaohong/yazi",
     "niri": "COPR duxlabs/dux-repo (newer than Fedora's)",
+    "noctalia-greeter": "Terra (limited to mangowm and noctalia-greeter)",
     "mangowm": "Terra (Fyra Labs), limited to this package",
 }
 
