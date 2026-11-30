@@ -74,7 +74,7 @@ top to bottom, and apps open on theirs by themselves:
 | Workspace | Opens there |
 |---|---|
 | `code` | Zed, Ghostty / foot, JetBrains IDEs |
-| `web` | Brave, Brave Nightly, Chrome |
+| `web` | nothing by itself: browsers open on the workspace you're on, next to your window |
 | `notes` | Obsidian |
 | `vm` | virt-manager, VM windows, GNOME Boxes |
 | (any) | Speech Note, volume mixer, picture-in-picture, file pickers and JetBrains Toolbox float above everything |

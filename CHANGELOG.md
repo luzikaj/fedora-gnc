@@ -2,6 +2,11 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-11-30
+- Browsers (Brave, Brave Nightly, Chrome) open on the workspace you're on, next
+  to your window, instead of jumping to `web` (niri and Mango). Still two
+  thirds wide under niri.
+
 ## 2026-11-29
 - **Starship prompt** in fish (COPR `chronoscrat/starship`,
   `files/starship/starship.toml`): folder, git branch and status, the current

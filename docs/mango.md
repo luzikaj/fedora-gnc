@@ -54,8 +54,8 @@ keycaps.
 
 Tags 1–4 are your workspaces and are always shown: **1 code, 2 web, 3 notes,
 4 vm**. Apps open on theirs, as under niri (terminals, Zed, Geany and JetBrains
-IDEs on 1; the browsers on 2; Obsidian on 3; virt-manager on 4). Tags 5–9 are
-free.
+IDEs on 1; Obsidian on 3; virt-manager on 4); browsers open on the tag
+you're on. Tags 5–9 are free.
 
 ## What's niri-only
 
