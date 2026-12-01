@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-01
+- **Fix:** the update stopped right after installing Noctalia on a machine that
+  had never switched shells (no `~/.config/niri/shell.kdl` yet).
 - **Every tutorial in one place: `gnc-learn`** (launcher: *One-Handed Learning*,
   docs/learn.md). One menu for the key trainer, the niri Dojo, a new **Neovim
   tutor** (Polish, vimtutor-style, for LazyVim with the one-handed keys; your

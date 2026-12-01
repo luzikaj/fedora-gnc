@@ -254,7 +254,7 @@ run sudo dnf $DNF_SKIP install -y --skip-unavailable noctalia
 put "$F/noctalia/10-onehand.toml" /etc/xdg/noctalia/10-onehand.toml sudo
 put "$F/niri/shell-dux.kdl" "$nd/shell-dux.kdl"
 put "$F/niri/shell-noctalia.kdl" "$nd/shell-noctalia.kdl"
-active="$(sed -n '1s|^// shell: *||p' "$nd/shell.kdl" 2>/dev/null)"
+active="$(sed -n '1s|^// shell: *||p' "$nd/shell.kdl" 2>/dev/null || true)"
 [[ $active == dux || $active == noctalia ]] || active=dux
 # Refresh the active copy from the new version of its shell file.
 put "$F/niri/shell-$active.kdl" "$nd/shell.kdl"
