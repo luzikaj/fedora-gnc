@@ -70,6 +70,12 @@ All other LazyVim keys are unchanged. Press **Space** and wait: a menu lists
 every leader key (`Space f f` find files, `Space /` search text,
 `Space g g` lazygit, `Space e` file tree, `Space q q` quit …).
 
+## Practising
+
+`gnc-learn nvim` opens the **Neovim tutor** (Polish, in the style of vimtutor): 11 lessons
+and a final, done on the tutor file itself with these keys. Your copy keeps its
+progress; `gnc-learn nvim --new` starts over. See [learn.md](learn.md).
+
 ## Changing it
 
 Edit `~/.config/nvim/lua/config/keymaps.lua`; each line is

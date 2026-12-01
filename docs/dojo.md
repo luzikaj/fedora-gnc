@@ -6,7 +6,8 @@ windows A, B and C, gives you one task at a time and **watches niri** (through
 into its window: you just use the shortcuts. About 5 minutes.
 
 Start it from the launcher (Mod + ', **niri Dojo**), from the Welcome window
-(The one-handed keys → `d`), or in a terminal:
+(The one-handed keys → `d`), from the tutorial menu (`gnc-learn` → `d`, see
+[learn.md](learn.md)), or in a terminal:
 
 | Command | What it does |
 |---|---|

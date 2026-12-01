@@ -210,6 +210,12 @@ put "$F/bin/gnc-windows" /usr/local/bin/gnc-windows sudo 755
 put "$F/bin/gnc-dojo" /usr/local/bin/gnc-dojo sudo 755
 put "$F/bin/gnc-dojo-solo" /usr/local/bin/gnc-dojo-solo sudo 755
 put "$F/dojo/onehand-dojo.desktop" /usr/share/applications/onehand-dojo.desktop sudo
+# gnc-learn: every tutorial in one menu, the same on every machine
+put "$F/bin/gnc-learn" /usr/local/bin/gnc-learn sudo 755
+put "$F/learn/onehand-learn.desktop" /usr/share/applications/onehand-learn.desktop sudo
+for f in trainer.html cheat-sheets.pdf niri-tutorial.pdf nvim-tutor.txt; do
+    put "$F/learn/$f" "/usr/local/share/onehand/learn/$f" sudo
+done
 put "$F/bin/gnc-breaks" /usr/local/bin/gnc-breaks sudo 755
 put "$F/bin/gnc-shell" /usr/local/bin/gnc-shell sudo 755
 # Login screen: Noctalia greeter (text login if it can't start). Only switched
@@ -285,8 +291,7 @@ put "$F/foot/foot.ini" "$HOME/.config/foot/foot.ini"
 ok "new Ghostty windows start fish (your login shell stays as it is)"
 ok "Mod + Enter opens foot instead if Ghostty can't start"
 for f in "$F"/docs/*.md; do put "$f" "$HOME/Documents/OneHanded-Fedora-Remix-docs/$(basename "$f")"; done
-for f in "$F"/docs/learn/*; do put "$f" "$HOME/Documents/OneHanded-Fedora-Remix-docs/learn/$(basename "$f")"; done
-ok "shortcut guides: ~/Documents/OneHanded-Fedora-Remix-docs/ (learn/: cheat sheets to print, key trainer)"
+ok "shortcut guides: ~/Documents/OneHanded-Fedora-Remix-docs/; tutorials: gnc-learn (launcher: One-Handed Learning)"
 
 # ------------------------------------------------------------------ 5. dictation
 step "6/10  Dictation: ydotoold virtual keyboard for Speech Note"

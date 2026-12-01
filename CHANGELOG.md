@@ -2,6 +2,18 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-01
+- **Every tutorial in one place: `gnc-learn`** (launcher: *One-Handed Learning*,
+  docs/learn.md). One menu for the key trainer, the niri Dojo, a new **Neovim
+  tutor** (Polish, vimtutor-style, for LazyVim with the one-handed keys; your
+  copy keeps its progress, `--new` starts over), the weekly cheat sheets and
+  the niri tutorial. They're installed for every user in
+  `/usr/local/share/onehand/learn` by setup, the ISO and the update, so every
+  machine has the same lessons (before, the trainer and cheat sheets only
+  reached `~/Documents` through the update). In the repo they moved to
+  `files/learn/` (from `docs/learn/` and `files/docs/`). The Welcome window's
+  key page opens them too.
+
 ## 2026-11-30
 - **One kit, one branch:** `main` now has everything `shell-toggle` had: Dux or
   Noctalia per user (`gnc-shell`) and the Noctalia login screen. Machines on

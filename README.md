@@ -175,7 +175,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 
 **Shortcut guides, one per tool:** [`docs/`](docs/README.md).
 **Building the ISO, testing, installing and updating, step by step:** [BUILDING.md](BUILDING.md).
-**Learning it:** the **niri Dojo** (launcher: *niri Dojo*, or `gnc-dojo`: live lessons that watch niri and tick off each step; one-screen course on a laptop), [weekly cheat sheets (PDF)](docs/learn/cheat-sheets.pdf) and an [interactive key trainer](docs/learn/trainer.html); regenerate both from `tools/learn/drills.json` with `tools/learn/build.py`.
+**Learning it:** every tutorial in one menu, **`gnc-learn`** (launcher: *One-Handed Learning*; [docs/learn.md](docs/learn.md)), installed on every machine with the kit: the [interactive key trainer](files/learn/trainer.html), the **niri Dojo** (`gnc-dojo`: live lessons that watch niri and tick off each step), a **Neovim tutor** for LazyVim with your keys (Polish), [weekly cheat sheets (PDF)](files/learn/cheat-sheets.pdf) and the niri tutorial. Regenerate the trainer and cheat sheets from `tools/learn/drills.json` with `tools/learn/build.py`.
 
 ### Key summary
 

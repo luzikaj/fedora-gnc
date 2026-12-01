@@ -164,7 +164,6 @@ USER_FILES=(
     "zed/settings.json|.var/app/dev.zed.Zed/config/zed/settings.json|keep"
     "k9s/plugins.yaml|.config/k9s/plugins.yaml"
     "lfk/config.yaml|.config/lfk/config.yaml"
-    "docs/niri-tutorial.pdf|Documents/niri-tutorial.pdf"
     "wallpapers/onehanded-remix-2560x1440.png|Pictures/Wallpapers/onehanded-remix-2560x1440.png"
     "wallpapers/onehanded-remix-1920x1080.png|Pictures/Wallpapers/onehanded-remix-1920x1080.png"
     "wallpapers/niri-lazyvim-2560x1440.png|Pictures/Wallpapers/niri-lazyvim-2560x1440.png"
@@ -202,6 +201,14 @@ SYSTEM_FILES=(
     "bin/gnc-dojo|/usr/local/bin/gnc-dojo"
     "bin/gnc-dojo-solo|/usr/local/bin/gnc-dojo-solo"
     "dojo/onehand-dojo.desktop|/usr/share/applications/onehand-dojo.desktop"
+    # gnc-learn: every tutorial in one menu (key trainer, Dojo, Neovim tutor, PDFs),
+    # installed for every user so each machine has the same lessons
+    "bin/gnc-learn|/usr/local/bin/gnc-learn"
+    "learn/onehand-learn.desktop|/usr/share/applications/onehand-learn.desktop"
+    "learn/trainer.html|/usr/local/share/onehand/learn/trainer.html"
+    "learn/cheat-sheets.pdf|/usr/local/share/onehand/learn/cheat-sheets.pdf"
+    "learn/niri-tutorial.pdf|/usr/local/share/onehand/learn/niri-tutorial.pdf"
+    "learn/nvim-tutor.txt|/usr/local/share/onehand/learn/nvim-tutor.txt"
     "bin/gnc-breaks|/usr/local/bin/gnc-breaks"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
     "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"
@@ -1013,7 +1020,7 @@ main() {
     fi
     ok "All done. Reboot, then log in: niri starts with ${DEFAULT_SHELL} (switch: gnc-shell dux|noctalia)."
     info "Mod = hold Right Alt (or Win). Tap Right Alt, then a letter, for ą ć ę ł ń ó ś ż ź."
-    info "Mod + Insert lists every shortcut; tutorial: ~/Documents/niri-tutorial.pdf"
+    info "Mod + Insert lists every shortcut; all tutorials: gnc-learn (launcher: One-Handed Learning)"
 }
 
 main "$@"

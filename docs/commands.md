@@ -12,6 +12,7 @@ CI checks this page is current.
 | [`gnc-dojo`](#gnc-dojo) | hands-on niri lessons, checked live (two screens; one-screen course by itself) |  | no |  |
 | [`gnc-dojo-solo`](#gnc-dojo-solo) | the one-screen (laptop) niri lessons |  | no |  |
 | [`gnc-keyboard-check`](#gnc-keyboard-check) | is right-handed Dvorak set everywhere? `--fix` repairs it |  | `--fix` asks for sudo; `--firstboot` runs as root (service) | `--firstboot` once after installing (onehand-keyboard-firstboot.service) |
+| [`gnc-learn`](#gnc-learn) | every one-handed tutorial in one menu (launcher: One-Handed Learning) |  | no |  |
 | [`gnc-login`](#gnc-login) | the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM |  | asks for sudo itself; run it as you |  |
 | [`gnc-monitors`](#gnc-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
@@ -125,6 +126,26 @@ Layers checked:
   login screen                         the login manager in use (SDDM keeps
                                        its own file; the others follow X11)
   key remapping                        keyd (Right Alt, sticky Ctrl/Shift)
+```
+
+## gnc-learn
+
+Installed as `/usr/local/bin/gnc-learn`. More in [learn.md](learn.md).
+
+```
+gnc-learn: every one-handed tutorial in one menu (launcher: One-Handed Learning).
+
+The same lessons on every machine with the kit: they're installed in
+/usr/local/share/onehand/learn for every user.
+
+  gnc-learn                the menu (one key per tutorial)
+  gnc-learn trainer        key trainer in the browser (4 weeks of drills)
+  gnc-learn dojo [ARGS]    niri Dojo, live-checked niri lessons (--solo, --from N)
+  gnc-learn nvim           Neovim tutor (Polish): your own copy, progress kept
+  gnc-learn nvim --new     Neovim tutor from the start again
+  gnc-learn sheets         printable weekly cheat sheets (PDF)
+  gnc-learn niri           the niri tutorial (PDF)
+  gnc-learn where          where the files are
 ```
 
 ## gnc-login

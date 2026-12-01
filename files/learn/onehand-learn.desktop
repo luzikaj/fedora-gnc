@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=One-Handed Learning
+GenericName=Tutorials and practice
+Comment=Every one-handed tutorial in one menu: key trainer, niri Dojo, Neovim tutor, cheat sheets
+Exec=foot --title="One-Handed Learning" gnc-learn
+Icon=onehanded-remix-logo
+Terminal=false
+Categories=Education;Utility;
+Keywords=learn;tutorial;practice;trainer;dojo;nvim;neovim;vim;tutor;cheat;sheet;shortcuts;keys;

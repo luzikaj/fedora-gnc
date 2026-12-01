@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Builds the learning aids from tools/learn/drills.json:
 
-  docs/learn/trainer.html       interactive key trainer (open it in a browser)
-  docs/learn/cheat-sheets.pdf   one printable A4 page per week, with a daily drill checklist
+  files/learn/trainer.html       interactive key trainer (open it in a browser)
+  files/learn/cheat-sheets.pdf   one printable A4 page per week, with a daily drill checklist
 
 Needs Python 3 and Playwright with Chromium (only for the PDF):
   pip install --user playwright && python3 -m playwright install chromium
@@ -11,7 +11,7 @@ import html, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
-OUT = os.path.join(ROOT, "docs", "learn")
+OUT = os.path.join(ROOT, "files", "learn")
 data = json.load(open(os.path.join(HERE, "drills.json"), encoding="utf-8"))
 os.makedirs(OUT, exist_ok=True)
 
@@ -19,7 +19,7 @@ os.makedirs(OUT, exist_ok=True)
 tpl = open(os.path.join(HERE, "trainer.template.html"), encoding="utf-8").read()
 page = tpl.replace("/*DRILLS_JSON*/null", json.dumps(data, ensure_ascii=False))
 open(os.path.join(OUT, "trainer.html"), "w", encoding="utf-8").write(page)
-print("wrote docs/learn/trainer.html")
+print("wrote files/learn/trainer.html")
 
 # ---------------------------------------------------------------- cheat sheets
 # QWERTY keycap for each character on right-handed Dvorak (for the small hints)
@@ -109,4 +109,4 @@ with sync_playwright() as p:
     pg.pdf(path=os.path.join(OUT, "cheat-sheets.pdf"), format="A4", print_background=True)
     b.close()
 os.remove(sheet_path)
-print("wrote docs/learn/cheat-sheets.pdf")
+print("wrote files/learn/cheat-sheets.pdf")

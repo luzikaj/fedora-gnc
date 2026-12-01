@@ -1,5 +1,5 @@
 {
-  "_about": "Shortcut drills for the four learning weeks. tools/learn/build.py turns this into docs/learn/trainer.html and docs/learn/cheat-sheets.pdf. Keys are browser KeyboardEvent.key values; several keys = a sequence.",
+  "_about": "Shortcut drills for the four learning weeks. tools/learn/build.py turns this into files/learn/trainer.html and files/learn/cheat-sheets.pdf. Keys are browser KeyboardEvent.key values; several keys = a sequence.",
   "decks": [
     {
       "id": "w1",

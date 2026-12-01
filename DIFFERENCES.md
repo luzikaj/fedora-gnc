@@ -243,6 +243,7 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
 | `/usr/local/bin/gnc-welcome` | Welcome window / installer launcher / checklist |
 | `/usr/local/bin/gnc-version`, `/etc/onehand/version` | Installed kit version (ISO, setup or update), and whether a newer one exists |
 | `/usr/local/bin/gnc-dojo`, `gnc-dojo-solo`, `onehand-dojo.desktop` | niri Dojo: live-checked lessons (two screens / one screen) |
+| `/usr/local/bin/gnc-learn`, `onehand-learn.desktop`, `/usr/local/share/onehand/learn/` | Every tutorial in one menu: key trainer, Dojo, Neovim tutor, cheat sheets, niri tutorial |
 | `/usr/local/bin/gnc-windows`, `gnc-breaks` | Window finder (Mod + .), break reminders (started at niri login) |
 | `onehand-keyboard-firstboot.service` | First boot after installing: right-handed Dvorak back on the console / login screen (the installer writes its own choice) |
 | `/usr/local/bin/gnc-snapshots`, `onehand-snapshots-setup.service` | Snapshot commands; snapper set up on first boot |

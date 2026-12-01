@@ -18,12 +18,11 @@ cp "$ROOT/update/update.sh" "$ROOT/update/README.txt" "$P/"
 # The kit version this package installs (gnc-version reads it back).
 bash "$ROOT/files/bin/gnc-version" --of "$ROOT" | grep -v "^REPO=" > "$P/VERSION"
 chmod 755 "$P/update.sh"
-for d in keyd niri ghostty fish foot bin branding jetbrains virt snapshots lfk yazi helix geany keyboard dojo noctalia login starship fastfetch; do
+for d in keyd niri ghostty fish foot bin branding jetbrains virt snapshots lfk yazi helix geany keyboard dojo noctalia login starship fastfetch learn; do
     cp -r "$ROOT/files/$d" "$F/"
 done
 cp "$ROOT"/files/wallpapers/onehanded-remix-*.png "$ROOT"/files/wallpapers/niri-helix-cheatsheet-1920x1080.png "$F/wallpapers/"
 cp "$ROOT"/docs/*.md "$ROOT/DIFFERENCES.md" "$F/docs/"
-cp -r "$ROOT/docs/learn" "$F/docs/"
 
 # The name and logo step: the ISO's branding.ks %post, minus the installer profile.
 sed -n '/^%post/,/^%end/p' "$ROOT/branding.ks" | sed '1d;$d' \

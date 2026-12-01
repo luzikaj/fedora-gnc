@@ -1,0 +1,237 @@
+===============================================================================
+   GNC NVIM TUTOR  -  ćwiczenia LazyVim z Twoim jednoręcznym układem (dvorak-r)
+===============================================================================
+
+ Jak używać:  w terminalu wpisz   gnc-learn nvim
+              (albo launcher Mod + ' -> "One-Handed Learning" -> n)
+ Ćwiczysz NA TYM PLIKU. Linie oznaczone  ---> są do poprawiania.
+ To Twoja własna kopia: postęp zostaje między sesjami (zapis :w).
+ Popsujesz coś? Wyjdź bez zapisu (:q!) albo zacznij od nowa:  gnc-learn nvim --new
+
+ Ściąga (Twój keymaps.lua):
+
+     e = ←    h = ↓    t = ↑    d = →          (klawisze spoczynkowe)
+     k = usuń (zamiast d)     kk = usuń linię
+     j = do znaku (zamiast t)  l / L = koniec słowa (zamiast e / E)
+     E / D = poprzedni / następny bufor
+     Ctrl+t w trybie wstawiania = powrót do normal  (tap Right Ctrl, potem t)
+
+ Do następnej lekcji przechodź klawiszem  h  (w dół)  albo  z H  (pół strony).
+
+
+===============================================================================
+ LEKCJA 1: RUCH  e h t d
+===============================================================================
+
+ Kursor stoi na pierwszej literze tej linii. Ćwicz:
+   - d d d d  idź w prawo, e e e e  wróć w lewo
+   - h  w dół,  t  w górę
+   - 5h  skacze 5 linii w dół,  5t  5 w górę
+
+---> Idź kursorem na literę X w tej linii, używając tylko d:   ....X....
+---> Teraz zejdź o jedną linię niżej (h) i stań na Y:          ........Y
+---> Wróć w górę (t) i w lewo (e) na początek linii.
+
+ TIP:  0 = początek linii,  $ = koniec linii,  gg = góra pliku,  G = dół.
+       Spróbuj teraz: G (koniec pliku), potem gg, potem wróć tu wyszukując:
+       /LEKCJA 1   i Enter.
+
+
+===============================================================================
+ LEKCJA 2: SŁOWA  w  b  l  L
+===============================================================================
+
+   w = początek następnego słowa      b = początek poprzedniego słowa
+   l = koniec słowa (Vim: e)          L = koniec SŁOWA ze znakami (Vim: E)
+
+---> Skacz po słowach tej linii: w w w, potem b b, potem l l l.
+---> foo.bar(baz) qux-quux    <- tu porównaj l (staje na . i ( ) z L (całe kawałki)
+
+
+===============================================================================
+ LEKCJA 3: WSTAWIANIE i wyjście  Ctrl+t
+===============================================================================
+
+   i = wstaw przed kursorem     a = za kursorem
+   I = na początku linii        A = na końcu linii
+   o = nowa linia poniżej       O = nowa linia powyżej
+   Ctrl+t = z powrotem do normal (zamiast Esc; sticky: tap Right Ctrl, t)
+
+---> Ta linia nie ma kocówki
+     Dopisz brakujące "ń" w "kocówki" (i), potem dopisz na końcu " zdania." (A).
+
+---> Pod tą linią dodaj nową linię (o) z tekstem: działa!
+
+ Wymóg: po każdym wpisaniu wracasz Ctrl+t, NIE Esc. To ma wejść w palce.
+
+
+===============================================================================
+ LEKCJA 4: USUWANIE  x  k  kk
+===============================================================================
+
+   x     = usuń znak pod kursorem
+   k + ruch = usuń (operator):  kw = do następnego słowa,  kl = do końca słowa,
+                                 k$ = do końca linii,  kb = słowo wstecz
+   kk    = usuń całą linię,  3kk = trzy linie
+   u     = cofnij,  Ctrl+r = ponów
+
+---> Kkrowa  ppasie   się na łłące.          (x - usuń zdublowane litery)
+---> To jest jest zdanie zdanie z powtórzeniami.     (kw na zbędnych słowach)
+---> Zostaw tylko "Dobrze" ŚMIECI ŚMIECI ŚMIECI     (stań za "Dobrze", k$)
+---> Ta cała linia jest do usunięcia (kk).
+---> Ta też. Usuń ją i poprzednią naraz: stań na poprzedniej i wpisz 2kk.
+
+ Teraz u u u - zobacz, jak wszystko wraca. Potem Ctrl+r, żeby ponowić.
+
+ PUŁAPKA: D to NIE "usuń do końca linii" - to następny bufor. Używaj k$.
+
+
+===============================================================================
+ LEKCJA 5: OPERATORY + TWOJE RUCHY  (najważniejsza lekcja!)
+===============================================================================
+
+ Po operatorze (k, c, y) Twoje klawisze dalej są RUCHAMI, nie komendami Vima:
+
+   kh = usuń tę linię i niższą     (Vim: dj)
+   kt = usuń tę linię i wyższą     (Vim: dk)
+   cl = zmień do końca słowa       (Vim: ce)    <- NIE "cd" ani "ce"!
+   yl = skopiuj do końca słowa     (Vim: ye)
+   cd = zmień 1 znak w prawo       ce = zmień 1 znak w LEWO (uwaga!)
+
+---> Ta linia i następna mają zniknąć (kh).
+---> (to jest ta następna)
+
+---> Zmień słowo KOT na PIES: stań na K, wpisz  cl  PIES  Ctrl+t
+     Ala ma KOT i jest szczęśliwa.
+
+
+===============================================================================
+ LEKCJA 6: DO ZNAKU  f  j   (j = Vim'owe t)
+===============================================================================
+
+   fx = skocz NA znak x       jx = skocz PRZED znak x
+   Fx / Tx = to samo wstecz   ;  = powtórz skok,  , = powtórz w drugą stronę
+
+---> zostaw_to, USUŃ TO WSZYSTKO aż do przecinka, a to zostaw
+     Stań na "U" i wpisz  kj,   (usuwa do przecinka, przecinek zostaje)
+
+---> funkcja(stary_argument)
+     Stań na "s" i wpisz  cj)  nowy  Ctrl+t   ->  funkcja(nowy)
+
+---> a;b;c;d;e     Wpisz f; a potem ; ; ;  - kursor skacze po średnikach.
+
+
+===============================================================================
+ LEKCJA 7: ZMIANA, ZAMIANA, POWTÓRZENIE  c  r  .
+===============================================================================
+
+   cw / cl = zmień słowo      cc = zmień całą linię     C = zmień do końca linii
+   r x     = zamień jeden znak na x
+   .       = powtórz ostatnią zmianę  (najmocniejszy klawisz Vima)
+
+---> Kod z błędem: lat x = 1O;        (r: zamień O na 0; cw: "lat" na "let")
+---> Ta linia ma być zastąpiona tekstem: gotowe      (cc)
+---> raz raz raz raz raz      Zmień pierwsze "raz" na "dwa" (cw dwa Ctrl+t),
+                              potem w . w . w . - reszta sama się zmieni.
+
+
+===============================================================================
+ LEKCJA 8: KOPIOWANIE I WKLEJANIE  y  p  +  TRYB WIZUALNY
+===============================================================================
+
+   yy = kopiuj linię    yw = kopiuj słowo    p = wklej za    P = wklej przed
+   v  = zaznaczanie znaków,  V = zaznaczanie linii
+        w zaznaczeniu: e h t d rozszerzają,  k = usuń,  y = kopiuj,  c = zmień
+
+---> Skopiuj tę linię (yy) i wklej ją dwa razy poniżej (p p).
+
+---> trzecia
+---> pierwsza
+---> druga
+     Ułóż linie w kolejności: stań na "trzecia", kk (wycina), h, p (wkleja niżej).
+
+---> W tej linii zaznacz V, rozszerz h o jedną niżej, i usuń obie: k
+---> (ta też zniknie)
+
+
+===============================================================================
+ LEKCJA 9: SZUKANIE I PRZEWIJANIE
+===============================================================================
+
+   /tekst Enter = szukaj w przód     ?tekst = wstecz     n / N = następny / poprz.
+   *           = szukaj słowa pod kursorem
+   z h / z t   = przewiń o linię      z H / z T = pół strony w dół / górę
+   z u         = linia z kursorem na górę ekranu   (Vim: zt)
+
+---> Znajdź wszystkie "igła": wpisz /igła Enter, potem n n n.
+     siano siano igła siano siano siano igła siano igła siano
+
+ Przewiń z H i z T kilka razy po pliku, potem wróć: /LEKCJA 9
+
+
+===============================================================================
+ LEKCJA 10: PLIKI, BUFORY, OKNA  (LazyVim)
+===============================================================================
+
+ Wciśnij  Space  i poczekaj - menu pokaże wszystkie skróty.
+
+   Space f f = znajdź plik         Space /  = szukaj tekstu w projekcie
+   Space e   = drzewo plików       Space g g = lazygit
+   E / D     = poprzedni / następny bufor (otwarty plik)
+   Space b d = zamknij bufor
+
+ Okna (podziały):
+   Space |   = podział w prawo      Space -  = podział w dół
+   Space w + e h t d = przejdź do okna w lewo / dół / górę / prawo
+   Space w + E H T D = przesuń okno w tę stronę
+   Space w k = zamknij okno         (Space w d to teraz "prawo", nie zamknij!)
+
+ ĆWICZENIE (gnc-learn otwiera tutorial w folderze ~/.config/nvim):
+   1. Space f f, otwórz dowolny plik z listy (np. keymaps.lua). Tylko czytaj!
+   2. D i E - przeskakuj między nim a tym tutorialem.
+   3. Space |  - podziel ekran. Space w e / Space w d - skacz między oknami.
+   4. Space w k - zamknij jedno okno.
+   5. Space e - otwórz drzewo, poruszaj się h / t, zamknij q.
+
+
+===============================================================================
+ LEKCJA 11: ZAPIS I WYJŚCIE
+===============================================================================
+
+   :w = zapisz    :q = wyjdź    :wq = zapisz i wyjdź    :q! = wyjdź bez zapisu
+   Space q q = wyjdź z całego LazyVim
+
+
+===============================================================================
+ FINAŁ: POPRAW TEN KOD  (bez myszy, bez strzałek, bez Esc)
+===============================================================================
+
+---> local function powitanie(imie imie)
+--->   local tekst = "Czesc, " .. imie .. "!!!!!!"
+--->   print(tekst tekst)
+--->   SKASUJ TĘ LINIĘ
+---> end
+
+ Ma wyglądać tak:
+     local function powitanie(imie)
+       local tekst = "Cześć, " .. imie .. "!"
+       print(tekst)
+     end
+
+ Podpowiedzi: kw, x lub kj", kk, r / i dla "ś". Spróbuj zrobić to w < 30 s.
+
+
+===============================================================================
+ CO DALEJ
+===============================================================================
+
+ - Trener klawiszy w przeglądarce, Week 4 "The editor":  gnc-learn trainer
+   (dwa przejścia, jak w drillu).
+ - Wszystkie ćwiczenia w jednym menu:  gnc-learn
+ - Pełna lista klawiszy: ~/Documents/OneHanded-Fedora-Remix-docs/lazyvim.md.
+   Te same klawisze masz w Helix i Zed.
+ - Codziennie: edytuj jeden prawdziwy plik tylko klawiaturą.
+ - Wracaj do lekcji 5 i 6, aż kh / cl / kj, wejdą w palce.
+ - Zacznij od nowa, kiedy chcesz:  gnc-learn nvim --new
+
+===============================================================================

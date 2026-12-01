@@ -17,7 +17,7 @@ NIRI = (ROOT / "files/niri/config.kdl").read_text()
 # The doc page that explains each command in context.
 DOC = {
     "gnc-breaks": "niri.md#break-reminders",
-    "gnc-dojo": "dojo.md", "gnc-dojo-solo": "dojo.md",
+    "gnc-dojo": "dojo.md", "gnc-dojo-solo": "dojo.md", "gnc-learn": "learn.md",
     "gnc-keyboard-check": "keyboard.md",
     "gnc-monitors": "niri.md", "gnc-second-screen": "niri.md",
     "gnc-snapshots": "snapshots.md",
