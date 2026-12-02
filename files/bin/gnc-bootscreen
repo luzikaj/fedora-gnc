@@ -57,6 +57,7 @@ case "${1:-status}" in
         chk "the theme shows a picture" "[[ $t != text && $t != details && $t != none ]]" "'$t' is plain text"
         chk "Plymouth is installed" "command -v plymouth-set-default-theme >/dev/null" "gnc-bootscreen onehand installs it"
         if [[ $t == onehand ]]; then
+            chk "the two-step engine is installed" "rpm -q plymouth-plugin-two-step >/dev/null 2>&1" "gnc-bootscreen onehand installs it"
             chk "the theme's files are there" "[[ -r $THEMES/onehand/watermark.png && -n \$(ls $THEMES/onehand/throbber-*.png 2>/dev/null) ]]" "gnc-bootscreen onehand"
         fi
         chk "the kernel line has rhgb (show the picture)" "grep -qw rhgb /proc/cmdline" "gnc-bootscreen onehand adds it"
@@ -69,7 +70,11 @@ case "${1:-status}" in
         ;;
     onehand)
         command -v plymouth-set-default-theme >/dev/null || $SUDO dnf install -y plymouth-scripts
-        [[ -d $THEMES/spinner ]] || $SUDO dnf install -y plymouth-theme-spinner
+        # Fedora's spinner pictures and the "two-step" engine that draws the theme
+        # (some systems have the pictures without the engine).
+        rpm -q plymouth-theme-spinner plymouth-plugin-two-step >/dev/null 2>&1 \
+            || $SUDO dnf install -y plymouth-theme-spinner plymouth-plugin-two-step \
+            || die "couldn't install Plymouth's spinner / two-step (network?)"
         [[ -r $THEMES/onehand/onehand.plymouth && -r $THEMES/onehand/watermark.png ]] \
             || die "the kit's theme files are missing in $THEMES/onehand (run gnc-update kit)"
         # Fedora's spinner pictures (animation, password box, keyboard), not its logo.

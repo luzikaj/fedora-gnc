@@ -39,7 +39,7 @@ DNF_PACKAGES=(
     vim
     htop
     fastfetch chafa   # system summary with the kit's logo (chafa: the logo outside Ghostty)
-    plymouth-theme-spinner plymouth-scripts   # boot screen: Fedora's spinner pictures, plymouth-set-default-theme
+    plymouth-theme-spinner plymouth-plugin-two-step plymouth-scripts   # boot screen: Fedora's spinner pictures, plymouth-set-default-theme
     tmux
     zsh
     fzf

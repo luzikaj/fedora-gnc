@@ -6,6 +6,9 @@ Newest first. Note what changed and why; the ISO name carries the build date.
 - Fix: the update left out the boot screen's files, so updated machines kept
   the plain-text boot (the ISO was fine). Building the update package now
   fails if update.sh uses a file the package doesn't have.
+- Fix: `gnc-bootscreen onehand` also installs Plymouth's two-step engine
+  (`plymouth-plugin-two-step`), which some systems lack ("two-step.so does not
+  exist").
 - **Codename GNC** in the branding: the logo's key is labelled GNC; the wordmark
   and the boot screen add "codename GNC" under One-Handed; so does the cheat-sheet
   wallpaper's title.
