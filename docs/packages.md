@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 74 |
+| Fedora packages | 77 |
 | From other repositories (COPR, vendors) | 13 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -51,6 +51,9 @@ Command-line tools.
 | `nnn` | terminal file manager (small, always there) |
 | `Thunar` | Thunar: graphical file manager (tumbler: picture thumbnails) |
 | `tumbler` | Thunar: graphical file manager (tumbler: picture thumbnails) |
+| `udiskie` | USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar |
+| `gvfs` | USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar |
+| `udisks2` | USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar |
 
 ### yazi's previews
 

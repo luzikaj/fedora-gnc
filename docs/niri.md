@@ -195,6 +195,24 @@ ONEHAND_BREAK_PAUSE_MINUTES=60   # how long Mod + , pauses them
 ONEHAND_BREAKS=off               # no reminders at all
 ```
 
+## USB sticks and SD cards
+
+They mount by themselves when you plug them in: **udiskie** runs in the
+background (niri starts it at login) and shows a notification with the place,
+`/run/media/<you>/<name of the stick>`. yazi, Thunar and the terminal see it
+there; Thunar also lists it in its sidebar.
+
+Before you pull it out, unmount it so everything is written:
+
+```
+udiskie-umount -a          # every stick (or: udiskie-umount /run/media/<you>/<name>)
+```
+
+or click udiskie's tray icon (it shows only while a stick is in), or the
+eject icon in Thunar's sidebar. An encrypted stick asks for its password.
+Not mounting? Check that udiskie runs: `pgrep -a udiskie`; start it by hand
+with `udiskie --automount --notify --smart-tray &`.
+
 ## Changing it
 
 Edit `~/.config/niri/config.kdl`. niri reloads it as soon as you save, and

@@ -133,6 +133,9 @@ spawn-at-startup "gnc-monitors" "--login"
 spawn-at-startup "gnc-breaks" "daemon"
 // Once a day after login: a notification if a newer kit exists (gnc-version).
 spawn-at-startup "gnc-version" "--notify"
+// USB sticks and SD cards mount by themselves (/run/media/$USER/…), with a
+// notification; unmount from udiskie's tray icon or: udiskie-umount -a
+spawn-sh-at-startup "command -v udiskie >/dev/null && exec udiskie --automount --notify --smart-tray"
 // Speech Note waits in the tray, so dictation starts instantly.
 spawn-sh-at-startup "flatpak info net.mkiol.SpeechNote >/dev/null 2>&1 && flatpak run net.mkiol.SpeechNote --start-in-tray"
 

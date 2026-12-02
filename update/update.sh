@@ -121,6 +121,8 @@ fi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable fastfetch chafa ImageMagick
 # Thunar: graphical file manager (tumbler: picture thumbnails)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable Thunar tumbler
+# udiskie: USB sticks mount by themselves (niri starts it at login)
+run sudo dnf $DNF_SKIP install -y --skip-unavailable udiskie gvfs udisks2
 put "$F/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
 # fastfetch keeps the logo it drew last; forget it so a changed logo shows.
 $DRY || rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/fastfetch/images"

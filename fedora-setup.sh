@@ -51,6 +51,7 @@ DNF_PACKAGES=(
     python3-pip
     nnn         # terminal file manager (small, always there)
     Thunar tumbler   # Thunar: graphical file manager (tumbler: picture thumbnails)
+    udiskie gvfs udisks2   # USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar
     # yazi's previews: PDFs, video thumbnails, archives, images
     poppler-utils ffmpegthumbnailer 7zip ImageMagick
     # Cloud and scripting
