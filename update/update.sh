@@ -386,6 +386,20 @@ fi
 put "$F/bin/gnc-version" /usr/local/bin/gnc-version sudo 755
 put "$F/bin/gnc-update" /usr/local/bin/gnc-update sudo 755
 put "$F/bin/gnc-login" /usr/local/bin/gnc-login sudo 755
+# Boot screen (Plymouth): the kit's logo on dark blue. Switched once; after
+# that your choice (gnc-bootscreen onehand | fedora) is kept, and the boot image
+# is only rebuilt when the kit's picture changes.
+bs_changed=false
+cmp -s "$F/plymouth/watermark.png" /usr/share/plymouth/themes/onehand/watermark.png || bs_changed=true
+put "$F/bin/gnc-bootscreen" /usr/local/bin/gnc-bootscreen sudo 755
+put "$F/plymouth/onehand.plymouth" /usr/share/plymouth/themes/onehand/onehand.plymouth sudo
+put "$F/plymouth/watermark.png" /usr/share/plymouth/themes/onehand/watermark.png sudo
+bs_choice="$(cat /etc/onehand/bootscreen 2>/dev/null || true)"
+if ! $DRY && { [[ -z "$bs_choice" ]] || { [[ "$bs_choice" == onehand ]] && $bs_changed; }; }; then
+    /usr/local/bin/gnc-bootscreen onehand || warn "boot screen not changed (run gnc-bootscreen onehand later)"
+else
+    ok "boot screen: ${bs_choice:-onehand} (switch: gnc-bootscreen onehand | fedora)"
+fi
 if [[ -L /etc/systemd/system/display-manager.service ]] \
    && ! systemctl is-enabled --quiet greetd.service 2>/dev/null; then
     ok "login screen: $(basename "$(readlink -f /etc/systemd/system/display-manager.service)" .service) kept; the kit's: gnc-login greetd (docs: login.md)"

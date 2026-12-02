@@ -36,3 +36,21 @@ The Noctalia screen writes why it fell back to the text login to
 The text login uses the console's keyboard layout, the Noctalia screen and
 SDDM their own; all should be right-handed Dvorak. If one isn't:
 `gnc-keyboard-check --fix` (see [keyboard.md](keyboard.md)).
+
+## Boot screen
+
+While the computer starts and shuts down it shows the kit's **boot screen**:
+the logo and name on dark blue, with Fedora's spinner below (and the disk
+password box in the middle, if you encrypt the disk). It's a Plymouth theme,
+`/usr/share/plymouth/themes/onehand`.
+
+```
+gnc-bootscreen            # which one is in use
+gnc-bootscreen onehand    # the kit's
+gnc-bootscreen fedora     # Fedora's (the computer maker's logo + spinner)
+```
+
+Switching rebuilds the boot image (about a minute) and shows from the next
+boot; kit updates keep your choice. It appears only with `rhgb quiet` on the
+kernel line (Fedora's default). The picture is made from the kit's wordmark by
+`node tools/branding-bootscreen.js`.

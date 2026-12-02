@@ -1,0 +1,60 @@
+#!/bin/bash
+# gnc-bootscreen: the picture while the computer starts and shuts down (Plymouth).
+#
+#   gnc-bootscreen            which boot screen is in use
+#   gnc-bootscreen onehand    the kit's: its logo and name on dark blue, Fedora's
+#                             spinner below (the disk password box, if you use
+#                             one, appears in the middle)
+#   gnc-bootscreen fedora     back to Fedora's (the computer maker's logo + spinner)
+#
+# Your choice is kept in /etc/onehand/bootscreen; kit updates respect it.
+# Switching rebuilds the boot image (initramfs): about a minute. The new screen
+# shows from the next boot. It only appears with "rhgb quiet" on the kernel
+# line, Fedora's default; with them removed you see boot messages instead.
+# Preview it without rebooting: sudo plymouthd; sudo plymouth --show-splash;
+# sleep 5; sudo plymouth quit
+
+set -euo pipefail
+THEMES=/usr/share/plymouth/themes
+die() { printf '\e[1;31m ✗\e[0m  %s\n' "$*" >&2; exit 1; }
+ok()  { printf '\e[1;32m ✓\e[0m  %s\n' "$*"; }
+[[ $EUID -eq 0 ]] && SUDO="" || SUDO=sudo
+
+current() { plymouth-set-default-theme 2>/dev/null || echo "none"; }
+
+# Rebuild the boot image only on a running system; inside the installer's or
+# the ISO build's chroot (no modules for the running kernel) the installer
+# rebuilds it afterwards anyway.
+rebuild_flag() { [[ -d /lib/modules/$(uname -r) ]] && echo -R || true; }
+
+case "${1:-status}" in
+    status)
+        t="$(current)"
+        case "$t" in
+            onehand) echo "Boot screen: the kit's (gnc-bootscreen fedora for Fedora's)" ;;
+            bgrt|spinner) echo "Boot screen: Fedora's ($t; gnc-bootscreen onehand for the kit's)" ;;
+            *) echo "Boot screen: $t" ;;
+        esac ;;
+    onehand)
+        command -v plymouth-set-default-theme >/dev/null || $SUDO dnf install -y plymouth-scripts
+        [[ -d $THEMES/spinner ]] || $SUDO dnf install -y plymouth-theme-spinner
+        [[ -r $THEMES/onehand/onehand.plymouth && -r $THEMES/onehand/watermark.png ]] \
+            || die "the kit's theme files are missing in $THEMES/onehand (run gnc-update kit)"
+        # Fedora's spinner pictures (animation, password box, keyboard), not its logo.
+        for f in "$THEMES"/spinner/*.png; do
+            [[ $(basename "$f") == watermark.png ]] && continue
+            $SUDO install -m 644 "$f" "$THEMES/onehand/"
+        done
+        echo "Setting the boot screen (rebuilding the boot image, about a minute)…"
+        $SUDO plymouth-set-default-theme onehand $(rebuild_flag)
+        echo onehand | $SUDO tee /etc/onehand/bootscreen >/dev/null 2>&1 || true
+        ok "boot screen: the kit's, from the next boot" ;;
+    fedora)
+        t=bgrt; [[ -r $THEMES/bgrt/bgrt.plymouth ]] || t=spinner
+        echo "Setting the boot screen (rebuilding the boot image, about a minute)…"
+        $SUDO plymouth-set-default-theme "$t" $(rebuild_flag)
+        echo fedora | $SUDO tee /etc/onehand/bootscreen >/dev/null 2>&1 || true
+        ok "boot screen: Fedora's ($t), from the next boot" ;;
+    -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//' ;;
+    *) die "Unknown: $1 (gnc-bootscreen, gnc-bootscreen onehand, gnc-bootscreen fedora)" ;;
+esac

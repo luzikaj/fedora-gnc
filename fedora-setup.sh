@@ -39,6 +39,7 @@ DNF_PACKAGES=(
     vim
     htop
     fastfetch chafa   # system summary with the kit's logo (chafa: the logo outside Ghostty)
+    plymouth-theme-spinner plymouth-scripts   # boot screen: Fedora's spinner pictures, plymouth-set-default-theme
     tmux
     zsh
     fzf
@@ -197,6 +198,10 @@ SYSTEM_FILES=(
     "bin/gnc-update|/usr/local/bin/gnc-update"
     # gnc-login: the kit's login screen (greetd) or back to SDDM / GDM
     "bin/gnc-login|/usr/local/bin/gnc-login"
+    # gnc-bootscreen + the kit's boot screen (Plymouth theme: logo on dark blue)
+    "bin/gnc-bootscreen|/usr/local/bin/gnc-bootscreen"
+    "plymouth/onehand.plymouth|/usr/share/plymouth/themes/onehand/onehand.plymouth"
+    "plymouth/watermark.png|/usr/share/plymouth/themes/onehand/watermark.png"
     # niri Dojo: live-checked niri lessons (two screens / one screen)
     "bin/gnc-dojo|/usr/local/bin/gnc-dojo"
     "bin/gnc-dojo-solo|/usr/local/bin/gnc-dojo-solo"
@@ -252,6 +257,9 @@ SETUP_LOGIN=true
 # Which login screen greetd shows: noctalia (graphical, falls back to the text
 # login when it can't start, e.g. in a VM without 3D) or tuigreet (text only).
 LOGIN_SCREEN=noctalia
+# Boot screen (the picture while starting and shutting down): onehand (the
+# kit's logo on dark blue) or fedora (Fedora's). Switch later: gnc-bootscreen.
+BOOT_SCREEN=onehand
 
 # JetBrains Toolbox App (installs and updates IntelliJ IDEA, PyCharm, Rider ...):
 # latest release from JetBrains, checksum-verified, into /opt/jetbrains-toolbox.
@@ -636,6 +644,11 @@ rm -f /etc/brave/policies/managed/onehand-vimium-c.json /etc/opt/chrome/policies
 # Keyboard: once, on the first boot after installing (no-op where it's already set).
 systemctl enable onehand-keyboard-firstboot.service 2>/dev/null || true
 systemctl start onehand-snapshots-setup.service 2>/dev/null || true   # no-op while building the ISO
+
+# Boot screen: the kit's (logo on dark blue) unless BOOT_SCREEN=fedora
+if [ "${BOOT_SCREEN}" = onehand ] && [ -x /usr/local/bin/gnc-bootscreen ]; then
+    /usr/local/bin/gnc-bootscreen onehand || echo "boot screen: kept Fedora's" >&2
+fi
 
 command -v restorecon >/dev/null 2>&1 && restorecon -R /etc/onehand /etc/xdg/noctalia /etc/dnf/libdnf5-plugins /etc/systemd/system /usr/share/applications /etc/xkb /etc/brave /etc/opt/chrome /usr/local/bin /etc/keyd /etc/greetd /usr/libexec/onehand /usr/share/backgrounds/onehand 2>/dev/null || true
 EOF

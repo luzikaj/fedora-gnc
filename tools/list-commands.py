@@ -24,6 +24,7 @@ DOC = {
     "gnc-version": "../BUILDING.md",
     "gnc-update": "../BUILDING.md#8-update-machines-that-are-already-set-up",
     "gnc-login": "login.md",
+    "gnc-bootscreen": "login.md#boot-screen",
     "gnc-welcome": "welcome.md",
     "gnc-windows": "niri.md#finding-a-window",
     "install-lfk": "lfk.md",
@@ -34,6 +35,7 @@ ROOT_NOTE = {
     "gnc-snapshots": "`setup`, `undo` (sudo); `list` / `files` work as you (wheel group)",
     "gnc-update": "asks for sudo itself; run it as you",
     "gnc-login": "asks for sudo itself; run it as you",
+    "gnc-bootscreen": "asks for sudo itself",
     "install-jetbrains-toolbox": "yes (run with sudo)",
     "install-lfk": "yes (run with sudo)",
 }
@@ -57,6 +59,7 @@ SUMMARY = {
     "gnc-snapshots": "Btrfs snapshots: list, undo an update, get back a file",
     "gnc-terminal": "Ghostty, or foot when Ghostty can't start (VMs)",
     "gnc-version": "installed kit version; is a newer one available?",
+    "gnc-bootscreen": "the boot screen: the kit's logo on dark blue, or Fedora's",
     "gnc-login": "the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM",
     "gnc-update": "update everything: the kit, then the system (dnf, Flatpaks); says when to reboot",
     "gnc-welcome": "the Welcome window: install, first steps, keys, updates",

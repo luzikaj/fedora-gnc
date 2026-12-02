@@ -12,7 +12,7 @@ that has its own shortcuts follows the same idea:
 |---|---|
 | [Keyboard](keyboard.md) | The layout, Mod key, Polish letters, sticky Ctrl/Shift, the key map |
 | [niri (desktop)](niri.md) | Windows, workspaces, monitors, launcher, panels, screenshots, audio |
-| [Login screen](login.md) | the kit's login screen, or the one your system had (`gnc-login`) |
+| [Login screen](login.md) | the kit's login screen, or the one your system had (`gnc-login`); the boot screen (`gnc-bootscreen`) |
 | [Speech Note (voice)](speech-note.md) | Dictation into any window, reading text aloud |
 | [LazyVim (Neovim)](lazyvim.md) | Editor keys |
 | [Zed](zed.md) | Editor keys (Helix mode), matching LazyVim |

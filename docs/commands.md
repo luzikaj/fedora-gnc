@@ -8,6 +8,7 @@ CI checks this page is current.
 
 | Command | What it does | Key | Needs sudo | Runs by itself |
 |---|---|---|---|---|
+| [`gnc-bootscreen`](#gnc-bootscreen) | the boot screen: the kit's logo on dark blue, or Fedora's |  | asks for sudo itself |  |
 | [`gnc-breaks`](#gnc-breaks) | break reminders for the working hand; pause, status, a break now | Mod + , (`pause`) | no | `daemon` at every niri login |
 | [`gnc-dojo`](#gnc-dojo) | hands-on niri lessons, checked live (two screens; one-screen course by itself) |  | no |  |
 | [`gnc-dojo-solo`](#gnc-dojo-solo) | the one-screen (laptop) niri lessons |  | no |  |
@@ -25,6 +26,27 @@ CI checks this page is current.
 | [`gnc-windows`](#gnc-windows) | find any open window by typing, jump to it | Mod + . | no |  |
 | [`install-jetbrains-toolbox`](#install-jetbrains-toolbox) | install / update JetBrains Toolbox (checksum-verified) |  | yes (run with sudo) |  |
 | [`install-lfk`](#install-lfk) | install / update lfk (checksum-verified) |  | yes (run with sudo) |  |
+
+## gnc-bootscreen
+
+Installed as `/usr/local/bin/gnc-bootscreen`. More in [login.md](login.md#boot-screen).
+
+```
+gnc-bootscreen: the picture while the computer starts and shuts down (Plymouth).
+
+  gnc-bootscreen            which boot screen is in use
+  gnc-bootscreen onehand    the kit's: its logo and name on dark blue, Fedora's
+                            spinner below (the disk password box, if you use
+                            one, appears in the middle)
+  gnc-bootscreen fedora     back to Fedora's (the computer maker's logo + spinner)
+
+Your choice is kept in /etc/onehand/bootscreen; kit updates respect it.
+Switching rebuilds the boot image (initramfs): about a minute. The new screen
+shows from the next boot. It only appears with "rhgb quiet" on the kernel
+line, Fedora's default; with them removed you see boot messages instead.
+Preview it without rebooting: sudo plymouthd; sudo plymouth --show-splash;
+sleep 5; sudo plymouth quit
+```
 
 ## gnc-breaks
 
