@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-02
+- Fix: file dialogs (Open / Save as) didn't open in niri. GNOME's portal draws
+  them with Nautilus, which the kit doesn't install; they now come from the
+  GTK portal (`~/.config/xdg-desktop-portal/niri-portals.conf`).
 - **Thunar** (graphical file manager, with picture thumbnails) is in the base
   packages: new installs, the ISO and the update. yazi stays the keyboard one.
 - **USB sticks mount by themselves:** udiskie starts with niri and mounts

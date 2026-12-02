@@ -146,6 +146,7 @@ USER_FILES=(
     "niri/shell-dux.kdl|.config/niri/shell-dux.kdl"
     "niri/shell-noctalia.kdl|.config/niri/shell-noctalia.kdl"
     "niri/onehand-rules.kdl|.config/niri/onehand-rules.kdl"
+    "niri/niri-portals.conf|.config/xdg-desktop-portal/niri-portals.conf"
     "niri/onehand-monitors.kdl|.config/niri/onehand-monitors.kdl|keep"
     "ghostty/config|.config/ghostty/config"
     "foot/foot.ini|.config/foot/foot.ini"

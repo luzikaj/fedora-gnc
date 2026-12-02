@@ -213,6 +213,14 @@ eject icon in Thunar's sidebar. An encrypted stick asks for its password.
 Not mounting? Check that udiskie runs: `pgrep -a udiskie`; start it by hand
 with `udiskie --automount --notify --smart-tray &`.
 
+## File dialogs (Open / Save as)
+
+They come from the GTK portal and float in the middle of the screen. GNOME's
+portal, niri's default, needs Nautilus for them, which the kit doesn't
+install, so `~/.config/xdg-desktop-portal/niri-portals.conf` sends them to
+GTK. A dialog doesn't open? `systemctl --user restart xdg-desktop-portal`,
+then try again; still nothing: `journalctl --user -u xdg-desktop-portal -b`.
+
 ## Changing it
 
 Edit `~/.config/niri/config.kdl`. niri reloads it as soon as you save, and

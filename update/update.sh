@@ -249,6 +249,11 @@ if [[ -f /etc/greetd/config.toml ]] && grep -q 'tuigreet' /etc/greetd/config.tom
     fi
 fi
 put "$F/niri/onehand-rules.kdl" "$nd/onehand-rules.kdl"
+# File dialogs (Open / Save as) from the GTK portal: GNOME's needs Nautilus.
+if ! cmp -s "$F/niri/niri-portals.conf" "$HOME/.config/xdg-desktop-portal/niri-portals.conf" 2>/dev/null; then
+    put "$F/niri/niri-portals.conf" "$HOME/.config/xdg-desktop-portal/niri-portals.conf"
+    $DRY || systemctl --user try-restart xdg-desktop-portal.service 2>/dev/null || true
+fi
 if [[ -e "$nd/onehand-monitors.kdl" ]]; then ok "keeping your onehand-monitors.kdl"
 else put "$F/niri/onehand-monitors.kdl" "$nd/onehand-monitors.kdl"; fi
 for f in colors layout alttab binds; do
