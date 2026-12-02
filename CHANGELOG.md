@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-02
+- Fix: the update left out the boot screen's files, so updated machines kept
+  the plain-text boot (the ISO was fine). Building the update package now
+  fails if update.sh uses a file the package doesn't have.
 - **Codename GNC** in the branding: the logo's key is labelled GNC; the wordmark
   and the boot screen add "codename GNC" under One-Handed; so does the cheat-sheet
   wallpaper's title.
