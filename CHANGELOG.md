@@ -11,7 +11,9 @@ Newest first. Note what changed and why; the ISO name carries the build date.
   `gnc-bootscreen onehand | fedora` switches; updates keep your choice.
 - `gnc-bootscreen` (no argument) checks what the boot screen needs and names
   what's missing; `gnc-bootscreen onehand` also adds `rhgb quiet` to the
-  kernel line when it isn't there (no picture without it).
+  kernel line when it isn't there (no picture without it). It also flags the
+  plain-text theme, and kit updates set the kit's again when it was chosen but
+  isn't in use.
 - fastfetch: kit updates clear its logo cache, so a changed logo shows (it kept
   drawing the old one).
 

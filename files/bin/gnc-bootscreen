@@ -52,7 +52,9 @@ case "${1:-status}" in
         esac
         # The check: every link the picture needs, the first broken one named.
         bad=0; fix=onehand; [[ $t == bgrt || $t == spinner ]] && fix=fedora
+        [[ $(cat /etc/onehand/bootscreen 2>/dev/null) == fedora && $t != bgrt && $t != spinner ]] && fix=fedora
         chk() { if eval "$2"; then ok "$1"; else printf '\e[1;33m !\e[0m  %s\n' "$1: NO ($3)"; bad=1; fi; }
+        chk "the theme shows a picture" "[[ $t != text && $t != details && $t != none ]]" "'$t' is plain text"
         chk "Plymouth is installed" "command -v plymouth-set-default-theme >/dev/null" "gnc-bootscreen onehand installs it"
         if [[ $t == onehand ]]; then
             chk "the theme's files are there" "[[ -r $THEMES/onehand/watermark.png && -n \$(ls $THEMES/onehand/throbber-*.png 2>/dev/null) ]]" "gnc-bootscreen onehand"

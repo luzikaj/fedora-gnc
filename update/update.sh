@@ -397,7 +397,11 @@ put "$F/bin/gnc-bootscreen" /usr/local/bin/gnc-bootscreen sudo 755
 put "$F/plymouth/onehand.plymouth" /usr/share/plymouth/themes/onehand/onehand.plymouth sudo
 put "$F/plymouth/watermark.png" /usr/share/plymouth/themes/onehand/watermark.png sudo
 bs_choice="$(cat /etc/onehand/bootscreen 2>/dev/null || true)"
-if ! $DRY && { [[ -z "$bs_choice" ]] || { [[ "$bs_choice" == onehand ]] && $bs_changed; }; }; then
+# Also when the choice is onehand but another theme is set (a switch that
+# didn't finish, or a package update that reset it).
+bs_now="$(plymouth-set-default-theme 2>/dev/null || true)"
+if ! $DRY && { [[ -z "$bs_choice" ]] \
+               || { [[ "$bs_choice" == onehand ]] && { $bs_changed || [[ "$bs_now" != onehand ]]; }; }; }; then
     /usr/local/bin/gnc-bootscreen onehand || warn "boot screen not changed (run gnc-bootscreen onehand later)"
 else
     ok "boot screen: ${bs_choice:-onehand} (switch: gnc-bootscreen onehand | fedora)"
