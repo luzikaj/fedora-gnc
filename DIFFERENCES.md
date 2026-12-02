@@ -137,7 +137,7 @@ current long-term-support release); gcc, make, git; the X11/GTK libraries the
 JetBrains IDEs need.
 
 **From Fedora's repositories:** Neovim (with tree-sitter, ripgrep, fd, fzf,
-lazygit's dependencies), fish, zoxide, foot, yazi (keys e h t d; `y` in fish), nnn, htop, tmux, bat, jq, AWS CLI
+lazygit's dependencies), fish, zoxide, foot, yazi (keys e h t d; `y` in fish), Thunar (graphical file manager), nnn, htop, tmux, bat, jq, AWS CLI
 v2, ydotool, pavucontrol, playerctl, wev, NetworkManager TUI, development basics
 (gcc, make, git, python3-pip).
 

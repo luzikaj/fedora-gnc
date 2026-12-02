@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-02
+- **Thunar** (graphical file manager, with picture thumbnails) is in the base
+  packages: new installs, the ISO and the update. yazi stays the keyboard one.
 - Fix: the update left out the boot screen's files, so updated machines kept
   the plain-text boot (the ISO was fine). Building the update package now
   fails if update.sh uses a file the package doesn't have.

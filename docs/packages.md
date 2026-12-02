@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 72 |
+| Fedora packages | 74 |
 | From other repositories (COPR, vendors) | 13 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -49,6 +49,8 @@ Command-line tools.
 | `make` | build tool |
 | `python3-pip` | Python package installer |
 | `nnn` | terminal file manager (small, always there) |
+| `Thunar` | Thunar: graphical file manager (tumbler: picture thumbnails) |
+| `tumbler` | Thunar: graphical file manager (tumbler: picture thumbnails) |
 
 ### yazi's previews
 

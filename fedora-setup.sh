@@ -50,6 +50,7 @@ DNF_PACKAGES=(
     make
     python3-pip
     nnn         # terminal file manager (small, always there)
+    Thunar tumbler   # Thunar: graphical file manager (tumbler: picture thumbnails)
     # yazi's previews: PDFs, video thumbnails, archives, images
     poppler-utils ffmpegthumbnailer 7zip ImageMagick
     # Cloud and scripting
