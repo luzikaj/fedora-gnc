@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-02
+- **PrtSc does nothing** (keyd): on the ThinkPad it sits next to Right Alt and
+  got pressed instead of Mod; the G413 has none. Screenshots stay on
+  Mod + F9 / F10 / F12; the Print shortcuts in niri are gone.
 - **Visual Studio Code** (`code`, from Microsoft's repo) on new installs, the
   ISO and with the update. No one-handed keymap yet; it's an extra next to
   nvim, Fresh, Zed, Helix and Geany.

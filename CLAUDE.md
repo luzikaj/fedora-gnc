@@ -5,8 +5,9 @@
   Right Alt). Every shortcut must be reachable with the right hand; the
   directions are **e h t d** (left / down / up / right) everywhere; displaced
   commands follow LazyVim (d -> k, t -> j, e -> l).
-- **Keyboard:** **Logitech G413 TKL** (tenkeyless: F-row, nav cluster with
-  Print / Scroll Lock / Pause, Insert … PgDn, arrows; no numpad). Right-hand
+- **Keyboard:** **Logitech G413 TKL** (tenkeyless: F-row, nav cluster
+  Insert … PgDn, arrows; **no PrtSc key**, no numpad). Laptop: ThinkPad X1
+  Carbon, where PrtSc sits next to Right Alt, so keyd turns PrtSc off. Right-hand
   modifiers are what keyd turns into the one-handed layer: Right Alt = hold
   Mod (Super) / tap Polish, Right Ctrl and Right Shift = sticky. Keys on the
   far left (digits, Esc, Tab, left modifiers) are hard to reach: prefer

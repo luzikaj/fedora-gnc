@@ -227,9 +227,6 @@ binds {
     Mod+Pause repeat=false hotkey-overlay-title="Force close app [Pause]" { spawn-sh "kill $(niri msg --json focused-window | jq -r .pid)"; }
 
     // ------------------------------------------------ screenshots & misc
-    Print      { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Mod+Print  { screenshot-window; }
     // The same on the F-keys, nearer the right hand: F9 window, F10 a
     // selection, F12 the whole screen.
     Mod+F9  repeat=false hotkey-overlay-title="Screenshot: window [F9]"    { screenshot-window; }
