@@ -121,6 +121,12 @@ fi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable fastfetch chafa ImageMagick
 # Thunar: graphical file manager (tumbler: picture thumbnails)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable Thunar tumbler
+# Visual Studio Code from Microsoft's repo
+if ! $DRY && [[ ! -f /etc/yum.repos.d/vscode.repo ]]; then
+    sudo curl -fsSL -o /etc/yum.repos.d/vscode.repo https://packages.microsoft.com/yumrepos/vscode/config.repo \
+        || warn "couldn't add Microsoft's VS Code repo (network?)"
+fi
+run sudo dnf $DNF_SKIP install -y --skip-unavailable code
 # udiskie: USB sticks mount by themselves (niri starts it at login)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable udiskie gvfs udisks2
 put "$F/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"

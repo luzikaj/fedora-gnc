@@ -20,8 +20,8 @@
   VMs are **VMware Workstation** on Windows (not VirtualBox).
 - **Personal use only**: the ISO is not redistributed. This repo is public;
   ISOs live only in the private `onehand-iso` repo, never here.
-- **Editors:** primary are **Neovim (LazyVim)** and **Fresh**; Zed, Helix and
-  Geany are extras. Prioritise nvim / Fresh when keys or features conflict.
+- **Editors:** primary are **Neovim (LazyVim)** and **Fresh**; Zed, Helix,
+  Geany and VS Code are extras. Prioritise nvim / Fresh when keys or features conflict.
 - **Session:** niri, with the shell switched per user between **Dux** and
   **Noctalia** (`gnc-shell`; `files/niri/shell-dux.kdl` / `shell-noctalia.kdl`).
   Shell-specific keys live in those two files; keep them in step. One branch:

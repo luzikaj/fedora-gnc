@@ -114,7 +114,7 @@ DNF_GROUPS=(
 EXTRA_REPOS=(
     "brave-browser|https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo"
     "brave-browser-nightly|https://brave-browser-rpm-nightly.s3.brave.com/brave-browser-nightly.repo"
-    # "vscode|https://packages.microsoft.com/yumrepos/vscode/config.repo"
+    "vscode|https://packages.microsoft.com/yumrepos/vscode/config.repo"   # Visual Studio Code (Microsoft)
 )
 
 # COPR repositories to enable ("owner/project").
@@ -299,7 +299,7 @@ EXTRA_REPO_PACKAGES=(
     lazygit                  # from the COPR above
     yazi                     # file manager, keys e h t d (from the COPR above)
     starship                 # fish prompt: folder, git status, Kubernetes context, time
-    # code
+    code                     # Visual Studio Code (Microsoft's repo above)
 )
 
 # Flatpak application IDs from Flathub.

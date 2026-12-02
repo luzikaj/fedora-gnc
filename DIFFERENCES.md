@@ -169,6 +169,7 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
   for windows. Plugins are downloaded at setup, so `nvim` opens ready.
 - **Zed** in Helix mode with the same moves and edits.
 - **Helix** (`hx`) with exactly the same keys as Zed.
+- **VS Code** (`code`, Microsoft's repo) with its own keys, as an extra.
 - **Geany** (light GTK IDE): Geany's own keys, except every Alt shortcut moved to Ctrl (+ Shift), since Right Alt is Mod.
 - **Fresh** (terminal editor), installed as-is.
 - **JetBrains Toolbox App** in `/opt/jetbrains-toolbox` (command

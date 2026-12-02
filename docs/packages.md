@@ -13,7 +13,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 | What | How many |
 |---|---|
 | Fedora packages | 77 |
-| From other repositories (COPR, vendors) | 13 |
+| From other repositories (COPR, vendors) | 14 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
 | Removed | 3 |
@@ -161,6 +161,7 @@ Repositories the kit enables, then these packages from them:
 | `lazygit` | git screen (Space g g in LazyVim, lg in fish) | COPR atim/lazygit |
 | `yazi` | file manager, keys e h t d (y in fish) | COPR lihaohong/yazi |
 | `starship` | fish prompt: folder, git status, Kubernetes context, time | COPR chronoscrat/starship |
+| `code` | Visual Studio Code (Microsoft's repo above) |  |
 | `noctalia-greeter` | the Noctalia login screen (text login if it can't start) | Terra (Fyra Labs), limited to this package |
 
 ## Downloaded releases
@@ -192,6 +193,7 @@ release and checks it before installing.
 | Flathub | the Flatpaks above |
 | brave-browser | https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo |
 | brave-browser-nightly | https://brave-browser-rpm-nightly.s3.brave.com/brave-browser-nightly.repo |
+| vscode | https://packages.microsoft.com/yumrepos/vscode/config.repo |
 | google-chrome | Google Chrome |
 | Terra | the Noctalia login screen only (`includepkgs=noctalia-greeter`); left as is where Terra is already set up (Ultramarine) |
 | Claude Code | Anthropic's dnf repository (channel: stable) |

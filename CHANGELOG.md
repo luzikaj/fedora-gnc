@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-02
+- **Visual Studio Code** (`code`, from Microsoft's repo) on new installs, the
+  ISO and with the update. No one-handed keymap yet; it's an extra next to
+  nvim, Fresh, Zed, Helix and Geany.
 - Fix: file dialogs (Open / Save as) didn't open in niri. GNOME's portal draws
   them with Nautilus, which the kit doesn't install; they now come from the
   GTK portal (`~/.config/xdg-desktop-portal/niri-portals.conf`).
