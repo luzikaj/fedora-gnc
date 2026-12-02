@@ -7,12 +7,12 @@ const root = path.join(__dirname, '..');
 (async () => {
   const svg = fs.readFileSync(path.join(root, 'files/branding/onehanded-remix-wordmark.svg'), 'utf8')
     // a little wider than the SVG's box, so the name is never cut off
-    .replace('viewBox="0 0 960 256" width="960" height="256"', 'viewBox="0 0 1024 256" width="768" height="192"');
+    .replace('viewBox="0 0 960 300" width="960" height="300"', 'viewBox="0 0 1024 300" width="768" height="225"');
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 768, height: 192 }, deviceScaleFactor: 1 });
+  const p = await b.newPage({ viewport: { width: 768, height: 225 }, deviceScaleFactor: 1 });
   await p.setContent(`<html><body style="margin:0;background:transparent">${svg}</body></html>`);
   await p.screenshot({ path: path.join(root, 'files/plymouth/watermark.png'), omitBackground: true,
-                       clip: { x: 0, y: 0, width: 768, height: 192 } });
+                       clip: { x: 0, y: 0, width: 768, height: 225 } });
   await b.close();
   console.log('wrote files/plymouth/watermark.png');
 })();

@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-02
+- **Codename GNC** in the branding: the logo's key is labelled GNC; the wordmark
+  and the boot screen add "codename GNC" under One-Handed; so does the cheat-sheet
+  wallpaper's title.
 - **Boot screen:** the kit's logo and name on dark blue with Fedora's spinner
   (a Plymouth theme), on new installs, the ISO and with the update.
   `gnc-bootscreen onehand | fedora` switches; updates keep your choice.
