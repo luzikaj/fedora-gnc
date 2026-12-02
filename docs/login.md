@@ -45,10 +45,16 @@ password box in the middle, if you encrypt the disk). It's a Plymouth theme,
 `/usr/share/plymouth/themes/onehand`.
 
 ```
-gnc-bootscreen            # which one is in use
+gnc-bootscreen            # which one is in use + a check of what it needs
 gnc-bootscreen onehand    # the kit's
 gnc-bootscreen fedora     # Fedora's (the computer maker's logo + spinner)
 ```
+
+No boot screen? `gnc-bootscreen` checks each thing it needs and names the
+first missing one: Plymouth installed, the theme's files, `rhgb` on the kernel
+line (without it Linux shows boot messages instead of the picture), and the
+theme inside this kernel's boot image. `gnc-bootscreen onehand` fixes all of
+them (it adds `rhgb quiet` with grubby when missing); reboot after it.
 
 Switching rebuilds the boot image (about a minute) and shows from the next
 boot; kit updates keep your choice. It appears only with `rhgb quiet` on the

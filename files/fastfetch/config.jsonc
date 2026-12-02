@@ -5,7 +5,7 @@
 // The logo is the kit's icon as a real picture in Ghostty (kitty graphics), as
 // coloured blocks in foot and the text console (chafa); if neither works,
 // fastfetch shows Fedora's text logo instead. Changed the picture and still
-// see the old one? fastfetch --logo-cache regen
+// see the old one? rm -rf ~/.cache/fastfetch/images (kit updates do this)
 // Docs: https://github.com/fastfetch-cli/fastfetch/wiki/Configuration
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",

@@ -63,7 +63,7 @@ release, **kit version**, kernel, desktop (niri), shell, screens, CPU,
 GPU, memory, disk, and the battery on the laptop. In Ghostty the logo is the
 real picture; in foot and the text console it's drawn with coloured blocks.
 Settings: `~/.config/fastfetch/config.jsonc` (the kit's update replaces it).
-Changed the logo picture and still see the old one: `fastfetch --logo-cache regen`.
+Changed the logo picture and still see the old one: `rm -rf ~/.cache/fastfetch/images` (kit updates do this for you).
 
 ### The prompt (Starship)
 

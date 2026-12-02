@@ -120,6 +120,8 @@ fi
 # fastfetch: system summary with the kit's logo
 run sudo dnf $DNF_SKIP install -y --skip-unavailable fastfetch chafa ImageMagick
 put "$F/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+# fastfetch keeps the logo it drew last; forget it so a changed logo shows.
+$DRY || rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/fastfetch/images"
 ok "fastfetch: run fastfetch (the kit's logo; ~/.config/fastfetch/config.jsonc)"
 ok "prompt: Starship in fish, bash and zsh (folder, git, ⎈ Kubernetes context, time; ~/.config/starship.toml)"
 ok "yazi: type y in the terminal; e h t d to move, ~ for every key (docs: yazi.md)"

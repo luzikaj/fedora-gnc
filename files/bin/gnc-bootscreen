@@ -1,7 +1,9 @@
 #!/bin/bash
 # gnc-bootscreen: the picture while the computer starts and shuts down (Plymouth).
 #
-#   gnc-bootscreen            which boot screen is in use
+#   gnc-bootscreen            which boot screen is in use, and a check of
+#                             everything it needs (asks for sudo to look
+#                             inside the boot image)
 #   gnc-bootscreen onehand    the kit's: its logo and name on dark blue, Fedora's
 #                             spinner below (the disk password box, if you use
 #                             one, appears in the middle)
@@ -10,7 +12,7 @@
 # Your choice is kept in /etc/onehand/bootscreen; kit updates respect it.
 # Switching rebuilds the boot image (initramfs): about a minute. The new screen
 # shows from the next boot. It only appears with "rhgb quiet" on the kernel
-# line, Fedora's default; with them removed you see boot messages instead.
+# line (Fedora's default); `gnc-bootscreen onehand` adds them when missing.
 # Preview it without rebooting: sudo plymouthd; sudo plymouth --show-splash;
 # sleep 5; sudo plymouth quit
 
@@ -27,6 +29,19 @@ current() { plymouth-set-default-theme 2>/dev/null || echo "none"; }
 # rebuilds it afterwards anyway.
 rebuild_flag() { [[ -d /lib/modules/$(uname -r) ]] && echo -R || true; }
 
+# Plymouth draws only with "rhgb" on the kernel line ("quiet" hides the text
+# under it); Fedora has both by default, some installs don't.
+add_rhgb() {
+    [[ -d /lib/modules/$(uname -r) ]] || return 0
+    grep -qw rhgb /proc/cmdline && grep -qw quiet /proc/cmdline && return 0
+    if command -v grubby >/dev/null; then
+        echo "Adding 'rhgb quiet' to the kernel line (without them there's no boot screen)…"
+        $SUDO grubby --update-kernel=ALL --args="rhgb quiet"
+    else
+        printf '\e[1;33m !\e[0m  %s\n' "add 'rhgb quiet' to the kernel line by hand (no grubby here)"
+    fi
+}
+
 case "${1:-status}" in
     status)
         t="$(current)"
@@ -34,7 +49,22 @@ case "${1:-status}" in
             onehand) echo "Boot screen: the kit's (gnc-bootscreen fedora for Fedora's)" ;;
             bgrt|spinner) echo "Boot screen: Fedora's ($t; gnc-bootscreen onehand for the kit's)" ;;
             *) echo "Boot screen: $t" ;;
-        esac ;;
+        esac
+        # The check: every link the picture needs, the first broken one named.
+        bad=0; fix=onehand; [[ $t == bgrt || $t == spinner ]] && fix=fedora
+        chk() { if eval "$2"; then ok "$1"; else printf '\e[1;33m !\e[0m  %s\n' "$1: NO ($3)"; bad=1; fi; }
+        chk "Plymouth is installed" "command -v plymouth-set-default-theme >/dev/null" "gnc-bootscreen onehand installs it"
+        if [[ $t == onehand ]]; then
+            chk "the theme's files are there" "[[ -r $THEMES/onehand/watermark.png && -n \$(ls $THEMES/onehand/throbber-*.png 2>/dev/null) ]]" "gnc-bootscreen onehand"
+        fi
+        chk "the kernel line has rhgb (show the picture)" "grep -qw rhgb /proc/cmdline" "gnc-bootscreen onehand adds it"
+        img="/boot/initramfs-$(uname -r).img"
+        if [[ -e $img ]] && command -v lsinitrd >/dev/null; then
+            chk "this kernel's boot image has Plymouth and the '$t' theme" \
+                "$SUDO lsinitrd '$img' 2>/dev/null | grep 'plymouth/themes/$t/' >/dev/null" "gnc-bootscreen $fix rebuilds it"
+        fi
+        [[ $bad == 0 ]] || echo "Fix: gnc-bootscreen $fix, then reboot"
+        ;;
     onehand)
         command -v plymouth-set-default-theme >/dev/null || $SUDO dnf install -y plymouth-scripts
         [[ -d $THEMES/spinner ]] || $SUDO dnf install -y plymouth-theme-spinner
@@ -48,6 +78,7 @@ case "${1:-status}" in
         echo "Setting the boot screen (rebuilding the boot image, about a minute)…"
         $SUDO plymouth-set-default-theme onehand $(rebuild_flag)
         echo onehand | $SUDO tee /etc/onehand/bootscreen >/dev/null 2>&1 || true
+        add_rhgb
         ok "boot screen: the kit's, from the next boot" ;;
     fedora)
         t=bgrt; [[ -r $THEMES/bgrt/bgrt.plymouth ]] || t=spinner

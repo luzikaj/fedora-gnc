@@ -34,7 +34,9 @@ Installed as `/usr/local/bin/gnc-bootscreen`. More in [login.md](login.md#boot-s
 ```
 gnc-bootscreen: the picture while the computer starts and shuts down (Plymouth).
 
-  gnc-bootscreen            which boot screen is in use
+  gnc-bootscreen            which boot screen is in use, and a check of
+                            everything it needs (asks for sudo to look
+                            inside the boot image)
   gnc-bootscreen onehand    the kit's: its logo and name on dark blue, Fedora's
                             spinner below (the disk password box, if you use
                             one, appears in the middle)
@@ -43,7 +45,7 @@ gnc-bootscreen: the picture while the computer starts and shuts down (Plymouth).
 Your choice is kept in /etc/onehand/bootscreen; kit updates respect it.
 Switching rebuilds the boot image (initramfs): about a minute. The new screen
 shows from the next boot. It only appears with "rhgb quiet" on the kernel
-line, Fedora's default; with them removed you see boot messages instead.
+line (Fedora's default); `gnc-bootscreen onehand` adds them when missing.
 Preview it without rebooting: sudo plymouthd; sudo plymouth --show-splash;
 sleep 5; sudo plymouth quit
 ```

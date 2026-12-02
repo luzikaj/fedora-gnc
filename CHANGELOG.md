@@ -9,6 +9,11 @@ Newest first. Note what changed and why; the ISO name carries the build date.
 - **Boot screen:** the kit's logo and name on dark blue with Fedora's spinner
   (a Plymouth theme), on new installs, the ISO and with the update.
   `gnc-bootscreen onehand | fedora` switches; updates keep your choice.
+- `gnc-bootscreen` (no argument) checks what the boot screen needs and names
+  what's missing; `gnc-bootscreen onehand` also adds `rhgb quiet` to the
+  kernel line when it isn't there (no picture without it).
+- fastfetch: kit updates clear its logo cache, so a changed logo shows (it kept
+  drawing the old one).
 
 ## 2026-12-01
 - Key trainer: the key to press is much bigger: in the answer line, and on the
