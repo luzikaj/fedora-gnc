@@ -71,7 +71,7 @@ case "${1:-status}" in
     onehand)
         command -v plymouth-set-default-theme >/dev/null || $SUDO dnf install -y plymouth-scripts
         # Fedora's spinner pictures and the "two-step" engine that draws the theme
-        # (some systems have the pictures without the engine).
+        # (the spinner folder can exist without them: fedora-logos puts its logo there).
         rpm -q plymouth-theme-spinner plymouth-plugin-two-step >/dev/null 2>&1 \
             || $SUDO dnf install -y plymouth-theme-spinner plymouth-plugin-two-step \
             || die "couldn't install Plymouth's spinner / two-step (network?)"
@@ -82,6 +82,8 @@ case "${1:-status}" in
             [[ $(basename "$f") == watermark.png ]] && continue
             $SUDO install -m 644 "$f" "$THEMES/onehand/"
         done
+        compgen -G "$THEMES/onehand/throbber-*.png" >/dev/null \
+            || die "Fedora's spinner pictures are missing ($THEMES/spinner has no throbber-*.png): sudo dnf reinstall plymouth-theme-spinner"
         echo "Setting the boot screen (rebuilding the boot image, about a minute)…"
         $SUDO plymouth-set-default-theme onehand $(rebuild_flag)
         echo onehand | $SUDO tee /etc/onehand/bootscreen >/dev/null 2>&1 || true

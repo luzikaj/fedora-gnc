@@ -8,7 +8,8 @@ Newest first. Note what changed and why; the ISO name carries the build date.
   fails if update.sh uses a file the package doesn't have.
 - Fix: `gnc-bootscreen onehand` also installs Plymouth's two-step engine
   (`plymouth-plugin-two-step`), which some systems lack ("two-step.so does not
-  exist").
+  exist"), and Fedora's spinner theme when only its folder exists (fedora-logos
+  creates it); it stops with a clear message if the spinner pictures are missing.
 - **Codename GNC** in the branding: the logo's key is labelled GNC; the wordmark
   and the boot screen add "codename GNC" under One-Handed; so does the cheat-sheet
   wallpaper's title.
