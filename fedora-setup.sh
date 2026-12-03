@@ -51,6 +51,7 @@ DNF_PACKAGES=(
     python3-pip
     nnn         # terminal file manager (small, always there)
     Thunar tumbler   # Thunar: graphical file manager (tumbler: picture thumbnails)
+    mc          # Midnight Commander: two-panel file manager (F-keys; F12 switches panels)
     zathura zathura-pdf-mupdf   # PDF viewer, keyboard driven (e h t d), the default for PDFs
     udiskie gvfs udisks2   # USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar
     # yazi's previews: PDFs, video thumbnails, archives, images
@@ -158,6 +159,8 @@ USER_FILES=(
     "helix/config.toml|.config/helix/config.toml"
     "geany/keybindings.conf|.config/geany/keybindings.conf"
     "zathura/zathurarc|.config/zathura/zathurarc"
+    "mc/mc.keymap|.config/mc/mc.keymap"
+    "mc/ini|.config/mc/ini"
     "nvim/init.lua|.config/nvim/init.lua"
     "nvim/lua/config/lazy.lua|.config/nvim/lua/config/lazy.lua"
     "nvim/lua/config/options.lua|.config/nvim/lua/config/options.lua"

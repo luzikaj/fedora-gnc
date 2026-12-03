@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-03
+- **Midnight Commander** (`mc`): two panels like Norton Commander, F-keys;
+  F12 switches panels (one hand), F4 edits in nvim. Keys: docs/mc.md.
 - **Automatic lock** (`gnc-lock`): the screen locks with your password after 5
   idle minutes, the screens turn off after 10, and it always locks before
   suspend. Times: `ONEHAND_LOCK_MINUTES`, `ONEHAND_SCREEN_OFF_MINUTES`

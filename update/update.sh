@@ -127,6 +127,8 @@ if ! $DRY && [[ ! -f /etc/yum.repos.d/vscode.repo ]]; then
         || warn "couldn't add Microsoft's VS Code repo (network?)"
 fi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable code
+# Midnight Commander (two panels, F-keys)
+run sudo dnf $DNF_SKIP install -y --skip-unavailable mc
 # zathura: PDF viewer (e h t d), the default for PDFs
 run sudo dnf $DNF_SKIP install -y --skip-unavailable zathura zathura-pdf-mupdf
 if ! $DRY && ! grep -qs '^application/pdf=' /etc/xdg/mimeapps.list; then
@@ -153,6 +155,10 @@ ok "Helix: hx; e h t d to move, k delete, Ctrl+t leaves insert (docs: helix.md)"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable geany
 put "$F/geany/keybindings.conf" "$HOME/.config/geany/keybindings.conf"
 put "$F/zathura/zathurarc" "$HOME/.config/zathura/zathurarc"
+# Midnight Commander: the kit's keys always; its settings file only if there's
+# none yet (mc saves your menu choices there)
+put "$F/mc/mc.keymap" "$HOME/.config/mc/mc.keymap"
+[[ -e "$HOME/.config/mc/ini" ]] || put "$F/mc/ini" "$HOME/.config/mc/ini"
 ok "Geany: launcher 'Geany'; Ctrl keys, F5 run, F9 build (docs: geany.md)"
 
 # Rune is no longer part of the kit: remove the copy an earlier update installed

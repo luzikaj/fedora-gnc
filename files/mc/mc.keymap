@@ -1,0 +1,7 @@
+# Midnight Commander: the kit's extra keys (added on top of mc's own keymap;
+# a line here replaces mc's line for that action). Kept up to date by the kit.
+# Docs: docs/mc.md
+
+[filemanager]
+# Switch panels: F12 (right hand), Tab and Ctrl + i as before
+ChangePanel = tab; f12
