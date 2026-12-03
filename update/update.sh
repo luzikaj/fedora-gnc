@@ -127,6 +127,14 @@ if ! $DRY && [[ ! -f /etc/yum.repos.d/vscode.repo ]]; then
         || warn "couldn't add Microsoft's VS Code repo (network?)"
 fi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable code
+# zathura: PDF viewer (e h t d), the default for PDFs
+run sudo dnf $DNF_SKIP install -y --skip-unavailable zathura zathura-pdf-mupdf
+if ! $DRY && ! grep -qs '^application/pdf=' /etc/xdg/mimeapps.list; then
+    sudo mkdir -p /etc/xdg
+    grep -qs '^\[Default Applications\]' /etc/xdg/mimeapps.list \
+        || printf '[Default Applications]\n' | sudo tee -a /etc/xdg/mimeapps.list >/dev/null
+    sudo sed -i '/^\[Default Applications\]/a application/pdf=org.pwmt.zathura.desktop' /etc/xdg/mimeapps.list
+fi
 # udiskie: USB sticks mount by themselves (niri starts it at login)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable udiskie gvfs udisks2
 put "$F/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
@@ -144,6 +152,7 @@ ok "Helix: hx; e h t d to move, k delete, Ctrl+t leaves insert (docs: helix.md)"
 # Geany: light GTK IDE; Geany's Alt keys moved to Ctrl (Right Alt is your Mod)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable geany
 put "$F/geany/keybindings.conf" "$HOME/.config/geany/keybindings.conf"
+put "$F/zathura/zathurarc" "$HOME/.config/zathura/zathurarc"
 ok "Geany: launcher 'Geany'; Ctrl keys, F5 run, F9 build (docs: geany.md)"
 
 # Rune is no longer part of the kit: remove the copy an earlier update installed

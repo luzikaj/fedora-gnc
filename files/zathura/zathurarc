@@ -1,0 +1,35 @@
+# zathura: the kit's PDF viewer, keyboard first, one hand.
+# Directions are e h t d (left / down / up / right) as everywhere in the kit;
+# what zathura had on d moves to k (LazyVim rule). Full list: docs/zathura.md
+
+# Scroll
+map e scroll left
+map h scroll down
+map t scroll up
+map d scroll right
+# Page by page: Shift + h / t (also Space / Shift+Space, PgDn / PgUp)
+map H navigate next
+map T navigate previous
+# Two pages side by side (zathura's d)
+map k toggle_page_mode
+
+# Same in fullscreen (F11) and in the index (Tab)
+map [fullscreen] e scroll left
+map [fullscreen] h scroll down
+map [fullscreen] t scroll up
+map [fullscreen] d scroll right
+map [fullscreen] H navigate next
+map [fullscreen] T navigate previous
+map [fullscreen] k toggle_page_mode
+map [index] h navigate_index down
+map [index] t navigate_index up
+map [index] e navigate_index collapse
+map [index] d navigate_index expand
+
+# Fit the page width when a file opens; selected text goes to the clipboard
+set adjust-open width
+set selection-clipboard clipboard
+# Dark pages on demand: Ctrl + r
+set recolor-darkcolor "#dce3f0"
+set recolor-lightcolor "#0b1220"
+set recolor-keephue true

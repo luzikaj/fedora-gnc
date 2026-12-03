@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-03
+- **PDFs: zathura**, a keyboard PDF viewer with the kit's keys (h / t scroll,
+  H / T pages, e / d sideways, k two pages), the default for PDFs. Keys:
+  docs/zathura.md.
 - fish: `cd..` / `cd/path` / `cd~/path` without the space become `cd ..` etc.
   instead of "Unknown command".
 - `tools/download-iso.sh` shows a progress bar for each part and resumes a

@@ -51,6 +51,7 @@ DNF_PACKAGES=(
     python3-pip
     nnn         # terminal file manager (small, always there)
     Thunar tumbler   # Thunar: graphical file manager (tumbler: picture thumbnails)
+    zathura zathura-pdf-mupdf   # PDF viewer, keyboard driven (e h t d), the default for PDFs
     udiskie gvfs udisks2   # USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar
     # yazi's previews: PDFs, video thumbnails, archives, images
     poppler-utils ffmpegthumbnailer 7zip ImageMagick
@@ -156,6 +157,7 @@ USER_FILES=(
     "fastfetch/config.jsonc|.config/fastfetch/config.jsonc"
     "helix/config.toml|.config/helix/config.toml"
     "geany/keybindings.conf|.config/geany/keybindings.conf"
+    "zathura/zathurarc|.config/zathura/zathurarc"
     "nvim/init.lua|.config/nvim/init.lua"
     "nvim/lua/config/lazy.lua|.config/nvim/lua/config/lazy.lua"
     "nvim/lua/config/options.lua|.config/nvim/lua/config/options.lua"
@@ -514,6 +516,14 @@ system_setup_commands() {   # system_setup_commands LOGIN(auto|greetd|none)
     cat <<EOF
 set -e
 systemctl enable keyd.service 2>/dev/null || echo "keyd not installed; Right Alt stays plain AltGr" >&2
+
+# PDFs open in zathura (a user's own choice in ~/.config/mimeapps.list wins)
+m=/etc/xdg/mimeapps.list
+if ! grep -qs '^application/pdf=' "\$m"; then
+    mkdir -p /etc/xdg
+    grep -qs '^\[Default Applications\]' "\$m" || printf '[Default Applications]\n' >> "\$m"
+    sed -i '/^\[Default Applications\]/a application/pdf=org.pwmt.zathura.desktop' "\$m"
+fi
 
 # Login screen
 login="$1"
