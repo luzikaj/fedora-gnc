@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-03
+- fish: `cd..` / `cd/path` / `cd~/path` without the space become `cd ..` etc.
+  instead of "Unknown command".
 - `tools/download-iso.sh` shows a progress bar for each part and resumes a
   broken download (it used to sit on "Downloading SHA256SUMS" while fetching
   the whole ISO silently).

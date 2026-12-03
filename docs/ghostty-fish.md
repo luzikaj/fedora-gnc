@@ -5,6 +5,12 @@ shell stays bash, so scripts and the text console are unaffected.
 
 Config: `~/.config/ghostty/config` and `~/.config/fish/conf.d/onehand.fish`.
 
+## Typing shortcuts (fish)
+
+`cd..`, `cd/home/git` and `cd~/x` without the space are fixed as you press
+Space or Enter (they become `cd ..`, `cd /home/git`, `cd ~/x`). In fish a path
+alone also works: `..` goes up, `/home/git` goes there, `zi` picks a folder.
+
 ## Copy and paste without Shift
 
 | Key | Action |

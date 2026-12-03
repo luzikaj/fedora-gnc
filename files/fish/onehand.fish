@@ -40,6 +40,12 @@ abbr -a v nvim
 abbr -a g git
 abbr -a lg lazygit
 abbr -a k kubectl
+# "cd.." and "cd/home/git" (no space) turn into "cd .." / "cd /home/git" as you
+# press Space or Enter, instead of "Unknown command".
+function __onehand_cd_space
+    string replace -r '^cd' 'cd ' -- $argv[1]
+end
+abbr -a onehand_cd_space --regex '^cd(\.\.|/|~).*' --function __onehand_cd_space
 
 # y: yazi, and stay in the folder you left it in (q quits there; Q quits back).
 function y --description 'yazi, then cd to where it was left'
