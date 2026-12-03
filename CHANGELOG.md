@@ -2,6 +2,11 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-03
+- `tools/download-iso.sh` shows a progress bar for each part and resumes a
+  broken download (it used to sit on "Downloading SHA256SUMS" while fetching
+  the whole ISO silently).
+
 ## 2026-12-02
 - **PrtSc does nothing** (keyd): on the ThinkPad it sits next to Right Alt and
   got pressed instead of Mod; the G413 has none. Screenshots stay on

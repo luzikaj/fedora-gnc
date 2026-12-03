@@ -29,7 +29,24 @@ out="${HERE}/out/${tag}"
 mkdir -p "$out"
 cd "$out"
 echo "==> Downloading ${tag} into ${out}"
-gh release download "$tag" -R "$REPO" --clobber --pattern '*.part*' --pattern SHA256SUMS
+# One file at a time with a progress bar (gh's own download shows only a
+# spinner named after one file while it fetches all of them); a part that's
+# already complete is skipped, a broken one is resumed.
+assets="$(gh api "repos/${REPO}/releases/tags/${tag}" \
+    -q '.assets[] | select(.name == "SHA256SUMS" or (.name | test("\\.part[0-9]+$"))) | "\(.url) \(.size) \(.name)"')" \
+    || die "No release ${tag} in ${REPO} (gh release list -R ${REPO})"
+token="$(gh auth token)"
+n="$(wc -l <<<"$assets")"; i=0
+while read -r url size name; do
+    i=$((i + 1))
+    if [[ -f "$name" && "$(stat -c %s "$name")" == "$size" ]]; then
+        echo "    [${i}/${n}] ${name}: already here"; continue
+    fi
+    echo "    [${i}/${n}] ${name} ($((size / 1048576)) MB)"
+    curl -fL --retry 3 -C - --progress-bar -o "$name" \
+        -H "Authorization: Bearer ${token}" -H "Accept: application/octet-stream" "$url" \
+        || die "Download of ${name} failed: run the same command again (it resumes)."
+done <<<"$assets"
 iso="$(awk '{print $2}' SHA256SUMS)"
 [[ -n "$iso" ]] || die "SHA256SUMS is empty."
 echo "==> Joining the parts"
