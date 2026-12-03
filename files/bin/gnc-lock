@@ -1,0 +1,55 @@
+#!/bin/bash
+# gnc-lock: the screen locks by itself when you're away (password to unlock).
+#
+#   gnc-lock            lock now (the active shell's lock screen: Dux or
+#                       Noctalia; same as Mod + Delete)
+#   gnc-lock daemon     watch for idle time (niri starts it at login): lock
+#                       after ONEHAND_LOCK_MINUTES (default 5), turn the
+#                       screens off after ONEHAND_SCREEN_OFF_MINUTES (default
+#                       10), and lock before suspend / lid close
+#   gnc-lock status     is the watcher running, and with which times
+#
+# Change the times in ~/.config/environment.d/onehand.conf, e.g.
+#   ONEHAND_LOCK_MINUTES=10
+# then log out and back in. 0 turns the automatic lock off.
+# A video playing in the browser or a player keeps the screen on.
+
+set -uo pipefail
+LOCK_MIN="${ONEHAND_LOCK_MINUTES:-5}"
+OFF_MIN="${ONEHAND_SCREEN_OFF_MINUTES:-10}"
+
+shell_name() { sed -n '1s|^// shell: *||p' "$HOME/.config/niri/shell.kdl" 2>/dev/null; }
+
+lock_now() {
+    case "$(shell_name)" in
+        noctalia) noctalia msg session lock ;;
+        *)        dms ipc call lock lock ;;
+    esac
+}
+
+case "${1:-}" in
+    "") lock_now ;;
+    daemon)
+        command -v swayidle >/dev/null || { echo "swayidle is missing: sudo dnf install swayidle" >&2; exit 1; }
+        args=(-w)
+        if [[ "$LOCK_MIN" != 0 ]]; then
+            args+=(timeout "$((LOCK_MIN * 60))" "$0")
+        fi
+        if [[ "$OFF_MIN" != 0 ]]; then
+            args+=(timeout "$((OFF_MIN * 60))" "niri msg action power-off-monitors"
+                   resume "niri msg action power-on-monitors")
+        fi
+        # Always lock before suspend (lid closed, power menu) and on
+        # loginctl lock-session.
+        args+=(before-sleep "$0" lock "$0")
+        exec swayidle "${args[@]}" ;;
+    status)
+        if pgrep -u "$USER" -f 'swayidle -w.*gnc-lock' >/dev/null; then
+            echo "Automatic lock: on (after ${LOCK_MIN} min; screens off after ${OFF_MIN} min; before suspend)"
+        else
+            echo "Automatic lock: NOT running (start: gnc-lock daemon &, or log out and back in)"
+        fi
+        echo "Lock screen of: $(shell_name || echo '?')" ;;
+    -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//' ;;
+    *) echo "Unknown: $1 (gnc-lock, gnc-lock daemon, gnc-lock status)" >&2; exit 2 ;;
+esac

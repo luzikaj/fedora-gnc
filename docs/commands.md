@@ -14,6 +14,7 @@ CI checks this page is current.
 | [`gnc-dojo-solo`](#gnc-dojo-solo) | the one-screen (laptop) niri lessons |  | no |  |
 | [`gnc-keyboard-check`](#gnc-keyboard-check) | is right-handed Dvorak set everywhere? `--fix` repairs it |  | `--fix` asks for sudo; `--firstboot` runs as root (service) | `--firstboot` once after installing (onehand-keyboard-firstboot.service) |
 | [`gnc-learn`](#gnc-learn) | every one-handed tutorial in one menu (launcher: One-Handed Learning) |  | no |  |
+| [`gnc-lock`](#gnc-lock) | the screen locks by itself when you're away (password to unlock) |  | no |  |
 | [`gnc-login`](#gnc-login) | the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM |  | asks for sudo itself; run it as you |  |
 | [`gnc-monitors`](#gnc-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
@@ -170,6 +171,27 @@ The same lessons on every machine with the kit: they're installed in
   gnc-learn sheets         printable weekly cheat sheets (PDF)
   gnc-learn niri           the niri tutorial (PDF)
   gnc-learn where          where the files are
+```
+
+## gnc-lock
+
+Installed as `/usr/local/bin/gnc-lock`.
+
+```
+gnc-lock: the screen locks by itself when you're away (password to unlock).
+
+  gnc-lock            lock now (the active shell's lock screen: Dux or
+                      Noctalia; same as Mod + Delete)
+  gnc-lock daemon     watch for idle time (niri starts it at login): lock
+                      after ONEHAND_LOCK_MINUTES (default 5), turn the
+                      screens off after ONEHAND_SCREEN_OFF_MINUTES (default
+                      10), and lock before suspend / lid close
+  gnc-lock status     is the watcher running, and with which times
+
+Change the times in ~/.config/environment.d/onehand.conf, e.g.
+  ONEHAND_LOCK_MINUTES=10
+then log out and back in. 0 turns the automatic lock off.
+A video playing in the browser or a player keeps the screen on.
 ```
 
 ## gnc-login

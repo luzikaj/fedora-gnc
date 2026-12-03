@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-03
+- **Automatic lock** (`gnc-lock`): the screen locks with your password after 5
+  idle minutes, the screens turn off after 10, and it always locks before
+  suspend. Times: `ONEHAND_LOCK_MINUTES`, `ONEHAND_SCREEN_OFF_MINUTES`
+  (docs/niri.md, "Automatic lock").
 - **PDFs: zathura**, a keyboard PDF viewer with the kit's keys (h / t scroll,
   H / T pages, e / d sideways, k two pages), the default for PDFs. Keys:
   docs/zathura.md.

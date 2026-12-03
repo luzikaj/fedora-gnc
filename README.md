@@ -170,7 +170,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 | Editors | LazyVim (Neovim), Zed and Helix with the same keys; Geany (light IDE, Alt keys moved to Ctrl); Fresh; VS Code (its own keys) |
 | Development | Python 3 (pipx, uv), .NET 10 SDK, JetBrains Toolbox, lazygit, k9s, lfk, AWS CLI, Claude Code |
 | Virtual machines | virt-manager on KVM, 3D guests, no password prompts; workspace `vm` |
-| Other apps | Obsidian, Typing Tutor, yazi (file manager, `y`), Thunar (graphical file manager), zathura (PDFs, e h t d keys), nnn (Firefox removed); USB sticks mount by themselves (udiskie) |
+| Other apps | Obsidian, Typing Tutor, yazi (file manager, `y`), Thunar (graphical file manager), zathura (PDFs, e h t d keys), nnn (Firefox removed); USB sticks mount by themselves (udiskie); the screen locks after 5 idle minutes (gnc-lock) |
 | Everyday care | break reminders for your hand (micro break every 25 min, Mod + , pauses); window finder (Mod + .); Btrfs snapshots before/after every update and hourly for home |
 
 **Shortcut guides, one per tool:** [`docs/`](docs/README.md).

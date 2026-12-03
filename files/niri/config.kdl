@@ -131,6 +131,9 @@ include "onehand-rules.kdl"
 spawn-at-startup "gnc-monitors" "--login"
 // Break reminders: a micro break every 25 min of use, every third one long (Mod + , pauses).
 spawn-at-startup "gnc-breaks" "daemon"
+// Password lock when you're away: after 5 min idle, screens off after 10,
+// always before suspend (times: ONEHAND_LOCK_MINUTES / _SCREEN_OFF_MINUTES).
+spawn-at-startup "gnc-lock" "daemon"
 // Once a day after login: a notification if a newer kit exists (gnc-version).
 spawn-at-startup "gnc-version" "--notify"
 // USB sticks and SD cards mount by themselves (/run/media/$USER/…), with a

@@ -85,7 +85,7 @@ DNF_PACKAGES=(
     virt-manager virt-install virt-viewer qemu-kvm
     libvirt-daemon-kvm libvirt-daemon-config-network edk2-ovmf swtpm
     # Everyday safety
-    swayidle            # idle detection for the break reminders (gnc-breaks)
+    swayidle            # idle detection: break reminders (gnc-breaks), automatic lock (gnc-lock)
     snapper libdnf5-plugin-actions   # Btrfs snapshots before/after every dnf change
 )
 
@@ -220,6 +220,7 @@ SYSTEM_FILES=(
     "learn/niri-tutorial.pdf|/usr/local/share/onehand/learn/niri-tutorial.pdf"
     "learn/nvim-tutor.txt|/usr/local/share/onehand/learn/nvim-tutor.txt"
     "bin/gnc-breaks|/usr/local/bin/gnc-breaks"
+    "bin/gnc-lock|/usr/local/bin/gnc-lock"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
     "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"
     "snapshots/onehand-snapshots.actions|/etc/dnf/libdnf5-plugins/actions.d/onehand-snapshots.actions"

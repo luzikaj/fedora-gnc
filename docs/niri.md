@@ -195,6 +195,23 @@ ONEHAND_BREAK_PAUSE_MINUTES=60   # how long Mod + , pauses them
 ONEHAND_BREAKS=off               # no reminders at all
 ```
 
+## Automatic lock
+
+The screen locks by itself after **5 minutes** without keyboard or mouse, the
+screens turn off after **10**, and it always locks before suspend (lid closed,
+power menu). Unlocking needs your password. A video playing keeps it awake.
+Lock right away: **Mod + Delete** (or `gnc-lock`).
+
+Other times: in `~/.config/environment.d/onehand.conf`
+
+```
+ONEHAND_LOCK_MINUTES=10
+ONEHAND_SCREEN_OFF_MINUTES=15
+```
+
+then log out and back in (`0` turns that part off). `gnc-lock status` shows
+whether it runs.
+
 ## USB sticks and SD cards
 
 They mount by themselves when you plug them in: **udiskie** runs in the

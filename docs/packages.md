@@ -141,7 +141,7 @@ KVM + libvirt + virt-manager (3D in guests via virtio-GPU).
 
 | Package | What it's for |
 |---|---|
-| `swayidle` | idle detection for the break reminders (gnc-breaks) |
+| `swayidle` | idle detection: break reminders (gnc-breaks), automatic lock (gnc-lock) |
 | `snapper` | Btrfs snapshots before/after every dnf change |
 | `libdnf5-plugin-actions` | Btrfs snapshots before/after every dnf change |
 
