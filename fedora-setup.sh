@@ -498,6 +498,12 @@ install_user_files() {
         fi
         place_file "${FILES_DIR}/${f}" "${HOME}/${dest}"
     done
+    # The guides (docs/*.md + DIFFERENCES.md), readable offline; gnc-learn docs
+    # opens the folder, gnc-update keeps it current.
+    local d
+    for d in "${KIT_DIR}"/docs/*.md "${KIT_DIR}/DIFFERENCES.md"; do
+        [[ -f "$d" ]] && place_file "$d" "${HOME}/Documents/OneHanded-Fedora-Remix-docs/$(basename "$d")"
+    done
     if $DRY_RUN; then run "create the active shell files (${DEFAULT_SHELL}), Dux's include files and ~/Pictures/Screenshots"; return 0; fi
     user_setup_commands "$HOME" | bash -s
     if command -v niri &>/dev/null; then

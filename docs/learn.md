@@ -16,6 +16,7 @@ window (The one-handed keys → Enter), or in a terminal:
 | `r` | `gnc-learn nvim --new` | the Neovim tutor from lesson 1 again |
 | `s` | `gnc-learn sheets` | **cheat sheets**: one printable A4 page per week, with a daily drill checklist (PDF) |
 | `p` | `gnc-learn niri` | the full **niri tutorial** (PDF) |
+| `g` | `gnc-learn docs` | **the guides**: every doc of the kit (keys of each app), in `~/Documents/OneHanded-Fedora-Remix-docs`; opens the folder |
 | | `gnc-learn where` | where the files are |
 
 Mod + Insert still shows every shortcut at any time.

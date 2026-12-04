@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-04
+- **The guides on every machine**: new installs (ISO and `fedora-setup.sh`) put
+  every doc in `~/Documents/OneHanded-Fedora-Remix-docs`, like `gnc-update`
+  already did; `gnc-learn docs` (`g` in the menu) opens the folder.
 - **OpenConnect VPN**: `openconnect` with NetworkManager's plugin and
   `nm-connection-editor`, for Cisco AnyConnect / Secure Client and other VPNs.
   How to add and connect: docs/vpn.md.

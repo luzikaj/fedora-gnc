@@ -171,6 +171,8 @@ The same lessons on every machine with the kit: they're installed in
   gnc-learn nvim --new     Neovim tutor from the start again
   gnc-learn sheets         printable weekly cheat sheets (PDF)
   gnc-learn niri           the niri tutorial (PDF)
+  gnc-learn docs           the kit's guides (keys of every app): opens the
+                           folder ~/Documents/OneHanded-Fedora-Remix-docs
   gnc-learn where          where the files are
 ```
 

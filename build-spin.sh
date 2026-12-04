@@ -308,6 +308,11 @@ make_payload() {
         IFS='|' read -r f dest _ <<<"$entry"
         install -D -m 644 "${HERE}/files/${f}" "$stage/skel/${dest}"
     done
+    # The guides, in every new user's Documents (same place gnc-update uses)
+    local d
+    for d in "${HERE}"/docs/*.md "${HERE}/DIFFERENCES.md"; do
+        install -D -m 644 "$d" "$stage/skel/Documents/OneHanded-Fedora-Remix-docs/$(basename "$d")"
+    done
     for entry in "${SYSTEM_FILES[@]}"; do
         IFS='|' read -r f dest <<<"$entry"
         local mode=644
@@ -327,7 +332,8 @@ make_payload() {
     local kit="$stage/root/usr/local/share/fedora-onehand-setup"
     mkdir -p "$kit"
     cp -r "${HERE}/files" "$SETUP" "$kit/"
-    cp "${HERE}/README.md" "$kit/"
+    cp "${HERE}/README.md" "${HERE}/DIFFERENCES.md" "$kit/"
+    cp -r "${HERE}/docs" "$kit/"
     chmod -R u=rwX,go=rX "$stage"
     tar -C "$stage" --owner=0 --group=0 -czf "$WORK/payload.tar.gz" root skel
     local mb=$(( $(stat -c %s "$WORK/payload.tar.gz") / 1048576 ))

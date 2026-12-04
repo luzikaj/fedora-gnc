@@ -34,6 +34,10 @@ that has its own shortcuts follows the same idea:
 | [Packages](packages.md) | Every package the kit adds or removes, and where it comes from |
 | [Snapshots](snapshots.md) | Undo a bad update or get back a deleted file (system before/after every dnf run, home hourly) |
 
+**Offline:** every guide here is also on your machine, in
+`~/Documents/OneHanded-Fedora-Remix-docs` (from the install, kept current by `gnc-update`);
+`gnc-learn docs` (or `g` in `gnc-learn`) opens the folder.
+
 **Learning the system:** everything is in one menu, `gnc-learn` ([learn.md](learn.md)): the
 [interactive key trainer](../files/learn/trainer.html), the **niri Dojo** ([dojo.md](dojo.md)), the
 Neovim tutor, [printable cheat sheets](../files/learn/cheat-sheets.pdf) (one A4 page per week, with
