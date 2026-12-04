@@ -1,0 +1,36 @@
+# rodeo: the kit's settings (two-panel file manager, `rodeo` in a terminal).
+# Kept up to date by gnc-update (your old copy is saved as config.toml.bak.*).
+# Keys: docs/rodeo.md. At start rodeo lists the keys the kit moved (Esc closes it).
+theme = "tokyo-night"
+editor = "nvim"
+# The kit's update installs new rodeo versions; rodeo mustn't replace its own
+# binary (it belongs to the .rpm).
+auto_update = false
+directories_on_top = true
+
+# PDFs open in zathura, like everywhere in the kit
+[[actions]]
+glob = "*.pdf"
+command = "zathura %f"
+
+[keybindings]
+# The kit's directions: e h t d = left / down / up / right
+"h" = "down"
+"t" = "up"
+"e" = "left"     # left pane
+"d" = "right"    # right pane
+"l" = "none"
+# What rodeo had on d and t moves to k and j (the LazyVim rule)
+"k" = "delete_chord"   # k k = to the trash (rodeo's d d)
+"j" = "tree"           # tree view (rodeo's t)
+# Midnight Commander's F-keys (and F12 switches panels, as in the kit's mc)
+"f1" = "help"
+"f2" = "rename"
+"f3" = "preview"
+"f4" = "open"
+"f5" = "copy"
+"f6" = "move"
+"f7" = "create"
+"f8" = "delete"
+"f10" = "quit"
+"f12" = "switch"

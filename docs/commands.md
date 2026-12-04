@@ -27,6 +27,7 @@ CI checks this page is current.
 | [`gnc-windows`](#gnc-windows) | find any open window by typing, jump to it | Mod + . | no |  |
 | [`install-jetbrains-toolbox`](#install-jetbrains-toolbox) | install / update JetBrains Toolbox (checksum-verified) |  | yes (run with sudo) |  |
 | [`install-lfk`](#install-lfk) | install / update lfk (checksum-verified) |  | yes (run with sudo) |  |
+| [`install-rodeo`](#install-rodeo) | install or upgrade rodeo (two-panel file manager, Midnight |  | no |  |
 
 ## gnc-bootscreen
 
@@ -428,4 +429,14 @@ Installed as the kit's `files/lfk/` (not on the PATH). More in [lfk.md](lfk.md).
 ```
 install-lfk: install or upgrade lfk (Kubernetes TUI) from its latest GitHub
 release .rpm, verified against the release's checksums.txt. Run with sudo.
+```
+
+## install-rodeo
+
+Installed as `/usr/local/bin/install-rodeo`.
+
+```
+install-rodeo: install or upgrade rodeo (two-panel file manager, Midnight
+Commander style with Vim keys) from its latest GitHub release .rpm, verified
+against the release's .sha256. Run with sudo.
 ```

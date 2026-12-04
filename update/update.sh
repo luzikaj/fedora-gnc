@@ -77,7 +77,7 @@ else
 fi
 
 # ------------------------------------------------------------------ 2. development
-step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, yazi, Helix, Geany, virt-manager; Helium, Rune and Mango removed"
+step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, rodeo, yazi, Helix, Geany, virt-manager; Helium, Rune and Mango removed"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable python3 python3-devel python3-pip pipx uv dotnet-sdk-10.0 \
     libXtst libXi libXrender xcb-util-keysyms gtk3 curl jq
 if $DRY; then
@@ -99,6 +99,15 @@ else
 fi
 put "$F/lfk/config.yaml" "$HOME/.config/lfk/config.yaml"
 ok "lfk: e h t d to move, ? for every key (docs: lfk.md)"
+
+# rodeo: two-panel file manager (mc style), keys e h t d + mc's F-keys
+if $DRY; then
+    printf '    [dry-run] download and verify the latest rodeo .rpm, dnf install it\n'
+else
+    sudo bash "$F/rodeo/install-rodeo" || warn "rodeo didn't install; run files/rodeo/install-rodeo with sudo later"
+fi
+put "$F/rodeo/config.toml" "$HOME/.config/rodeo/config.toml"
+ok "rodeo: e h t d, F-keys like mc, F1 for every key (docs: rodeo.md)"
 
 # yazi: file manager with the one-handed keys (y in the terminal)
 run sudo dnf $DNF_SKIP copr enable -y lihaohong/yazi

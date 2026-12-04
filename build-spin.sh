@@ -270,6 +270,12 @@ EOF
             || die "Couldn't get a verified lfk RPM"
         local_pkgs+=(lfk)
     fi
+    if $INSTALL_RODEO; then
+        info "rodeo (latest GitHub release)"
+        github_rpm lordgreg/rodeo "/rodeo-[0-9][^/]*\.x86_64\.rpm$" per-file "$WORK/localrepo" >/dev/null \
+            || die "Couldn't get a verified rodeo RPM"
+        local_pkgs+=(rodeo)
+    fi
     if ((${#local_pkgs[@]})); then
         createrepo_c -q "$WORK/localrepo"
         add_repo local-extras "file://${WORK}/localrepo"

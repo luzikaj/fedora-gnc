@@ -2,6 +2,12 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-04
+- **rodeo**: a two-panel file manager like Midnight Commander with Vim-style
+  keys, a preview and a file finder; the kit sets its keys to e h t d (k k =
+  trash, j = tree) and adds mc's F-keys (F12 switches panels). Installed from
+  its latest release .rpm (checksum-verified). Keys: docs/rodeo.md.
+
 ## 2026-12-03
 - **Midnight Commander** (`mc`): two panels like Norton Commander, F-keys;
   F12 switches panels (one hand), F4 edits in nvim. Keys: docs/mc.md.

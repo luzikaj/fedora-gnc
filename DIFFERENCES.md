@@ -154,7 +154,7 @@ v2, ydotool, pavucontrol, playerctl, wev, NetworkManager TUI, development basics
 | Noctalia login screen (noctalia-greeter) | Terra (limited to this one) |
 | keyd | COPR `alternateved/keyd` |
 | lazygit | COPR `atim/lazygit` |
-| k9s, lfk, Fresh editor | Latest GitHub release RPMs, checksum-verified; lfk's keys set to e h t d |
+| k9s, lfk, rodeo, Fresh editor | Latest GitHub release RPMs, checksum-verified; lfk's and rodeo's keys set to e h t d (rodeo also gets mc's F-keys) |
 | JetBrains Toolbox App | Latest release from JetBrains, checksum-verified, in `/opt/jetbrains-toolbox` |
 | Codecs etc. | RPM Fusion (enabled) |
 
@@ -255,7 +255,7 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
 | `onehand-ydotoold.service` | Virtual keyboard for dictation |
 | `onehand-branding.service` | Keeps the One-Handed Fedora Remix name in os-release |
 | User units `onehand-wallpaper`, `onehand-welcome` | First-login wallpaper and Welcome window |
-| `~/.config/niri/`, `nvim/`, `zed/`, `ghostty/`, `fish/conf.d/`, `k9s/`, `lfk/`, `yazi/`, `helix/`, `geany/`, `starship.toml` | Per-user configs (copied from `/etc/skel`) |
+| `~/.config/niri/`, `nvim/`, `zed/`, `ghostty/`, `fish/conf.d/`, `k9s/`, `lfk/`, `rodeo/`, `yazi/`, `helix/`, `geany/`, `starship.toml` | Per-user configs (copied from `/etc/skel`) |
 
 ## 13. How it's built and maintained
 

@@ -170,7 +170,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 | Editors | LazyVim (Neovim), Zed and Helix with the same keys; Geany (light IDE, Alt keys moved to Ctrl); Fresh; VS Code (its own keys) |
 | Development | Python 3 (pipx, uv), .NET 10 SDK, JetBrains Toolbox, lazygit, k9s, lfk, AWS CLI, Claude Code |
 | Virtual machines | virt-manager on KVM, 3D guests, no password prompts; workspace `vm` |
-| Other apps | Obsidian, Typing Tutor, yazi (file manager, `y`), Thunar (graphical file manager), zathura (PDFs, e h t d keys), Midnight Commander (`mc`, two panels), nnn (Firefox removed); USB sticks mount by themselves (udiskie); the screen locks after 5 idle minutes (gnc-lock) |
+| Other apps | Obsidian, Typing Tutor, yazi (file manager, `y`), Thunar (graphical file manager), zathura (PDFs, e h t d keys), Midnight Commander (`mc`, two panels), rodeo (two panels with Vim keys), nnn (Firefox removed); USB sticks mount by themselves (udiskie); the screen locks after 5 idle minutes (gnc-lock) |
 | Everyday care | break reminders for your hand (micro break every 25 min, Mod + , pauses); window finder (Mod + .); Btrfs snapshots before/after every update and hourly for home |
 
 **Shortcut guides, one per tool:** [`docs/`](docs/README.md).
@@ -225,7 +225,7 @@ LazyVim's own help: press Space and wait; the menu lists everything.
 | Path | What it is |
 |---|---|
 | `fedora-setup.sh` | Sets up a machine. **All lists live at its top.** |
-| `files/` | Your configs: `niri/` (config, window rules, monitors), `xkb/`, `keyd/`, `zed/`, `nvim/` (LazyVim), `ghostty/`, `fish/`, `k9s/`, `lfk/`, `yazi/`, `helix/`, `geany/`, `starship/`, `bin/gnc-monitors`, `branding/` (logo), wallpapers, tutorial. |
+| `files/` | Your configs: `niri/` (config, window rules, monitors), `xkb/`, `keyd/`, `zed/`, `nvim/` (LazyVim), `ghostty/`, `fish/`, `k9s/`, `lfk/`, `rodeo/`, `yazi/`, `helix/`, `geany/`, `starship/`, `bin/gnc-monitors`, `branding/` (logo), wallpapers, tutorial. |
 | `build-spin.sh` | Builds the live ISO. |
 | `niri-spin-base.ks` | Live-system basics for the ISO: language, time zone, installer. |
 | `branding.ks` | The spin's name, "One-Handed Fedora Remix", and logo for the system and the installer. Change the name with `PRODUCT="..." ./build-spin.sh`. |
