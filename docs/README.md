@@ -20,9 +20,13 @@ that has its own shortcuts follows the same idea:
 | [Geany](geany.md) | light GTK IDE; its Alt shortcuts moved to Ctrl |
 | [Ghostty and fish (terminal)](ghostty-fish.md) | Copy/paste, shell shortcuts, autosuggestions |
 | [yazi (files)](yazi.md) | The file manager (`y` in the terminal), moved with e h t d |
+| [Midnight Commander](mc.md) | Two panels like Norton Commander (`mc`), F-keys; F12 switches panels |
+| [rodeo](rodeo.md) | Two panels with Vim-style keys (`rodeo`), set to e h t d plus mc's F-keys |
+| [zathura (PDFs)](zathura.md) | The PDF viewer, scrolled with e h t d |
 | [lfk (Kubernetes)](lfk.md) | Clusters and resources in columns, moved with e h t d |
 | [k9s (Kubernetes)](k9s.md) | Right-hand replacements for k9s's left-hand actions |
 | [Welcome window](welcome.md) | The installer and first-steps checklist |
+| [VPN (OpenConnect)](vpn.md) | Cisco AnyConnect and other VPNs through NetworkManager |
 | [Virtual machines](virtualization.md) | virt-manager (KVM): keys, 3D guests, keyboard inside guests |
 | [niri Dojo](dojo.md) | Hands-on niri lessons that check each step live (two screens / laptop) |
 | [Learning](learn.md) | Every tutorial in one menu (`gnc-learn`): key trainer, niri Dojo, Neovim tutor, cheat sheets |

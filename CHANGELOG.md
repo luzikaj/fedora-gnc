@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-04
+- **OpenConnect VPN**: `openconnect` with NetworkManager's plugin and
+  `nm-connection-editor`, for Cisco AnyConnect / Secure Client and other VPNs.
+  How to add and connect: docs/vpn.md.
 - **rodeo**: a two-panel file manager like Midnight Commander with Vim-style
   keys, a preview and a file finder; the kit sets its keys to e h t d (k k =
   trash, j = tree) and adds mc's F-keys (F12 switches panels). Installed from

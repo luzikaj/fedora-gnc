@@ -78,6 +78,7 @@ DNF_PACKAGES=(
     kbd-legacy          # the console keymap "dvorak-r" (text console, login, disk unlock)
     foot                # light terminal for the Welcome window (works in VMs too)
     NetworkManager-tui  # Wi-Fi from the Welcome window (nmtui)
+    openconnect NetworkManager-openconnect NetworkManager-openconnect-gnome nm-connection-editor   # VPN: Cisco AnyConnect & co. (docs/vpn.md)
     # Development
     python3 python3-devel pipx uv   # Python 3: headers for native modules, pipx, uv
     dotnet-sdk-10.0                 # .NET 10 SDK (current LTS; command: dotnet)

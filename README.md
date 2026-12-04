@@ -168,6 +168,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 | Browsers | Brave, Brave Nightly, Chrome |
 | Terminal | Ghostty + fish (autosuggestions, `z`, fzf; Starship prompt with git status, Kubernetes context and time); copy/paste without Shift; foot as a fallback |
 | Editors | LazyVim (Neovim), Zed and Helix with the same keys; Geany (light IDE, Alt keys moved to Ctrl); Fresh; VS Code (its own keys) |
+| Network | OpenConnect VPN (Cisco AnyConnect and others) through NetworkManager ([vpn.md](docs/vpn.md)) |
 | Development | Python 3 (pipx, uv), .NET 10 SDK, JetBrains Toolbox, lazygit, k9s, lfk, AWS CLI, Claude Code |
 | Virtual machines | virt-manager on KVM, 3D guests, no password prompts; workspace `vm` |
 | Other apps | Obsidian, Typing Tutor, yazi (file manager, `y`), Thunar (graphical file manager), zathura (PDFs, e h t d keys), Midnight Commander (`mc`, two panels), rodeo (two panels with Vim keys), nnn (Firefox removed); USB sticks mount by themselves (udiskie); the screen locks after 5 idle minutes (gnc-lock) |

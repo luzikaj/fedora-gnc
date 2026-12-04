@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 80 |
+| Fedora packages | 84 |
 | From other repositories (COPR, vendors) | 14 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -112,6 +112,10 @@ Neovim plus what its plugins need.
 | `kbd-legacy` | the console keymap "dvorak-r" (text console, login, disk unlock) |
 | `foot` | light terminal for the Welcome window (works in VMs too) |
 | `NetworkManager-tui` | Wi-Fi from the Welcome window (nmtui) |
+| `openconnect` | VPN: Cisco AnyConnect & co. (docs/vpn.md) |
+| `NetworkManager-openconnect` | VPN: Cisco AnyConnect & co. (docs/vpn.md) |
+| `NetworkManager-openconnect-gnome` | VPN: Cisco AnyConnect & co. (docs/vpn.md) |
+| `nm-connection-editor` | VPN: Cisco AnyConnect & co. (docs/vpn.md) |
 | `python3` | Python 3: headers for native modules, pipx, uv |
 | `python3-devel` | Python 3: headers for native modules, pipx, uv |
 | `pipx` | Python 3: headers for native modules, pipx, uv |
