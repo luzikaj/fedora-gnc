@@ -136,6 +136,8 @@ if ! $DRY && [[ ! -f /etc/yum.repos.d/vscode.repo ]]; then
         || warn "couldn't add Microsoft's VS Code repo (network?)"
 fi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable code
+# KeePassXC: passwords (Mod + F7)
+run sudo dnf $DNF_SKIP install -y --skip-unavailable keepassxc
 # OpenConnect VPN (Cisco AnyConnect & co.) through NetworkManager
 run sudo dnf $DNF_SKIP install -y --skip-unavailable openconnect NetworkManager-openconnect NetworkManager-openconnect-gnome nm-connection-editor
 # Midnight Commander (two panels, F-keys)

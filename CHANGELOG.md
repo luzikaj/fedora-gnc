@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-04
+- **KeePassXC** (passwords, offline) on **Mod + F7**: opens it or brings it to
+  the front. Wallpaper, trainer and docs (keepassxc.md) updated.
 - **The guides on every machine**: new installs (ISO and `fedora-setup.sh`) put
   every doc in `~/Documents/OneHanded-Fedora-Remix-docs`, like `gnc-update`
   already did; `gnc-learn docs` (`g` in the menu) opens the folder.

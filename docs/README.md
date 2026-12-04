@@ -26,6 +26,7 @@ that has its own shortcuts follows the same idea:
 | [lfk (Kubernetes)](lfk.md) | Clusters and resources in columns, moved with e h t d |
 | [k9s (Kubernetes)](k9s.md) | Right-hand replacements for k9s's left-hand actions |
 | [Welcome window](welcome.md) | The installer and first-steps checklist |
+| [Passwords (KeePassXC)](keepassxc.md) | The password manager (Mod + F7): copy, search, lock, browser fill-in |
 | [VPN (OpenConnect)](vpn.md) | Cisco AnyConnect and other VPNs through NetworkManager |
 | [Virtual machines](virtualization.md) | virt-manager (KVM): keys, 3D guests, keyboard inside guests |
 | [niri Dojo](dojo.md) | Hands-on niri lessons that check each step live (two screens / laptop) |

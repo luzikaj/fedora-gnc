@@ -578,6 +578,12 @@
               ]
             },
             {
+              "a": "Passwords (KeePassXC)",
+              "k": [
+                "F7"
+              ]
+            },
+            {
               "a": "Pass all keys to the app (VMs)",
               "k": [
                 "ScrollLock"

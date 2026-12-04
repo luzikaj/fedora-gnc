@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 84 |
+| Fedora packages | 85 |
 | From other repositories (COPR, vendors) | 14 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -106,6 +106,7 @@ Neovim plus what its plugins need.
 | `pavucontrol` | power, audio, media keys |
 | `playerctl` | power, audio, media keys |
 | `wireplumber` | power, audio, media keys |
+| `keepassxc` | passwords, offline (Mod + F7; docs/keepassxc.md) |
 | `fish` | Ghostty's shell: autosuggestions, z <folder> jumps |
 | `zoxide` | Ghostty's shell: autosuggestions, z <folder> jumps |
 | `ydotool` | lets Speech Note type dictated text into any window |

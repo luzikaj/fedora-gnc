@@ -154,6 +154,7 @@ v2, ydotool, pavucontrol, playerctl, wev, NetworkManager TUI, development basics
 | Noctalia login screen (noctalia-greeter) | Terra (limited to this one) |
 | keyd | COPR `alternateved/keyd` |
 | lazygit | COPR `atim/lazygit` |
+| KeePassXC | Password manager on Mod + F7 (docs/keepassxc.md) |
 | OpenConnect | VPN client for Cisco AnyConnect / Secure Client and others, with NetworkManager's plugin and nm-connection-editor (docs/vpn.md) |
 | k9s, lfk, rodeo, Fresh editor | Latest GitHub release RPMs, checksum-verified; lfk's and rodeo's keys set to e h t d (rodeo also gets mc's F-keys) |
 | JetBrains Toolbox App | Latest release from JetBrains, checksum-verified, in `/opt/jetbrains-toolbox` |

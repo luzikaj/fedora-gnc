@@ -73,6 +73,7 @@ DNF_PACKAGES=(
     xdg-desktop-portal-gnome xdg-desktop-portal-gtk   # screen sharing, file pickers
     wev                 # shows which key niri sees (handy for debugging binds)
     tuned-ppd pavucontrol playerctl wireplumber        # power, audio, media keys
+    keepassxc           # passwords, offline (Mod + F7; docs/keepassxc.md)
     fish zoxide         # Ghostty's shell: autosuggestions, z <folder> jumps
     ydotool             # lets Speech Note type dictated text into any window
     kbd-legacy          # the console keymap "dvorak-r" (text console, login, disk unlock)

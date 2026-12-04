@@ -150,6 +150,7 @@ Details: [Speech Note](speech-note.md).
 | Mod + F10 | **screenshot of a selected area** |
 | Mod + F12 | **screenshot of the whole screen** |
 | Mod + F11 | audio devices (speakers, headphones, microphone) |
+| Mod + F7 | passwords: KeePassXC ([keepassxc.md](keepassxc.md)) |
 | Mod + `,` | pause the break reminders for an hour; again: back on (see below) [V] |
 | Mod + Pause | force-close an app that won't close (far away on purpose) |
 | Mod + Scroll Lock | pass all keys to the app (for remote desktops, VMs); press again to get them back |

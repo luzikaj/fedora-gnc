@@ -22,7 +22,8 @@ niri_cards = [
  ("Sound · shell", [(niri("↑","↓"), "Volume"), (niri("←"), "Mute"), (niri("→"), "Play / pause"),
              (niri("F11"), "Audio devices"), (niri("[","]"), "Notifs / clipboard"), (niri("PgDn"), "Settings")]),
  ("Emergency · Misc", [(niri("Pause"), "Force close app"), (niri("ScrLk"), "Unblock shortcuts"), (niri("F9","F10"), "Shot: window / area"),
-             (niri("F12"), "Shot: screen"), (niri("F8"), "Power menu"), (niri(","), "Pause breaks")]),
+             (niri("F12"), "Shot: screen"), (niri("F8"), "Power menu"), (niri(","), "Pause breaks"),
+             (niri("F7"), "Passwords")]),
 ]
 nvim_cards = [
  ("Move", [(keys("e","h","t","d"), "← ↓ ↑ →"+D), (keys("w","b"), "Next word / back"),
