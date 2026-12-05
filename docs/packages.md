@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 85 |
+| Fedora packages | 88 |
 | From other repositories (COPR, vendors) | 14 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -51,6 +51,9 @@ Command-line tools.
 | `nnn` | terminal file manager (small, always there) |
 | `Thunar` | Thunar: graphical file manager (tumbler: picture thumbnails) |
 | `tumbler` | Thunar: graphical file manager (tumbler: picture thumbnails) |
+| `thunar-archive-plugin` | Ark: open / make zip, tar, 7z, rar …; Thunar's right-click "Extract here" |
+| `ark` | Ark: open / make zip, tar, 7z, rar …; Thunar's right-click "Extract here" |
+| `vlc` | VLC: plays any video or audio file, DVDs, streams |
 | `mc` | Midnight Commander: two-panel file manager (F-keys; F12 switches panels) |
 | `zathura` | PDF viewer, keyboard driven (e h t d), the default for PDFs |
 | `zathura-pdf-mupdf` | PDF viewer, keyboard driven (e h t d), the default for PDFs |

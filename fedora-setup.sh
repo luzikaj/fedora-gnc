@@ -51,6 +51,8 @@ DNF_PACKAGES=(
     python3-pip
     nnn         # terminal file manager (small, always there)
     Thunar tumbler   # Thunar: graphical file manager (tumbler: picture thumbnails)
+    thunar-archive-plugin ark   # Ark: open / make zip, tar, 7z, rar …; Thunar's right-click "Extract here"
+    vlc                 # VLC: plays any video or audio file, DVDs, streams
     mc          # Midnight Commander: two-panel file manager (F-keys; F12 switches panels)
     zathura zathura-pdf-mupdf   # PDF viewer, keyboard driven (e h t d), the default for PDFs
     udiskie gvfs udisks2   # USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar

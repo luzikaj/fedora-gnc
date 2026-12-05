@@ -140,6 +140,8 @@ fi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable fastfetch chafa ImageMagick
 # Thunar: graphical file manager (tumbler: picture thumbnails)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable Thunar tumbler
+# Ark (archives, also from Thunar's right-click menu) and VLC (video, audio)
+run sudo dnf $DNF_SKIP install -y --skip-unavailable thunar-archive-plugin ark vlc
 # Visual Studio Code from Microsoft's repo
 if ! $DRY && [[ ! -f /etc/yum.repos.d/vscode.repo ]]; then
     sudo curl -fsSL -o /etc/yum.repos.d/vscode.repo https://packages.microsoft.com/yumrepos/vscode/config.repo \

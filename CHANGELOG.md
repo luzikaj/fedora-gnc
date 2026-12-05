@@ -3,6 +3,11 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-05
+- **Ark** (open and make zip, tar, 7z, rar …; Thunar's right-click "Extract
+  here" through thunar-archive-plugin) and **VLC** (video, audio, DVDs,
+  streams) are in the kit.
+- `gnc-shell noctalia --now` gives Noctalia the kit's wallpaper when it has
+  none yet (switching from Dux left a black screen).
 - Fix: Dux could run while Noctalia was the chosen shell (Dux's own systemd
   service came back with a Dux update): Noctalia's keys (launcher, lock)
   did nothing and two clipboard managers fought. The kit now masks that
