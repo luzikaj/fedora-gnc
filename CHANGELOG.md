@@ -3,6 +3,11 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-05
+- Fix: Dux could run while Noctalia was the chosen shell (Dux's own systemd
+  service came back with a Dux update): Noctalia's keys (launcher, lock)
+  did nothing and two clipboard managers fought. The kit now masks that
+  service; niri's `shell.kdl` is the only place a shell starts from, and
+  `gnc-shell … --now` stops the service too.
 - **The system is now called Fedora GNC** (private use only, so not bound by
   the Fedora Remix naming; public places such as this README keep "One-Handed
   Fedora Remix"). New name in /etc/os-release (fastfetch, boot menu for new

@@ -586,6 +586,8 @@ fi
 # The shell (Dux or Noctalia) starts from niri's shell.kdl,
 # not from systemd: drop the old Dux autostart so it never runs twice.
 rm -f /etc/systemd/user/niri.service.wants/dms.service
+# Dux's own service would start Dux whatever shell is chosen: mask it.
+systemctl --global mask dms.service 2>/dev/null || true
 
 # Default wallpaper: set once per user through Dux, on the first niri login.
 mkdir -p /usr/libexec/onehand /etc/systemd/user

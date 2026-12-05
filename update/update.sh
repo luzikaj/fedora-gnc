@@ -319,6 +319,15 @@ ok "desktop shell: $active (switch: gnc-shell dux | gnc-shell noctalia)"
 # autostart, or Dux would start twice.
 run sudo rm -f /etc/systemd/user/niri.service.wants/dms.service
 run rm -f "$HOME/.config/systemd/user/niri.service.wants/dms.service"
+# Dux's own service (dms run --session) can come back with a Dux update and
+# then runs whichever shell you chose: Dux beside, or instead of, Noctalia
+# (two clipboard managers, Noctalia's keys answered by nobody). Mask it for
+# good; niri's shell.kdl is the one place a shell starts from.
+run sudo systemctl --global mask dms.service
+if ! $DRY && [[ $active == noctalia ]] && systemctl --user is-active -q dms.service 2>/dev/null; then
+    systemctl --user stop dms.service 2>/dev/null || true
+    warn "Dux was running beside Noctalia (its own service); stopped. Log out and back in once."
+fi
 old_cfg=""
 [[ -e "$nd/config.kdl" ]] && ! cmp -s "$F/niri/config.kdl" "$nd/config.kdl" && old_cfg="$nd/config.kdl.bak.$STAMP"
 put "$F/niri/config.kdl" "$nd/config.kdl"

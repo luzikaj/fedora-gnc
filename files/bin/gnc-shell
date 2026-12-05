@@ -70,6 +70,7 @@ else
 fi
 
 if $now && [[ -n ${WAYLAND_DISPLAY:-} ]]; then
+    systemctl --user stop dms.service 2>/dev/null   # Dux's own service, if something started it
     pkill -f '^dms run' 2>/dev/null; pkill -x qs 2>/dev/null; pkill -x quickshell 2>/dev/null
     pkill -x noctalia 2>/dev/null
     sleep 1
