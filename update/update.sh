@@ -77,7 +77,7 @@ else
 fi
 
 # ------------------------------------------------------------------ 2. development
-step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, rodeo, yazi, Helix, Geany, virt-manager; Helium, Rune and Mango removed"
+step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, rodeo, termide, yazi, Helix, Geany, virt-manager; Helium, Rune and Mango removed"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable python3 python3-devel python3-pip pipx uv dotnet-sdk-10.0 \
     libXtst libXi libXrender xcb-util-keysyms gtk3 curl jq
 if $DRY; then
@@ -108,6 +108,16 @@ else
 fi
 put "$F/rodeo/config.toml" "$HOME/.config/rodeo/config.toml"
 ok "rodeo: e h t d, F-keys like mc, F1 for every key (docs: rodeo.md)"
+
+# termide: terminal workspace; the kit's Ctrl + F-key panel keys (its config
+# file also holds your own Settings changes, so it's only created once)
+if $DRY; then
+    printf '    [dry-run] download and verify the latest termide .rpm, dnf install it\n'
+else
+    sudo bash "$F/termide/install-termide" || warn "termide didn't install; run files/termide/install-termide with sudo later"
+fi
+[[ -e "$HOME/.config/termide/config.toml" ]] || put "$F/termide/config.toml" "$HOME/.config/termide/config.toml"
+ok "termide: Ctrl + p for every action, Ctrl + F-keys for panels (docs: termide.md)"
 
 # yazi: file manager with the one-handed keys (y in the terminal)
 run sudo dnf $DNF_SKIP copr enable -y lihaohong/yazi

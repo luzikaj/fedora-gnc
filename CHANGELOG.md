@@ -2,6 +2,12 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-05
+- **termide**: editor, two-panel file manager, terminals and git in one
+  terminal window. Installed from its latest release .rpm (checksum-verified);
+  its Alt + letter panel keys are also on Ctrl + F-keys for one hand, and
+  Ctrl + p reaches every action. Keys: docs/termide.md.
+
 ## 2026-12-04
 - **KeePassXC** (passwords, offline) on **Mod + F7**: opens it or brings it to
   the front. Wallpaper, trainer and docs (keepassxc.md) updated.

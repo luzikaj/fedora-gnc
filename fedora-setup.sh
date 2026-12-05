@@ -176,6 +176,7 @@ USER_FILES=(
     "k9s/plugins.yaml|.config/k9s/plugins.yaml"
     "lfk/config.yaml|.config/lfk/config.yaml"
     "rodeo/config.toml|.config/rodeo/config.toml"
+    "termide/config.toml|.config/termide/config.toml"
     "wallpapers/onehanded-remix-2560x1440.png|Pictures/Wallpapers/onehanded-remix-2560x1440.png"
     "wallpapers/onehanded-remix-1920x1080.png|Pictures/Wallpapers/onehanded-remix-1920x1080.png"
     "wallpapers/niri-lazyvim-2560x1440.png|Pictures/Wallpapers/niri-lazyvim-2560x1440.png"
@@ -287,6 +288,11 @@ INSTALL_LFK=true
 # rodeo (two-panel file manager like Midnight Commander, keys set to e h t d +
 # mc's F-keys): latest .rpm from its GitHub releases, checksum-verified.
 INSTALL_RODEO=true
+
+# termide (terminal workspace: editor, two-panel file manager, terminals, git;
+# the kit adds one-handed Ctrl + F-key panel keys): latest .rpm from its
+# GitHub releases, checksum-verified.
+INSTALL_TERMIDE=true
 
 # Install the Fresh editor from its latest GitHub release RPM, checksum-verified
 # (it has no Fedora or COPR package).
@@ -903,6 +909,19 @@ install_rodeo() {
     return $rc
 }
 
+install_termide() {
+    if $DRY_RUN; then run "download and verify the latest termide .rpm, then dnf install it"; return 0; fi
+    local tmp rpm rc=0
+    tmp="$(mktemp -d)"
+    if rpm="$(github_rpm termide/termide "/termide-[0-9][^/]*\.x86_64\.rpm$" per-file "$tmp")"; then
+        dnf_ install -y "$rpm" || rc=1
+    else
+        rc=1
+    fi
+    rm -rf "$tmp"
+    return $rc
+}
+
 setup_claude_code_repo() {
     # Fingerprint published at https://code.claude.com/docs/en/setup
     local expected="31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
@@ -1059,6 +1078,7 @@ main() {
     [[ $LOGIN_SCREEN == noctalia ]] && step "Install the Noctalia login screen" install_login_screen
     $INSTALL_LFK       && step "Install lfk"             install_lfk
     $INSTALL_RODEO     && step "Install rodeo"           install_rodeo
+    $INSTALL_TERMIDE   && step "Install termide"         install_termide
     $INSTALL_JETBRAINS_TOOLBOX && step "Install JetBrains Toolbox" install_jetbrains_toolbox
     step "Remove unwanted packages"      remove_packages
     $ENABLE_FLATHUB    && step "Set up Flathub/Flatpaks" setup_flathub

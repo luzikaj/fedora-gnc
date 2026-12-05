@@ -28,6 +28,7 @@ CI checks this page is current.
 | [`install-jetbrains-toolbox`](#install-jetbrains-toolbox) | install / update JetBrains Toolbox (checksum-verified) |  | yes (run with sudo) |  |
 | [`install-lfk`](#install-lfk) | install / update lfk (checksum-verified) |  | yes (run with sudo) |  |
 | [`install-rodeo`](#install-rodeo) | install or upgrade rodeo (two-panel file manager, Midnight |  | no |  |
+| [`install-termide`](#install-termide) | install or upgrade termide (terminal workspace: editor, |  | no |  |
 
 ## gnc-bootscreen
 
@@ -441,4 +442,14 @@ Installed as `/usr/local/bin/install-rodeo`.
 install-rodeo: install or upgrade rodeo (two-panel file manager, Midnight
 Commander style with Vim keys) from its latest GitHub release .rpm, verified
 against the release's .sha256. Run with sudo.
+```
+
+## install-termide
+
+Installed as `/usr/local/bin/install-termide`.
+
+```
+install-termide: install or upgrade termide (terminal workspace: editor,
+two-panel file manager, terminal, git) from its latest GitHub release .rpm,
+verified against the release's .sha256. Run with sudo.
 ```

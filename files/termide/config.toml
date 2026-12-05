@@ -1,0 +1,23 @@
+# termide: the kit's extra keys for one hand. termide's own shortcuts for
+# panels use Alt + a letter (the left Alt, far left); these add the same
+# actions on Ctrl + an F-key. Right Ctrl is sticky: tap it, then the key.
+# Already one-handed in termide: F1 help, F9 menu, F10 close panel, F11 stack,
+# Ctrl + p command palette (every action), Ctrl + g open a path, and in the
+# file manager F2 … F8 like Midnight Commander. Keys: docs/termide.md.
+# termide also writes your Settings changes into this file; the kit only
+# creates it when it isn't there.
+
+[general.keybindings]
+new_file_manager = ["Alt+F", "Ctrl+F1"]
+new_terminal = ["Alt+T", "Ctrl+F2"]
+new_editor = ["Alt+E", "Ctrl+F3"]
+open_git_status = ["Alt+G", "Ctrl+F4"]
+prev_panel = ["Alt+Up", "Ctrl+F5"]
+next_panel = ["Alt+Down", "Ctrl+F6"]
+open_agent = ["Alt+A", "Ctrl+F7"]
+open_projects = ["Alt+\\", "Ctrl+F9"]
+quit = ["Alt+Q", "Ctrl+F10"]
+toggle_fullscreen_panel = ["Alt+F11", "Ctrl+F11"]
+open_preferences = ["Alt+P", "Ctrl+F12"]
+prev_group = ["Alt+Left", "Ctrl+PageUp"]
+next_group = ["Alt+Right", "Ctrl+PageDown"]
