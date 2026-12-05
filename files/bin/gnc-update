@@ -77,7 +77,7 @@ failed=0
 
 # ------------------------------------------------------------ kit
 if [[ "$what" == all || "$what" == kit ]]; then
-    info "Kit: One-Handed Fedora Remix (configs, keys, gnc-* commands)"
+    info "Kit: Fedora GNC (configs, keys, gnc-* commands)"
     if ! repo="$(find_repo)"; then
         info "No clone of the kit yet: cloning it to ~/git/fedora-gnc"
         mkdir -p "$HOME/git" && git clone -q "$URL" "$HOME/git/fedora-gnc" \

@@ -1,5 +1,5 @@
 [Unit]
-Description=One-Handed Fedora Remix: right-handed Dvorak on the console and login screen (once, after installing)
+Description=Fedora GNC: right-handed Dvorak on the console and login screen (once, after installing)
 # The installer writes its own keyboard choice to the new system; this puts
 # right-handed Dvorak back before the login screen (greetd / tuigreet) starts.
 ConditionPathExists=!/var/lib/onehand/keyboard-set

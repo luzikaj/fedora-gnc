@@ -228,7 +228,7 @@
  - Trener klawiszy w przeglądarce, Week 4 "The editor":  gnc-learn trainer
    (dwa przejścia, jak w drillu).
  - Wszystkie ćwiczenia w jednym menu:  gnc-learn
- - Pełna lista klawiszy: ~/Documents/OneHanded-Fedora-Remix-docs/lazyvim.md.
+ - Pełna lista klawiszy: ~/Documents/Fedora-GNC-docs/lazyvim.md.
    Te same klawisze masz w Helix i Zed.
  - Codziennie: edytuj jeden prawdziwy plik tylko klawiaturą.
  - Wracaj do lekcji 5 i 6, aż kh / cl / kj, wejdą w palce.

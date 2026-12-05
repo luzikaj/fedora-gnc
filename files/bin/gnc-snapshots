@@ -57,7 +57,7 @@ setup() {
             TIMELINE_LIMIT_MONTHLY=0 TIMELINE_LIMIT_YEARLY=0 ALLOW_GROUPS=wheel SYNC_ACL=yes 2>/dev/null || true
     fi
     systemctl enable --now snapper-timeline.timer snapper-cleanup.timer 2>/dev/null || true
-    snapper -c root create -c number -d "One-Handed Fedora Remix: snapshots set up" >/dev/null || true
+    snapper -c root create -c number -d "Fedora GNC: snapshots set up" >/dev/null || true
     mkdir -p "$(dirname "$mark")" && touch "$mark"
     echo "Snapshots are on: system before/after every dnf change, home hourly."
 }

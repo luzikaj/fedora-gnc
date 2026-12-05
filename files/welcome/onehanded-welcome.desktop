@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Welcome to One-Handed Fedora Remix
+Name=Welcome to Fedora GNC
 GenericName=Welcome
 Comment=Install, first steps and the one-handed keys
 Exec=/usr/local/bin/gnc-welcome --launch

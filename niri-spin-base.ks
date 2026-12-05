@@ -99,7 +99,7 @@ done
 cat > /usr/share/applications/onehanded-install.desktop <<'DESKTOP_EOF'
 [Desktop Entry]
 Type=Application
-Name=Install One-Handed Fedora Remix
+Name=Install Fedora GNC
 Comment=Install this system on the computer's disk
 Exec=/usr/local/bin/gnc-welcome --launch install
 Icon=onehanded-remix-logo

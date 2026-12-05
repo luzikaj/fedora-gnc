@@ -107,7 +107,7 @@ case "${1:-}" in
         check || exit 0
         mkdir -p "$(dirname "$state")"; date +%F > "$state"
         if (( NEW > 0 )); then
-            notify-send -a "One-Handed Fedora Remix" -i system-software-update \
+            notify-send -a "Fedora GNC" -i system-software-update \
                 "Kit update available: $NEW change(s)" \
                 "$(head -3 <<<"$LOG")
 Update: gnc-update   (details: gnc-version)" 2>/dev/null || true
@@ -124,7 +124,7 @@ case "$SOURCE" in
     iso) src="installed from the ISO" ;; setup) src="set up with fedora-setup.sh" ;;
     update) src="updated with the update package" ;; *) src="" ;;
 esac
-echo "${B}One-Handed Fedora Remix${R} ${VERSION:-(version unknown)}"
+echo "${B}Fedora GNC${R} ${VERSION:-(version unknown)}"
 [[ -n "$src$INSTALLED" ]] && echo "${D}  ${src}${INSTALLED:+ on $INSTALLED}${R}"
 if check; then
     if (( NEW == 0 )); then

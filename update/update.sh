@@ -64,7 +64,7 @@ DNF_SKIP="--setopt=skip_if_unavailable=True"
 NEW_VERSION="$(sed -n 's/^VERSION=//p' "$HERE/VERSION" 2>/dev/null || true)"
 OLD_VERSION="$(sed -n 's/^VERSION=//p' /etc/onehand/version 2>/dev/null || true)"
 echo
-echo "    One-Handed Fedora Remix kit: ${OLD_VERSION:-(no version recorded)} -> ${NEW_VERSION:-unknown}"
+echo "    Fedora GNC kit: ${OLD_VERSION:-(no version recorded)} -> ${NEW_VERSION:-unknown}"
 
 step "1/10  Packages: fish, zoxide, ydotool, Speech Note"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable fish zoxide fzf ydotool jq kbd-legacy foot swayidle
@@ -346,8 +346,14 @@ put "$F/fish/onehand.fish" "$HOME/.config/fish/conf.d/onehand.fish"
 put "$F/foot/foot.ini" "$HOME/.config/foot/foot.ini"
 ok "new Ghostty windows start fish (your login shell stays as it is)"
 ok "Mod + Enter opens foot instead if Ghostty can't start"
-for f in "$F"/docs/*.md; do put "$f" "$HOME/Documents/OneHanded-Fedora-Remix-docs/$(basename "$f")"; done
-ok "shortcut guides: ~/Documents/OneHanded-Fedora-Remix-docs/; tutorials: gnc-learn (launcher: One-Handed Learning)"
+# The guides' folder was ~/Documents/OneHanded-Fedora-Remix-docs before the
+# Fedora GNC name: move it once, so there's only one.
+old_docs="$HOME/Documents/OneHanded-Fedora-Remix-docs"
+if ! $DRY && [[ -d "$old_docs" && ! -e "$HOME/Documents/Fedora-GNC-docs" ]]; then
+    mv "$old_docs" "$HOME/Documents/Fedora-GNC-docs"
+fi
+for f in "$F"/docs/*.md; do put "$f" "$HOME/Documents/Fedora-GNC-docs/$(basename "$f")"; done
+ok "shortcut guides: ~/Documents/Fedora-GNC-docs/; tutorials: gnc-learn (launcher: One-Handed Learning)"
 
 # ------------------------------------------------------------------ 5. dictation
 step "6/10  Dictation: ydotoold virtual keyboard for Speech Note"
@@ -382,7 +388,7 @@ run sudo rm -f /etc/brave/policies/managed/onehand-vimium-c.json /etc/opt/chrome
 ok "the browsers no longer install Vimium C; remove a copy already there: puzzle icon -> Vimium C -> Remove"
 
 # ------------------------------------------------------------------ 7. name and logo
-step "8/10  One-Handed Fedora Remix name and logo"
+step "8/10  Fedora GNC name and logo"
 put "$F/branding/onehanded-remix-logo.svg" /usr/share/icons/hicolor/scalable/apps/onehanded-remix-logo.svg sudo
 put "$F/branding/onehanded-remix-logo-256.png" /usr/share/icons/hicolor/256x256/apps/onehanded-remix-logo.png sudo
 put "$F/branding/onehanded-remix-logo-256.png" /usr/share/pixmaps/onehanded-remix-logo.png sudo
@@ -391,7 +397,7 @@ run sudo bash "$F/branding/apply-branding.sh"
 $DRY || ok "$(. /etc/os-release && echo "$PRETTY_NAME")"
 
 # ------------------------------------------------------------------ 8. wallpaper
-step "9/10  One-Handed Fedora Remix wallpaper"
+step "9/10  Fedora GNC wallpaper"
 walls="$HOME/Pictures/Wallpapers"
 for f in "$F"/wallpapers/*.png; do put "$f" "$walls/$(basename "$f")"; done
 put "$F/wallpapers/onehanded-remix-2560x1440.png" /usr/share/backgrounds/onehand/default.png sudo

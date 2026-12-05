@@ -64,7 +64,7 @@ for d in data["decks"]:
   <div class="groups">{''.join(groups)}</div>
   <section class="drill"><h2>Daily drill <span>about 10 minutes · tick a box each day</span></h2>
     <table><tr><th></th>{days}</tr>{drill}</table></section>
-  <footer><b>One-Handed Fedora Remix</b> · Mod = hold Right Alt · small grey letter = QWERTY keycap · ⇧ = Shift (tap Right Shift) ·
+  <footer><b>Fedora GNC</b> · Mod = hold Right Alt · small grey letter = QWERTY keycap · ⇧ = Shift (tap Right Shift) ·
     one new shortcut a day until it sticks · forgot one? Mod + Insert</footer>
 </div>""")
 

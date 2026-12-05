@@ -6,7 +6,7 @@
 #   tools/make-update-package.sh [PRODUCT_NAME]     default: "One-Handed Fedora Remix"
 set -euo pipefail
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
-PRODUCT="${1:-One-Handed Fedora Remix}"
+PRODUCT="${1:-Fedora GNC}"
 NAME=onehand-update
 OUT="$ROOT/dist"
 STAGE="$(mktemp -d)"

@@ -24,8 +24,8 @@ BASE_KS="${HERE}/niri-spin-base.ks"
 BRANDING_KS="${HERE}/branding.ks"
 
 RELEASE="${RELEASE:-$(rpm -E %fedora 2>/dev/null || echo unknown)}"
-NAME="${NAME:-OneHanded-Fedora-Remix}"          # ISO file name and disc label (no spaces)
-PRODUCT="${PRODUCT:-One-Handed Fedora Remix}"
+NAME="${NAME:-Fedora-GNC}"          # ISO file name and disc label (no spaces)
+PRODUCT="${PRODUCT:-Fedora GNC}"
 VARIANT="${VARIANT:-One-Handed}"     # os-release VARIANT   # name shown in the system, installer and boot menu
 ARCH=x86_64
 # The kickstart can't hold paths with spaces (e.g. a download folder named
@@ -317,7 +317,7 @@ make_payload() {
     # The guides, in every new user's Documents (same place gnc-update uses)
     local d
     for d in "${HERE}"/docs/*.md "${HERE}/DIFFERENCES.md"; do
-        install -D -m 644 "$d" "$stage/skel/Documents/OneHanded-Fedora-Remix-docs/$(basename "$d")"
+        install -D -m 644 "$d" "$stage/skel/Documents/Fedora-GNC-docs/$(basename "$d")"
     done
     for entry in "${SYSTEM_FILES[@]}"; do
         IFS='|' read -r f dest <<<"$entry"

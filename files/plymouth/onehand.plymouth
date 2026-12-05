@@ -3,7 +3,7 @@
 # Uses Fedora's "two-step" engine and the spinner theme's pictures (copied here
 # by gnc-bootscreen). Pick it / Fedora's: gnc-bootscreen onehand | fedora
 [Plymouth Theme]
-Name=One-Handed Fedora Remix
+Name=Fedora GNC
 Description=The kit's logo and name on dark blue, with Fedora's spinner
 ModuleName=two-step
 

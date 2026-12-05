@@ -3,6 +3,14 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-05
+- **The system is now called Fedora GNC** (private use only, so not bound by
+  the Fedora Remix naming; public places such as this README keep "One-Handed
+  Fedora Remix"). New name in /etc/os-release (fastfetch, boot menu for new
+  kernels), the installer, the ISO file (`Fedora-GNC-45-….iso`), the boot
+  screen and wordmark ("One-Handed / Fedora GNC"), the wallpaper heading,
+  `gnc-version`, `gnc-update`, the Welcome window and the trainer sheets. The
+  guides' folder is now `~/Documents/Fedora-GNC-docs` (the update moves the old
+  one).
 - README: a highlighted notice at the top that the remix and its ISO are for
   private, personal use only and must not be distributed.
 - **termide**: editor, two-panel file manager, terminals and git in one

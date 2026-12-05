@@ -509,7 +509,7 @@ install_user_files() {
     # opens the folder, gnc-update keeps it current.
     local d
     for d in "${KIT_DIR}"/docs/*.md "${KIT_DIR}/DIFFERENCES.md"; do
-        [[ -f "$d" ]] && place_file "$d" "${HOME}/Documents/OneHanded-Fedora-Remix-docs/$(basename "$d")"
+        [[ -f "$d" ]] && place_file "$d" "${HOME}/Documents/Fedora-GNC-docs/$(basename "$d")"
     done
     if $DRY_RUN; then run "create the active shell files (${DEFAULT_SHELL}), Dux's include files and ~/Pictures/Screenshots"; return 0; fi
     user_setup_commands "$HOME" | bash -s
@@ -632,7 +632,7 @@ ONEHAND_VERSION
 chmod 644 /etc/onehand/version
 cat > /etc/systemd/user/onehand-welcome.service <<'UNIT'
 [Unit]
-Description=One-Handed Fedora Remix welcome window (live USB and first logins)
+Description=Fedora GNC welcome window (live USB and first logins)
 After=dms.service
 ConditionPathExists=!%h/.local/state/onehand/welcome-done
 
