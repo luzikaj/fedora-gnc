@@ -1,5 +1,14 @@
 # One-Handed Fedora Remix
 
+> [!CAUTION]
+> **Private, personal use only. Not for distribution.**
+> This remix is built for one person's own machines. The ISO it builds
+> contains proprietary software (Chrome, Claude Code, Obsidian, VS Code and
+> others) that may not be redistributed, so **don't share, publish or hand on
+> a built ISO**. Built ISOs live only in a private repository, never here.
+> The scripts and configs in this repository are open source (see
+> [License](#license)); the ISO is not.
+
 **A Fedora desktop built to be used with one hand: the right one.**
 It's stock Fedora underneath, with the niri tiling desktop, a right-handed
 Dvorak keyboard with Polish letters, and every tool set up around the same few
@@ -149,8 +158,9 @@ packaged for Fedora.
   repository for that).
 
 **The ISO is for personal use.** The repository is open (see [License](#license)),
-but the ISO it builds includes proprietary apps (Chrome, Claude Code, Obsidian),
-so built ISOs aren't for redistribution.
+but the ISO it builds includes proprietary apps (Chrome, Claude Code, Obsidian,
+VS Code), so **built ISOs are for private use only and must not be
+redistributed** (see the notice at the top).
 See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedora,
 [docs/packages.md](docs/packages.md) for every package it adds or removes, and
 [docs/commands.md](docs/commands.md) for every `gnc-*` command.
@@ -330,8 +340,9 @@ Habits that keep it easy:
   in `docs/` and `tools/wallpaper/make_wallpaper.py`.
 - **GitHub checks** (`.github/workflows/check.yml`) run on every push: scripts
   parse, JSON and niri files are well-formed, the update package builds.
-- **Keep the repository private.** It contains your configs, and the ISO
-  includes proprietary apps that can't be shared publicly.
+- **Keep built ISOs private.** They include proprietary apps that can't be
+  shared publicly: they belong in a private repository (here `onehand-iso`),
+  never in this public one or anywhere public.
 
 ## License
 

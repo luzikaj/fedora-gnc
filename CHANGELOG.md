@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-05
+- README: a highlighted notice at the top that the remix and its ISO are for
+  private, personal use only and must not be distributed.
 - **termide**: editor, two-panel file manager, terminals and git in one
   terminal window. Installed from its latest release .rpm (checksum-verified);
   its Alt + letter panel keys are also on Ctrl + F-keys for one hand, and
