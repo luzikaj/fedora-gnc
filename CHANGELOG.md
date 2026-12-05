@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-05
+- **`gnc-unpack FILE…`**: unpacks any archive (zip, tar.gz / .xz / .zst, 7z,
+  rar, iso, deb, rpm …) into a folder next to it, without a folder inside a
+  folder and without overwriting anything; `-l` lists, `-d DIR` picks the
+  place; a lone `.gz` / `.xz` / `.zst` file is decompressed beside itself.
 - **Ark** (open and make zip, tar, 7z, rar …; Thunar's right-click "Extract
   here" through thunar-archive-plugin) and **VLC** (video, audio, DVDs,
   streams) are in the kit.

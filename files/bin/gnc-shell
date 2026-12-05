@@ -80,11 +80,14 @@ if $now && [[ -n ${WAYLAND_DISPLAY:-} ]]; then
                   # Noctalia keeps its own wallpaper choice: give it the kit's
                   # one if none is set yet (else the screen stays black).
                   wp="$HOME/Pictures/Wallpapers/onehanded-remix-2560x1440.png"
-                  if [[ -r $wp ]]; then
+                  # Once only (a marker remembers it), so your own choice stays.
+                  mark="$HOME/.config/noctalia/.gnc-wallpaper-set"
+                  if [[ -r $wp && ! -e $mark ]]; then
                       for _ in 1 2 3 4 5 6; do
                           sleep 1
-                          noctalia msg wallpaper-get 2>/dev/null | grep -q . && break
-                          noctalia msg wallpaper-set "$wp" >/dev/null 2>&1 && break
+                          if noctalia msg wallpaper-set "$wp" >/dev/null 2>&1; then
+                              mkdir -p "${mark%/*}" && : > "$mark"; break
+                          fi
                       done
                   fi ;;
     esac

@@ -141,7 +141,7 @@ run sudo dnf $DNF_SKIP install -y --skip-unavailable fastfetch chafa ImageMagick
 # Thunar: graphical file manager (tumbler: picture thumbnails)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable Thunar tumbler
 # Ark (archives, also from Thunar's right-click menu) and VLC (video, audio)
-run sudo dnf $DNF_SKIP install -y --skip-unavailable thunar-archive-plugin ark vlc
+run sudo dnf $DNF_SKIP install -y --skip-unavailable thunar-archive-plugin ark vlc bsdtar 7zip
 # Visual Studio Code from Microsoft's repo
 if ! $DRY && [[ ! -f /etc/yum.repos.d/vscode.repo ]]; then
     sudo curl -fsSL -o /etc/yum.repos.d/vscode.repo https://packages.microsoft.com/yumrepos/vscode/config.repo \
@@ -270,6 +270,7 @@ for f in trainer.html cheat-sheets.pdf niri-tutorial.pdf nvim-tutor.txt; do
 done
 put "$F/bin/gnc-breaks" /usr/local/bin/gnc-breaks sudo 755
 put "$F/bin/gnc-lock" /usr/local/bin/gnc-lock sudo 755
+put "$F/bin/gnc-unpack" /usr/local/bin/gnc-unpack sudo 755
 put "$F/bin/gnc-shell" /usr/local/bin/gnc-shell sudo 755
 # Login screen: Noctalia greeter (text login if it can't start). Only switched
 # when greetd is the login manager here; GDM / SDDM are left alone.

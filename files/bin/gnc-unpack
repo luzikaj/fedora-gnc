@@ -1,0 +1,120 @@
+#!/bin/bash
+# gnc-unpack: unpack any archive into a folder next to it, one command for all
+# kinds (zip, tar.gz / .xz / .bz2 / .zst, 7z, rar, iso, deb, rpm, cab, …).
+#
+#   gnc-unpack FILE…          each one into its own folder beside it (named
+#                             after the file); an archive holding just one
+#                             folder isn't nested twice
+#   gnc-unpack -d DIR FILE…   into DIR instead
+#   gnc-unpack -l FILE…       only list what's inside
+#
+# A single compressed file (notes.txt.gz, image.xz, data.zst) is decompressed
+# next to itself. Nothing is overwritten: an existing folder gets " (2)" etc.
+# Password-protected archives ask for the password.
+
+set -uo pipefail
+B=$'\e[1m'; G=$'\e[32m'; R=$'\e[31m'; O=$'\e[0m'
+say()  { printf '%s\n' "$*"; }
+fail() { printf '%s✗%s %s\n' "$R" "$O" "$*" >&2; }
+
+usage() { sed -n '2,13s/^# \{0,1\}//p' "$0"; }
+
+list=false; dest=""
+while getopts ":ld:h" o; do
+    case $o in
+        l) list=true ;;
+        d) dest="$OPTARG" ;;
+        h) usage; exit 0 ;;
+        *) usage >&2; exit 2 ;;
+    esac
+done
+shift $((OPTIND - 1))
+[[ $# -gt 0 ]] || { usage >&2; exit 2; }
+
+have() { command -v "$1" >/dev/null; }
+SEVENZ="$(command -v 7z || command -v 7zz || command -v 7za || true)"
+lower() { printf '%s' "${1,,}"; }
+
+# Name of the folder: the file name without its archive endings.
+stem() {
+    local n; n="$(basename "$1")"
+    n="$(sed -E 's/\.(tar\.(gz|bz2|xz|zst|lz|lzma|lz4|z)|tgz|tbz2?|txz|tzst)$//I; s/\.[[:alnum:]]{1,5}$//' <<<"$n")"
+    printf '%s' "${n:-unpacked}"
+}
+
+free_name() {   # path that doesn't exist yet: X, X (2), X (3) …
+    local p="$1" i=2
+    while [[ -e $p ]]; do p="$1 ($i)"; i=$((i + 1)); done
+    printf '%s' "$p"
+}
+
+# A single compressed stream (not a tar): decompress beside the file.
+single_stream() {
+    local f="$1" l; l="$(lower "$f")"
+    [[ $l == *.tar.* ]] && return 1
+    case $l in
+        *.gz|*.z)  echo gzip ;;  *.bz2) echo bzip2 ;;  *.xz) echo xz ;;
+        *.zst)     echo zstd ;;  *.lz4) echo lz4 ;;    *.lzma) echo lzma ;;
+        *) return 1 ;;
+    esac
+}
+
+list_one() {
+    local f="$1"
+    if have bsdtar && bsdtar -tf "$f" 2>/dev/null; then return 0; fi
+    if [[ -n $SEVENZ ]] && "$SEVENZ" l -ba "$f" 2>/dev/null; then return 0; fi
+    case "$(lower "$f")" in
+        *.zip) unzip -l "$f" ;;
+        *.tar*|*.tgz|*.tbz*|*.txz|*.tzst) tar -tf "$f" ;;
+        *) fail "can't read $f"; return 1 ;;
+    esac
+}
+
+extract_into() {   # $1 archive, $2 empty folder
+    local f="$1" d="$2"
+    if have bsdtar && bsdtar -xf "$f" -C "$d" 2>/dev/null; then return 0; fi
+    # 7-Zip covers rar, 7z and anything bsdtar refused (and asks for passwords)
+    if [[ -n $SEVENZ ]] && "$SEVENZ" x -y -o"$d" "$f" >/dev/null; then return 0; fi
+    case "$(lower "$f")" in
+        *.zip|*.jar|*.apk) have unzip && unzip -q "$f" -d "$d" && return 0 ;;
+        *.tar*|*.tgz|*.tbz*|*.txz|*.tzst) tar -xf "$f" -C "$d" && return 0 ;;
+    esac
+    return 1
+}
+
+rc=0
+for f in "$@"; do
+    if [[ ! -f $f ]]; then fail "no such file: $f"; rc=1; continue; fi
+    if $list; then
+        say "${B}${f}${O}"; list_one "$f" || rc=1; continue
+    fi
+    base_dir="${dest:-$(dirname "$f")}"
+    mkdir -p "$base_dir" || { fail "can't create $base_dir"; rc=1; continue; }
+
+    if tool="$(single_stream "$f")"; then
+        have "$tool" || { fail "$tool isn't installed (sudo dnf install $tool)"; rc=1; continue; }
+        out="$(free_name "$base_dir/$(basename "${f%.*}")")"
+        if "$tool" -dc -- "$f" > "$out"; then
+            say "${G}✓${O} $f → $out"
+        else
+            rm -f "$out"; fail "couldn't decompress $f"; rc=1
+        fi
+        continue
+    fi
+
+    tmp="$(mktemp -d "$base_dir/.gnc-unpack.XXXXXX")" || { fail "can't write in $base_dir"; rc=1; continue; }
+    if ! extract_into "$f" "$tmp"; then
+        rm -rf "$tmp"; fail "couldn't unpack $f (not an archive, damaged, or a wrong password)"; rc=1; continue
+    fi
+    shopt -s dotglob nullglob; items=("$tmp"/*); shopt -u dotglob nullglob
+    if (( ${#items[@]} == 1 )) && [[ -d ${items[0]} ]]; then
+        # The archive holds one folder: use it as is, no folder in a folder.
+        out="$(free_name "$base_dir/$(basename "${items[0]}")")"
+        mv "${items[0]}" "$out" && rmdir "$tmp"
+    else
+        out="$(free_name "$base_dir/$(stem "$f")")"
+        mv "$tmp" "$out"
+    fi
+    say "${G}✓${O} $f → $out/"
+done
+exit $rc

@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 88 |
+| Fedora packages | 90 |
 | From other repositories (COPR, vendors) | 14 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -51,6 +51,8 @@ Command-line tools.
 | `nnn` | terminal file manager (small, always there) |
 | `Thunar` | Thunar: graphical file manager (tumbler: picture thumbnails) |
 | `tumbler` | Thunar: graphical file manager (tumbler: picture thumbnails) |
+| `bsdtar` | gnc-unpack: any archive (zip, tar.*, 7z, rar, iso, deb, rpm …) |
+| `7zip` | gnc-unpack: any archive (zip, tar.*, 7z, rar, iso, deb, rpm …) |
 | `thunar-archive-plugin` | Ark: open / make zip, tar, 7z, rar …; Thunar's right-click "Extract here" |
 | `ark` | Ark: open / make zip, tar, 7z, rar …; Thunar's right-click "Extract here" |
 | `vlc` | VLC: plays any video or audio file, DVDs, streams |

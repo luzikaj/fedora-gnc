@@ -21,6 +21,7 @@ CI checks this page is current.
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
 | [`gnc-terminal`](#gnc-terminal) | Ghostty, or foot when Ghostty can't start (VMs) | Mod + Enter | no |  |
+| [`gnc-unpack`](#gnc-unpack) | unpack any archive into a folder next to it, one command for all |  | no |  |
 | [`gnc-update`](#gnc-update) | update everything: the kit, then the system (dnf, Flatpaks); says when to reboot |  | asks for sudo itself; run it as you |  |
 | [`gnc-version`](#gnc-version) | installed kit version; is a newer one available? |  | no | `--notify` once a day after login |
 | [`gnc-welcome`](#gnc-welcome) | the Welcome window: install, first steps, keys, updates |  | no | on the live USB and at the first login |
@@ -325,6 +326,25 @@ Ghostty needs working 3D graphics; in virtual machines without them it closes
 straight away. Then foot (drawn without the GPU) opens instead, and is used
 directly for the rest of this login.
   gnc-terminal [ARGS…]   extra arguments go to the terminal
+```
+
+## gnc-unpack
+
+Installed as `/usr/local/bin/gnc-unpack`.
+
+```
+gnc-unpack: unpack any archive into a folder next to it, one command for all
+kinds (zip, tar.gz / .xz / .bz2 / .zst, 7z, rar, iso, deb, rpm, cab, …).
+
+  gnc-unpack FILE…          each one into its own folder beside it (named
+                            after the file); an archive holding just one
+                            folder isn't nested twice
+  gnc-unpack -d DIR FILE…   into DIR instead
+  gnc-unpack -l FILE…       only list what's inside
+
+A single compressed file (notes.txt.gz, image.xz, data.zst) is decompressed
+next to itself. Nothing is overwritten: an existing folder gets " (2)" etc.
+Password-protected archives ask for the password.
 ```
 
 ## gnc-update

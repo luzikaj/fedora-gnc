@@ -51,6 +51,7 @@ DNF_PACKAGES=(
     python3-pip
     nnn         # terminal file manager (small, always there)
     Thunar tumbler   # Thunar: graphical file manager (tumbler: picture thumbnails)
+    bsdtar 7zip         # gnc-unpack: any archive (zip, tar.*, 7z, rar, iso, deb, rpm …)
     thunar-archive-plugin ark   # Ark: open / make zip, tar, 7z, rar …; Thunar's right-click "Extract here"
     vlc                 # VLC: plays any video or audio file, DVDs, streams
     mc          # Midnight Commander: two-panel file manager (F-keys; F12 switches panels)
@@ -230,6 +231,7 @@ SYSTEM_FILES=(
     "learn/nvim-tutor.txt|/usr/local/share/onehand/learn/nvim-tutor.txt"
     "bin/gnc-breaks|/usr/local/bin/gnc-breaks"
     "bin/gnc-lock|/usr/local/bin/gnc-lock"
+    "bin/gnc-unpack|/usr/local/bin/gnc-unpack"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
     "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"
     "snapshots/onehand-snapshots.actions|/etc/dnf/libdnf5-plugins/actions.d/onehand-snapshots.actions"
