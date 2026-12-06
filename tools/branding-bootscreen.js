@@ -1,6 +1,6 @@
 // Renders files/plymouth/watermark.png (the boot screen's logo + name) from
-// files/branding/onehanded-remix-wordmark.svg, with the release after the name
-// ("Fedora GNC 45"). Run after changing the wordmark or moving to a new release:
+// files/branding/onehanded-remix-wordmark.svg, with the release after "Fedora"
+// ("Fedora 45 GNC"). Run after changing the wordmark or moving to a new release:
 //   node tools/branding-bootscreen.js [RELEASE]     (default 45; needs Playwright)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -9,9 +9,10 @@ const release = process.argv[2] || '45';
 const SCALE = 0.75;   // SVG units -> picture pixels (225 px high)
 (async () => {
   let svg = fs.readFileSync(path.join(root, 'files/branding/onehanded-remix-wordmark.svg'), 'utf8');
-  // The release number after "GNC", in the light colour of the top line.
-  svg = svg.replace('<tspan fill="#7ee08a">GNC</tspan>',
-                    `<tspan fill="#7ee08a">GNC</tspan><tspan fill="#c9d6e8"> ${release}</tspan>`);
+  // The release right after "Fedora", in its colour: "Fedora 45" is the base,
+  // "GNC" (green) the kit on top of it.
+  svg = svg.replace('<tspan fill="url(#txt)">Fedora </tspan>',
+                    `<tspan fill="url(#txt)">Fedora ${release} </tspan>`);
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 2000, height: 400 }, deviceScaleFactor: 1 });
   await p.setContent(`<html><body style="margin:0;background:transparent">${svg}</body></html>`);
