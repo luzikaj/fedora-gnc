@@ -385,7 +385,8 @@ The kit comes from your clone of luzikaj/fedora-gnc: the one the last
 update ran from (REPO in /etc/onehand/version), or GNC_REPO=~/path, or
 ~/git/fedora-gnc. No clone yet: it clones it to ~/git/fedora-gnc.
 Every dnf run takes a snapshot first (gnc-snapshots list / undo).
-At the end it says whether to reboot (new kernel, Mesa, niri, Dux Shell).
+At the end it says whether to reboot (new kernel, Mesa, niri, Dux Shell),
+then a big DONE (or CHECK, if something failed): nothing runs after that.
 ```
 
 ## gnc-version

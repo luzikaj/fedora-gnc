@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-06
+- `gnc-update` ends with a big **DONE** in green (or **CHECK** in yellow when
+  a step failed) and the time, so it's clear the update has finished.
 - Fix: `gnc-speech` said "Speech Note didn't start" while it was running, and
   `gnc-keyboard-check` could miss an installed console keymap: both piped a
   long list into `grep -q`, which with `pipefail` counts as a failure.
