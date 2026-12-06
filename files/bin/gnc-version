@@ -17,6 +17,7 @@
 #   1. your clone of the repo (REPO in /etc/onehand/version, written when you
 #      update from a clone, or ONEHAND_REPO=~/path/to/fedora-gnc): git fetch
 #   2. the GitHub CLI, if you're logged in (gh auth login): the repo's main branch
+#   3. GitHub's public API with curl (no login; the repo is public)
 
 set -uo pipefail
 VFILE="${ONEHAND_VERSION_FILE:-/etc/onehand/version}"
@@ -92,7 +93,22 @@ check() {
         WHY="GitHub didn't answer (offline?)"
         return 1
     fi
-    WHY="no clone of the repo found and the GitHub CLI isn't logged in (gh auth login)"
+    # 3. GitHub's public API, no login needed (60 checks an hour per address)
+    if command -v curl >/dev/null && command -v jq >/dev/null; then
+        local json
+        if json="$(curl -fsSL --max-time 15 -H 'Accept: application/vnd.github+json' \
+                "https://api.github.com/repos/$SLUG/compare/$COMMIT...$BRANCH" 2>/dev/null)"; then
+            NEW="$(jq -r '.ahead_by' <<<"$json")"
+            LATEST="$(jq -r '.commits[-1].sha // ""' <<<"$json" | cut -c1-7)"
+            LOG="$(jq -r '[.commits[] | "\(.commit.committer.date[0:10])  \(.commit.message | split("\n")[0])"] | reverse | .[0:15] | join("\n")' <<<"$json")"
+            HOW="GitHub ($SLUG)"
+            [[ -z "$LATEST" ]] && LATEST="${COMMIT:0:7}"
+            [[ $NEW =~ ^[0-9]+$ ]] && return 0
+        fi
+        WHY="GitHub didn't answer (offline, or too many checks this hour)"
+        return 1
+    fi
+    WHY="no clone of the repo, no GitHub CLI login, and no curl"
     return 1
 }
 
@@ -124,7 +140,11 @@ case "$SOURCE" in
     iso) src="installed from the ISO" ;; setup) src="set up with fedora-setup.sh" ;;
     update) src="updated with the update package" ;; *) src="" ;;
 esac
-echo "${B}Fedora GNC${R} ${VERSION:-(version unknown)}"
+# The release under the kit (Fedora / Ultramarine 45 …), from /etc/os-release.
+base="$( . /etc/os-release 2>/dev/null
+         n="${NAME:-}"; [[ $n == *GNC* || $n == *[Rr]emix* ]] && n="Fedora"
+         [[ -n ${VERSION_ID:-} ]] && echo "$n $VERSION_ID" )"
+echo "${B}Fedora GNC${R} ${VERSION:-(version unknown)}${base:+  ${D}on ${base}${R}}"
 [[ -n "$src$INSTALLED" ]] && echo "${D}  ${src}${INSTALLED:+ on $INSTALLED}${R}"
 if check; then
     if (( NEW == 0 )); then
@@ -138,5 +158,5 @@ if check; then
     fi
 else
     echo "${D}  Can't check for a newer kit: $WHY.${R}"
-    exit 2
 fi
+exit 0

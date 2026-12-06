@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-06
+- `gnc-version` checks for a newer kit through GitHub's public API too (no
+  clone or `gh auth login` needed), shows the release underneath ("on
+  Ultramarine 45"), and no longer ends in an error when it can't check.
 - New `gnc-drives`: internal data drives (a second SSD, a data disk) mounted at
   every boot. `gnc-drives` shows what's there, `gnc-drives auto` adds them to
   `/etc/fstab` (to `/mnt/<label>`, `nofail` + automount, backup first),

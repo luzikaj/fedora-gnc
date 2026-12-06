@@ -432,6 +432,7 @@ Checking for a newer kit, in this order:
   1. your clone of the repo (REPO in /etc/onehand/version, written when you
      update from a clone, or ONEHAND_REPO=~/path/to/fedora-gnc): git fetch
   2. the GitHub CLI, if you're logged in (gh auth login): the repo's main branch
+  3. GitHub's public API with curl (no login; the repo is public)
 ```
 
 ## gnc-welcome
