@@ -1,18 +1,31 @@
 // Renders files/plymouth/watermark.png (the boot screen's logo + name) from
-// files/branding/onehanded-remix-wordmark.svg. Run after changing the wordmark:
-//   node tools/branding-bootscreen.js        (needs Playwright with Chromium)
+// files/branding/onehanded-remix-wordmark.svg, with the release after the name
+// ("Fedora GNC 45"). Run after changing the wordmark or moving to a new release:
+//   node tools/branding-bootscreen.js [RELEASE]     (default 45; needs Playwright)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
+const release = process.argv[2] || '45';
+const SCALE = 0.75;   // SVG units -> picture pixels (225 px high)
 (async () => {
-  const svg = fs.readFileSync(path.join(root, 'files/branding/onehanded-remix-wordmark.svg'), 'utf8')
-    // a little wider than the SVG's box, so the name is never cut off
-    .replace('viewBox="0 0 960 300" width="960" height="300"', 'viewBox="0 0 1024 300" width="768" height="225"');
+  let svg = fs.readFileSync(path.join(root, 'files/branding/onehanded-remix-wordmark.svg'), 'utf8');
+  // The release number after "GNC", in the light colour of the top line.
+  svg = svg.replace('<tspan fill="#7ee08a">GNC</tspan>',
+                    `<tspan fill="#7ee08a">GNC</tspan><tspan fill="#c9d6e8"> ${release}</tspan>`);
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 768, height: 225 }, deviceScaleFactor: 1 });
+  const p = await b.newPage({ viewport: { width: 2000, height: 400 }, deviceScaleFactor: 1 });
   await p.setContent(`<html><body style="margin:0;background:transparent">${svg}</body></html>`);
+  // Size the picture to what's drawn, so nothing is cut off whatever the name.
+  const right = await p.evaluate(() => {
+    const s = document.querySelector('svg'); const bb = s.getBBox(); return bb.x + bb.width;
+  });
+  const wUnits = Math.ceil(right + 16), w = Math.round(wUnits * SCALE), h = Math.round(300 * SCALE);
+  await p.evaluate(([wu, w, h]) => {
+    const s = document.querySelector('svg');
+    s.setAttribute('viewBox', `0 0 ${wu} 300`); s.setAttribute('width', w); s.setAttribute('height', h);
+  }, [wUnits, w, h]);
   await p.screenshot({ path: path.join(root, 'files/plymouth/watermark.png'), omitBackground: true,
-                       clip: { x: 0, y: 0, width: 768, height: 225 } });
+                       clip: { x: 0, y: 0, width: w, height: h } });
   await b.close();
-  console.log('wrote files/plymouth/watermark.png');
+  console.log(`wrote files/plymouth/watermark.png (${w}x${h}, release ${release})`);
 })();
