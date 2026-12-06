@@ -271,6 +271,7 @@ done
 put "$F/bin/gnc-breaks" /usr/local/bin/gnc-breaks sudo 755
 put "$F/bin/gnc-lock" /usr/local/bin/gnc-lock sudo 755
 put "$F/bin/gnc-unpack" /usr/local/bin/gnc-unpack sudo 755
+put "$F/bin/gnc-speech" /usr/local/bin/gnc-speech sudo 755
 put "$F/bin/gnc-shell" /usr/local/bin/gnc-shell sudo 755
 # Login screen: Noctalia greeter (text login if it can't start). Only switched
 # when greetd is the login manager here; GDM / SDDM are left alone.

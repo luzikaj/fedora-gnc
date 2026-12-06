@@ -44,8 +44,12 @@ while you dictate.
 
 - `systemctl status onehand-ydotoold`: the virtual keyboard should be running.
 - Check that a model is downloaded and Polish is selected in Speech Note.
-- The shortcuts run `flatpak run net.mkiol.SpeechNote --action …`; try one in
-  a terminal to see any error message.
+- The shortcuts run `gnc-speech <action>` (which starts Speech Note in the
+  tray first if it isn't running); try `gnc-speech start-listening-active-window`
+  in a terminal to see any error message.
+- Mod + c opens Speech Note's window instead of dictating: it wasn't running.
+  Close the window (it stays in the tray) and press Mod + c again; the kit
+  turns on "Use system tray" so closing the window no longer quits it.
 - "Action invocation is not enabled in settings": Speech Note → Settings →
   Accessibility → tick **Allow external applications to invoke actions**
   (the kit's setup and `gnc-update` turn it on; this is for a machine that

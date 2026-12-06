@@ -232,6 +232,7 @@ SYSTEM_FILES=(
     "bin/gnc-breaks|/usr/local/bin/gnc-breaks"
     "bin/gnc-lock|/usr/local/bin/gnc-lock"
     "bin/gnc-unpack|/usr/local/bin/gnc-unpack"
+    "bin/gnc-speech|/usr/local/bin/gnc-speech"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
     "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"
     "snapshots/onehand-snapshots.actions|/etc/dnf/libdnf5-plugins/actions.d/onehand-snapshots.actions"

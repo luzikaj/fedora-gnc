@@ -1,0 +1,33 @@
+#!/bin/bash
+# gnc-speech: send an action to Speech Note (what Mod + c / i / a / x run).
+#
+#   gnc-speech start-listening-active-window   dictate into the current window (Mod + c)
+#   gnc-speech stop-listening                  stop dictating; the text is typed in (Mod + i)
+#   gnc-speech start-reading-clipboard         read the clipboard aloud (Mod + a)
+#   gnc-speech cancel                          stop reading / cancel (Mod + x)
+#
+# Any other Speech Note action works too (flatpak run net.mkiol.SpeechNote
+# --help lists them). When Speech Note isn't running, it's started in the tray
+# first, so the action reaches it instead of opening its window.
+
+set -uo pipefail
+APP=net.mkiol.SpeechNote
+action="${1:-}"
+case "$action" in
+    ""|-h|--help) sed -n '2,12s/^# \{0,1\}//p' "$0"; exit 0 ;;
+esac
+
+running() { busctl --user list --no-pager 2>/dev/null | grep -q "^$APP "; }
+
+if ! running; then
+    flatpak info "$APP" >/dev/null 2>&1 || {
+        notify-send -a "Speech Note" "Speech Note isn't installed" "Run: gnc-update" 2>/dev/null; exit 1; }
+    setsid -f flatpak run "$APP" --start-in-tray >/dev/null 2>&1
+    for _ in $(seq 1 40); do   # up to 20 s: the first start loads the model
+        sleep 0.5
+        running && break
+    done
+    running || { notify-send -a "Speech Note" "Speech Note didn't start" 2>/dev/null; exit 1; }
+    sleep 1
+fi
+exec flatpak run "$APP" --action "$action"

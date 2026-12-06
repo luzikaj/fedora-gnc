@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-06
+- Fix: Mod + c opened Speech Note's window instead of dictating when Speech
+  Note wasn't running (and closing that window quit it). The keys now run
+  `gnc-speech`, which starts Speech Note in the tray first and waits for it;
+  the kit also turns on its "Use system tray" and "Start in tray".
 - Fix: Mod + c (dictation) did nothing on machines where Speech Note was newly
   installed ("Action invocation is not enabled in settings"). Setup, the ISO
   and the update now turn on Speech Note's "Allow external applications to

@@ -219,10 +219,10 @@ binds {
     // ------------------------------------------------ voice: Speech Note
     // Dictation types into the focused window; reading speaks the clipboard.
     // First time: open Speech Note and download a Polish speech model.
-    Mod+c repeat=false hotkey-overlay-title="Dictate into window [c]" { spawn "flatpak" "run" "net.mkiol.SpeechNote" "--action" "start-listening-active-window"; }
-    Mod+i repeat=false hotkey-overlay-title="Stop dictating [i]" { spawn "flatpak" "run" "net.mkiol.SpeechNote" "--action" "stop-listening"; }
-    Mod+a repeat=false hotkey-overlay-title="Read clipboard aloud [a]" { spawn "flatpak" "run" "net.mkiol.SpeechNote" "--action" "start-reading-clipboard"; }
-    Mod+x repeat=false hotkey-overlay-title="Stop reading / cancel [x]" { spawn "flatpak" "run" "net.mkiol.SpeechNote" "--action" "cancel"; }
+    Mod+c repeat=false hotkey-overlay-title="Dictate into window [c]" { spawn "gnc-speech" "start-listening-active-window"; }
+    Mod+i repeat=false hotkey-overlay-title="Stop dictating [i]" { spawn "gnc-speech" "stop-listening"; }
+    Mod+a repeat=false hotkey-overlay-title="Read clipboard aloud [a]" { spawn "gnc-speech" "start-reading-clipboard"; }
+    Mod+x repeat=false hotkey-overlay-title="Stop reading / cancel [x]" { spawn "gnc-speech" "cancel"; }
 
     // Force-close for apps that ignore close (e.g. VLC). Needs: sudo dnf install jq
     // Deliberately on a far key so you can't hit it by accident.

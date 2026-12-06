@@ -20,6 +20,7 @@ CI checks this page is current.
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
+| [`gnc-speech`](#gnc-speech) | send an action to Speech Note (what Mod + c / i / a / x run) | Mod + c (`start-listening-active-window`), Mod + i (`stop-listening`), Mod + a (`start-reading-clipboard`), Mod + x (`cancel`) | no |  |
 | [`gnc-terminal`](#gnc-terminal) | Ghostty, or foot when Ghostty can't start (VMs) | Mod + Enter | no |  |
 | [`gnc-unpack`](#gnc-unpack) | unpack any archive into a folder next to it, one command for all |  | no |  |
 | [`gnc-update`](#gnc-update) | update everything: the kit, then the system (dnf, Flatpaks); says when to reboot |  | asks for sudo itself; run it as you |  |
@@ -311,6 +312,25 @@ gnc-snapshots: Btrfs snapshots, so a bad update or a deleted file can be undone.
 
 First try `sudo dnf history undo last` for a bad update; `undo` here is the
 bigger hammer for when the system is in a mess.
+```
+
+## gnc-speech
+
+Installed as `/usr/local/bin/gnc-speech`.
+
+Key: Mod + c (`start-listening-active-window`), Mod + i (`stop-listening`), Mod + a (`start-reading-clipboard`), Mod + x (`cancel`).
+
+```
+gnc-speech: send an action to Speech Note (what Mod + c / i / a / x run).
+
+  gnc-speech start-listening-active-window   dictate into the current window (Mod + c)
+  gnc-speech stop-listening                  stop dictating; the text is typed in (Mod + i)
+  gnc-speech start-reading-clipboard         read the clipboard aloud (Mod + a)
+  gnc-speech cancel                          stop reading / cancel (Mod + x)
+
+Any other Speech Note action works too (flatpak run net.mkiol.SpeechNote
+--help lists them). When Speech Note isn't running, it's started in the tray
+first, so the action reaches it instead of opening its window.
 ```
 
 ## gnc-terminal
