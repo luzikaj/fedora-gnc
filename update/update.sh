@@ -502,6 +502,10 @@ fi
 # A system upgrade (Ultramarine 44 -> 45) can switch to its own login screen
 # (SDDM, Plasma Login). If the kit's was chosen, put it back.
 dm_now="$(basename "$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null)" .service 2>/dev/null)"
+# Machines already on greetd (the ISO, an earlier setup): record that choice.
+if [[ "$dm_now" == greetd && ! -e /etc/onehand/login-choice ]]; then
+    run sudo sh -c 'mkdir -p /etc/onehand && echo greetd > /etc/onehand/login-choice'
+fi
 if [[ "$(cat /etc/onehand/login-choice 2>/dev/null)" == greetd && "$dm_now" != greetd ]] \
    && [[ -f /etc/greetd/config.toml ]] && systemctl cat greetd.service >/dev/null 2>&1; then
     if $DRY; then printf '    [dry-run] login screen: %s -> greetd (your choice)\n' "${dm_now:-none}"
