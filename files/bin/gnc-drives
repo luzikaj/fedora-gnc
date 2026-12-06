@@ -1,0 +1,174 @@
+#!/bin/bash
+# gnc-drives: mount your internal data drives at every boot, without a
+# password (USB sticks are udiskie's job; the Windows disk is left alone).
+#
+#   gnc-drives            what's there and what would happen to each partition
+#   gnc-drives auto       add every data partition to /etc/fstab (asks first):
+#                         mounted at /mnt/<label>, skipped at boot if missing
+#   gnc-drives undo       remove what gnc-drives added (the drives stay as they are)
+#
+# Never touched: the disk the system runs from, any disk with Windows on it
+# (Windows' own system partitions or BitLocker), USB and removable drives,
+# EFI and swap partitions, and anything already in /etc/fstab.
+# /etc/fstab is backed up first (/etc/fstab.bak.<time>) and checked before use.
+
+set -uo pipefail
+FSTAB=/etc/fstab
+BEGIN="# >>> gnc-drives (internal drives; gnc-drives undo removes this block)"
+END="# <<< gnc-drives"
+MSR=e3c9e316-0b5c-4db8-817d-f92df00215ae        # Microsoft reserved
+WINRE=de94bba4-06d1-4d40-a16a-bfd50179d6ac      # Windows recovery
+EFI=c12a7328-f81f-11d2-ba4b-00a0c93ec93b
+B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; D=$'\e[2m'; O=$'\e[0m'
+
+die() { printf '\e[31m✗\e[0m %s\n' "$*" >&2; exit 1; }
+command -v jq >/dev/null || die "jq is missing: sudo dnf install jq"
+
+mode="${1:-list}"
+case "$mode" in
+    list|auto|undo) ;;
+    -h|--help) sed -n '2,14s/^# \{0,1\}//p' "$0"; exit 0 ;;
+    *) die "Unknown: $mode (gnc-drives, gnc-drives auto, gnc-drives undo)" ;;
+esac
+
+# ---------------------------------------------------------------- undo
+if [[ $mode == undo ]]; then
+    grep -qF "$BEGIN" "$FSTAB" || { echo "Nothing to undo: gnc-drives added nothing to $FSTAB."; exit 0; }
+    mapfile -t mnts < <(sed -n "/^$BEGIN\$/,/^$END\$/p" "$FSTAB" | awk '$1 ~ /^UUID=/ {print $2}')
+    sudo cp -a "$FSTAB" "$FSTAB.bak.$(date +%Y%m%d-%H%M%S)"
+    for m in "${mnts[@]}"; do sudo umount "$m" 2>/dev/null; done
+    sudo sed -i "/^$(printf '%s' "$BEGIN" | sed 's/[][\/.*^$]/\\&/g')\$/,/^$END\$/d" "$FSTAB"
+    sudo systemctl daemon-reload
+    echo "Removed: ${mnts[*]:-nothing} (the drives' contents are untouched; empty mount folders stay)."
+    exit 0
+fi
+
+# ---------------------------------------------------------------- look
+json="$(lsblk -J -b -o NAME,PATH,PKNAME,TYPE,SIZE,FSTYPE,LABEL,UUID,PARTTYPE,MOUNTPOINTS,RM,HOTPLUG,TRAN)" \
+    || die "lsblk failed"
+
+# Every disk, with its partitions flattened (children of children too).
+disks="$(jq -c '[.blockdevices[] | select(.type=="disk")
+                 | {disk:., parts:[.. | objects | select(.type=="part" or .type=="crypt" or .type=="lvm")]}]' <<<"$json")"
+
+# The fstab's live lines, read once (no `| grep -q`: with pipefail it can lie).
+FSTAB_LIVE="$(grep -v '^[[:space:]]*#' "$FSTAB" 2>/dev/null || true)"
+in_fstab() { [[ -n $1 ]] && grep -iE "(^|[=[:space:]\"/])$1\"?([[:space:]]|$)" >/dev/null <<<"$FSTAB_LIVE"; }
+
+plan=()      # "uuid|mountpoint|fstype|label|path"
+used_mp=()
+mountpoint_for() {   # /mnt/<label or short uuid>, unique
+    local base n mp
+    base="$(printf '%s' "${1:-$2}" | tr -c 'A-Za-z0-9._-' '_' | sed 's/_*$//')"
+    [[ -n $base ]] || base="${2:0:8}"
+    mp="/mnt/$base"; n=2
+    while [[ " ${used_mp[*]} " == *" $mp "* ]] || { [[ -e $mp ]] && ! [[ -d $mp && -z "$(ls -A "$mp" 2>/dev/null)" ]] && ! findmnt -rn "$mp" >/dev/null; }; do
+        mp="/mnt/${base}_$n"; n=$((n + 1))
+    done
+    used_mp+=("$mp"); printf '%s' "$mp"
+}
+
+printf '%s\n' "${B}Drives${O}"
+ndisks="$(jq length <<<"$disks")"
+for ((i = 0; i < ndisks; i++)); do
+    d="$(jq -c ".[$i]" <<<"$disks")"
+    dpath="$(jq -r .disk.path <<<"$d")"; dsize="$(jq -r .disk.size <<<"$d")"
+    rm="$(jq -r '.disk.rm' <<<"$d")"; hp="$(jq -r '.disk.hotplug' <<<"$d")"; tran="$(jq -r '.disk.tran // ""' <<<"$d")"
+    mounts="$(jq -r '[.parts[].mountpoints[]?, .disk.mountpoints[]?] | map(select(. != null)) | join(" ")' <<<"$d")"
+    types="$(jq -r '[.parts[].parttype // ""] | join(" ")' <<<"$d")"
+    fstypes="$(jq -r '[.parts[].fstype // ""] | join(" ")' <<<"$d")"
+
+    why=""
+    if [[ " $mounts " =~ \ (/|/boot|/boot/efi|/home|/var|\[SWAP\])\  ]]; then why="the system runs from it"
+    elif [[ " ${types,,} " == *" $MSR "* || " ${types,,} " == *" $WINRE "* || " $fstypes " == *" BitLocker "* ]]; then why="Windows is on it"
+    elif [[ $rm == true || $hp == true || $tran == usb ]]; then why="USB / removable (udiskie mounts it)"
+    fi
+    printf '  %s%s%s  %s GB%s\n' "$B" "$dpath" "$O" "$((dsize / 1000000000))" "${why:+  ${D}— left alone: $why${O}}"
+
+    nparts="$(jq '.parts | length' <<<"$d")"
+    # A disk formatted whole, with no partition table, counts as one partition.
+    if [[ $nparts == 0 ]] && [[ -n "$(jq -r '.disk.fstype // ""' <<<"$d")" ]]; then
+        d="$(jq -c '.parts = [.disk]' <<<"$d")"; nparts=1
+    fi
+    for ((j = 0; j < nparts; j++)); do
+        p="$(jq -c ".parts[$j]" <<<"$d")"
+        ppath="$(jq -r .path <<<"$p")"; fs="$(jq -r '.fstype // ""' <<<"$p")"; label="$(jq -r '.label // ""' <<<"$p")"
+        uuid="$(jq -r '.uuid // ""' <<<"$p")"; ptype="$(jq -r '.parttype // ""' <<<"$p" | tr A-Z a-z)"
+        psize="$(jq -r .size <<<"$p")"; pm="$(jq -r '[.mountpoints[]?] | map(select(. != null)) | join(" ")' <<<"$p")"
+        state=""
+        if [[ -n $why ]]; then state="${D}skipped${O}"
+        elif [[ $ptype == "$EFI" ]]; then state="${D}skipped: EFI${O}"
+        elif [[ -z $fs || $fs == swap || $fs == crypto_LUKS || $fs == LVM2_member ]]; then state="${D}skipped: ${fs:-no filesystem}${O}"
+        elif [[ ! $fs =~ ^(ext4|ext3|btrfs|xfs|f2fs|ntfs|exfat|vfat)$ ]]; then state="${D}skipped: $fs${O}"
+        elif [[ -z $uuid ]]; then state="${D}skipped: no UUID${O}"
+        elif in_fstab "$uuid"; then state="${G}already in /etc/fstab${O}${pm:+ ($pm)}"
+        else
+            mp="$(mountpoint_for "$label" "$uuid")"
+            plan+=("$uuid|$mp|$fs|$label|$ppath")
+            state="${Y}will mount at $mp${O}"
+        fi
+        printf '    %-16s %8s GB  %-6s %-16s %s\n' "$ppath" "$((psize / 1000000000))" "${fs:--}" "${label:--}" "$state"
+    done
+done
+echo
+
+if ((${#plan[@]} == 0)); then
+    echo "Nothing to add: every internal data drive is already mounted at boot, or there's none."
+    exit 0
+fi
+if [[ $mode == list ]]; then
+    echo "Add the ${Y}yellow${O} ones to /etc/fstab: ${B}gnc-drives auto${O}"
+    exit 0
+fi
+
+# ---------------------------------------------------------------- auto
+read -r -p "Mount these ${#plan[@]} at every boot? [y/N] " ans
+[[ ${ans,,} == y* || ${ans,,} == t* ]] || { echo "Nothing changed."; exit 0; }
+
+uid="${SUDO_UID:-$(id -u)}"; gid="${SUDO_GID:-$(id -g)}"
+lines=("$BEGIN")
+for e in "${plan[@]}"; do
+    IFS='|' read -r uuid mp fs label ppath <<<"$e"
+    common="nofail,x-systemd.automount,x-systemd.device-timeout=5s"
+    case "$fs" in
+        ntfs)        type=ntfs3; opts="uid=$uid,gid=$gid,umask=022,windows_names,$common" ;;
+        exfat|vfat)  type=$fs;   opts="uid=$uid,gid=$gid,umask=022,$common" ;;
+        btrfs)       type=btrfs; opts="defaults,compress=zstd:1,$common" ;;
+        *)           type=$fs;   opts="defaults,$common" ;;
+    esac
+    lines+=("UUID=$uuid  $mp  $type  $opts  0 0   # ${label:-$ppath}")
+done
+lines+=("$END")
+
+tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
+# Keep what's there; replace an earlier gnc-drives block with the merged one.
+old_block="$(sed -n "/^# >>> gnc-drives/,/^$END\$/p" "$FSTAB" | grep '^UUID=' || true)"
+sed "/^# >>> gnc-drives/,/^$END\$/d" "$FSTAB" > "$tmp"
+{ [[ -n $old_block ]] && { printf '%s\n' "$BEGIN"; printf '%s\n' "$old_block"; printf '%s\n' "${lines[@]:1:${#lines[@]}-2}"; printf '%s\n' "$END"; } \
+  || printf '%s\n' "${lines[@]}"; } >> "$tmp"
+# Only a file that parses goes in (the folders don't exist yet, and older
+# entries may point at disks that are gone: those aren't ours to judge).
+check="$(findmnt --verify --tab-file "$tmp" 2>&1)"
+if [[ ! $check =~ (^|[^0-9])0\ parse\ errors ]]; then
+    printf '%s\n' "$check" | tail -8 >&2; die "the new /etc/fstab doesn't parse; nothing changed"
+fi
+
+backup="$FSTAB.bak.$(date +%Y%m%d-%H%M%S)"
+sudo cp -a "$FSTAB" "$backup" && sudo install -m 644 "$tmp" "$FSTAB" || die "couldn't write $FSTAB"
+command -v restorecon >/dev/null && sudo restorecon "$FSTAB" 2>/dev/null
+for e in "${plan[@]}"; do IFS='|' read -r _ mp _ <<<"$e"; sudo mkdir -p "$mp"; done
+sudo systemctl daemon-reload
+fail=0
+for e in "${plan[@]}"; do
+    IFS='|' read -r _ mp fs label _ <<<"$e"
+    if sudo mount "$mp" 2>/dev/null || findmnt -rn "$mp" >/dev/null; then
+        printf '%s✓%s %s at %s\n' "$G" "$O" "${label:-$fs}" "$mp"
+    else
+        printf '%s!%s %s at %s: added, but it didn'"'"'t mount now (see: sudo mount %s)\n' "$Y" "$O" "${label:-$fs}" "$mp" "$mp"
+        [[ $fs == ntfs ]] && echo "    NTFS that Windows left in \"fast startup\" mounts only after a full Windows shutdown."
+        fail=1
+    fi
+done
+echo "Backup of the old file: $backup  ·  Undo: gnc-drives undo"
+echo "Linux drives (ext4, btrfs, xfs) keep their own permissions: if you can't write, sudo chown ${SUDO_USER:-$(id -un)}: <folder>"
+exit $fail

@@ -231,6 +231,31 @@ eject icon in Thunar's sidebar. An encrypted stick asks for its password.
 Not mounting? Check that udiskie runs: `pgrep -a udiskie`; start it by hand
 with `udiskie --automount --notify --smart-tray &`.
 
+## Internal drives (second SSD, data disk)
+
+A drive built into the computer (not USB) isn't mounted at boot unless it's in
+`/etc/fstab`. `gnc-drives` adds them for you:
+
+```
+gnc-drives          # what's there, and what would happen to each partition
+gnc-drives auto     # add them (asks y/N first), mount them now
+gnc-drives undo     # take out what gnc-drives added
+```
+
+Each data partition goes to `/mnt/<its label>` (spaces become `_`), mounted
+when first opened, and skipped quietly at boot if the drive is gone. Left
+alone, always: the disk the system runs from, **any disk with Windows on it**
+(recognised by Windows' own partitions or BitLocker), USB sticks (udiskie's
+job), EFI and swap partitions, encrypted (LUKS) ones, and anything already in
+`/etc/fstab`. The old file is kept as `/etc/fstab.bak.<date-time>`.
+
+- NTFS and exFAT drives belong to you. A Linux drive (ext4, btrfs, xfs) keeps
+  its own owners: can't write? `sudo chown $USER: /mnt/<name>`.
+- An NTFS drive Windows left in "fast startup" or hibernation won't mount:
+  shut Windows down fully (Shift + Shut down), or turn fast startup off.
+- Give a drive a label before running it, to get a readable folder name
+  (Thunar's or KDE's partition tools, or `sudo e2label /dev/sdX1 Data`).
+
 ## File dialogs (Open / Save as)
 
 They come from the GTK portal and float in the middle of the screen. GNOME's

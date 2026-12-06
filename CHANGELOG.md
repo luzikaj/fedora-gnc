@@ -3,6 +3,12 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-06
+- New `gnc-drives`: internal data drives (a second SSD, a data disk) mounted at
+  every boot. `gnc-drives` shows what's there, `gnc-drives auto` adds them to
+  `/etc/fstab` (to `/mnt/<label>`, `nofail` + automount, backup first),
+  `gnc-drives undo` takes them out. Never touched: the system disk, any disk
+  with Windows on it (its own partitions or BitLocker), USB sticks, EFI, swap,
+  LUKS. See docs/niri.md, "Internal drives".
 - Logo headers (boot screen, wallpaper, wordmark): "niri · right hand only",
   without LazyVim.
 - Boot screen: **Fedora 45 GNC** (the Fedora release, then the kit). It's part of

@@ -12,6 +12,7 @@ CI checks this page is current.
 | [`gnc-breaks`](#gnc-breaks) | break reminders for the working hand; pause, status, a break now | Mod + , (`pause`) | no | `daemon` at every niri login |
 | [`gnc-dojo`](#gnc-dojo) | hands-on niri lessons, checked live (two screens; one-screen course by itself) |  | no |  |
 | [`gnc-dojo-solo`](#gnc-dojo-solo) | the one-screen (laptop) niri lessons |  | no |  |
+| [`gnc-drives`](#gnc-drives) | mount your internal data drives at every boot, without a |  | no |  |
 | [`gnc-keyboard-check`](#gnc-keyboard-check) | is right-handed Dvorak set everywhere? `--fix` repairs it |  | `--fix` asks for sudo; `--firstboot` runs as root (service) | `--firstboot` once after installing (onehand-keyboard-firstboot.service) |
 | [`gnc-learn`](#gnc-learn) | every one-handed tutorial in one menu (launcher: One-Handed Learning) |  | no |  |
 | [`gnc-lock`](#gnc-lock) | the screen locks by itself when you're away (password to unlock) |  | no |  |
@@ -134,6 +135,25 @@ navigation keys needed, so it works the same on a laptop keyboard.
 
 Needs: niri, jq, a terminal (ghostty, foot, alacritty or konsole).
 Optional: notify-send (libnotify) for the pop-up copy of each task.
+```
+
+## gnc-drives
+
+Installed as `/usr/local/bin/gnc-drives`.
+
+```
+gnc-drives: mount your internal data drives at every boot, without a
+password (USB sticks are udiskie's job; the Windows disk is left alone).
+
+  gnc-drives            what's there and what would happen to each partition
+  gnc-drives auto       add every data partition to /etc/fstab (asks first):
+                        mounted at /mnt/<label>, skipped at boot if missing
+  gnc-drives undo       remove what gnc-drives added (the drives stay as they are)
+
+Never touched: the disk the system runs from, any disk with Windows on it
+(Windows' own system partitions or BitLocker), USB and removable drives,
+EFI and swap partitions, and anything already in /etc/fstab.
+/etc/fstab is backed up first (/etc/fstab.bak.<time>) and checked before use.
 ```
 
 ## gnc-keyboard-check
