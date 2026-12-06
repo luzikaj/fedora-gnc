@@ -46,6 +46,10 @@ while you dictate.
 - Check that a model is downloaded and Polish is selected in Speech Note.
 - The shortcuts run `flatpak run net.mkiol.SpeechNote --action …`; try one in
   a terminal to see any error message.
+- "Action invocation is not enabled in settings": Speech Note → Settings →
+  Accessibility → tick **Allow external applications to invoke actions**
+  (the kit's setup and `gnc-update` turn it on; this is for a machine that
+  hasn't had them since Speech Note arrived).
 
 ## Changing the keys
 

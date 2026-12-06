@@ -2,6 +2,12 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-06
+- Fix: Mod + c (dictation) did nothing on machines where Speech Note was newly
+  installed ("Action invocation is not enabled in settings"). Setup, the ISO
+  and the update now turn on Speech Note's "Allow external applications to
+  invoke actions" (Settings → Accessibility), keeping your other settings.
+
 ## 2026-12-05
 - **`gnc-unpack FILE…`**: unpacks any archive (zip, tar.gz / .xz / .zst, 7z,
   rar, iso, deb, rpm …) into a folder next to it, without a folder inside a

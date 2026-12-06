@@ -393,6 +393,9 @@ UNIT
     command -v flatpak >/dev/null && sudo flatpak override --system \
         --filesystem=/run/ydotoold --env=YDOTOOL_SOCKET=/run/ydotoold/socket net.mkiol.SpeechNote || true
 fi
+# Speech Note answers the kit's keys only with its "Allow external
+# applications to invoke actions" setting on.
+$DRY || bash "$F/speechnote/allow-actions.sh" || warn "couldn't turn on Speech Note's actions setting"
 
 # ------------------------------------------------------------------ 6. browsers
 step "7/10  Browsers: Vimium C removed from the kit"

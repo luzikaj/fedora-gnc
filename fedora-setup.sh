@@ -515,6 +515,9 @@ install_user_files() {
     for d in "${KIT_DIR}"/docs/*.md "${KIT_DIR}/DIFFERENCES.md"; do
         [[ -f "$d" ]] && place_file "$d" "${HOME}/Documents/Fedora-GNC-docs/$(basename "$d")"
     done
+    # Speech Note: allow the kit's keys (Mod + c / i / a / x) to drive it
+    if $DRY_RUN; then run "turn on Speech Note's 'invoke actions' setting"
+    else bash "${FILES_DIR}/speechnote/allow-actions.sh" || true; fi
     if $DRY_RUN; then run "create the active shell files (${DEFAULT_SHELL}), Dux's include files and ~/Pictures/Screenshots"; return 0; fi
     user_setup_commands "$HOME" | bash -s
     if command -v niri &>/dev/null; then

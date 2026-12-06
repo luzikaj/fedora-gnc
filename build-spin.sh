@@ -314,6 +314,9 @@ make_payload() {
         IFS='|' read -r f dest _ <<<"$entry"
         install -D -m 644 "${HERE}/files/${f}" "$stage/skel/${dest}"
     done
+    # Speech Note: the kit's keys may drive it (its "invoke actions" setting)
+    local sn="$stage/skel/.var/app/net.mkiol.SpeechNote/config/net.mkiol/dsnote"
+    mkdir -p "$sn" && printf '[General]\nactions_api_enabled=true\n' > "$sn/settings.conf"
     # The guides, in every new user's Documents (same place gnc-update uses)
     local d
     for d in "${HERE}"/docs/*.md "${HERE}/DIFFERENCES.md"; do
