@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-06
+- The shells' messages now go to the journal (`journalctl --user -b -t
+  noctalia`, `-t dms`), so if one stops, its last words are on record.
 - `gnc-shell <name>` starts the chosen shell when it isn't running (after a
   crash: no bar, no wallpaper, Mod + F8 dead), even without `--now`.
 - `gnc-update` ends with a big **DONE** in green (or **CHECK** in yellow when

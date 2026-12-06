@@ -89,8 +89,8 @@ if $now && [[ -n ${WAYLAND_DISPLAY:-} ]]; then
     pkill -x noctalia 2>/dev/null
     sleep 1
     case "$want" in
-        dux)      setsid -f dms run >/dev/null 2>&1 ;;
-        noctalia) setsid -f noctalia >/dev/null 2>&1
+        dux)      setsid -f systemd-cat -t dms dms run >/dev/null 2>&1 ;;
+        noctalia) setsid -f systemd-cat -t noctalia noctalia >/dev/null 2>&1
                   # Noctalia keeps its own wallpaper choice: give it the kit's
                   # one if none is set yet (else the screen stays black).
                   wp="$HOME/Pictures/Wallpapers/onehanded-remix-2560x1440.png"

@@ -2,7 +2,8 @@
 // Dux Shell for niri: autostart, its overview backdrop and its keys.
 // Active copy: ~/.config/niri/shell.kdl (switch with: gnc-shell noctalia).
 
-spawn-at-startup "dms" "run"
+// Its messages go to the journal: journalctl --user -b -t dms
+spawn-at-startup "systemd-cat" "-t" "dms" "dms" "run"
 
 // Dux's panels sit in the backdrop of the overview.
 layer-rule {
