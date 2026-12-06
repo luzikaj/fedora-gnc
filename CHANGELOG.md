@@ -3,6 +3,11 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-06
+- Firefox stays off: `/etc/dnf/libdnf5.conf.d/20-onehand-no-firefox.conf`
+  (excludepkgs=firefox), because an Ultramarine / Fedora version upgrade put
+  it back through the desktop's package groups. The update also removes a
+  Firefox that came back. Want it? Delete that file, then `sudo dnf install
+  firefox`.
 - The shells' messages now go to the journal (`journalctl --user -b -t
   noctalia`, `-t dms`), so if one stops, its last words are on record.
 - `gnc-shell <name>` starts the chosen shell when it isn't running (after a

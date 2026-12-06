@@ -1008,6 +1008,19 @@ remove_packages() {
     for pkg in "${DNF_REMOVE[@]}"; do
         rpm -q "$pkg" &>/dev/null && installed+=("$pkg")
     done
+    # Keep Firefox off through version upgrades too (their package groups
+    # would install it again).
+    if $DRY_RUN; then run "write /etc/dnf/libdnf5.conf.d/20-onehand-no-firefox.conf (excludepkgs=firefox)"
+    else
+        sudo mkdir -p /etc/dnf/libdnf5.conf.d
+        sudo tee /etc/dnf/libdnf5.conf.d/20-onehand-no-firefox.conf >/dev/null <<'NOFF'
+[main]
+# Firefox stays off (the kit uses Brave and Chrome). Without this, a version
+# upgrade puts it back: the desktop's package groups include it.
+# Want Firefox after all? Delete this file, then: sudo dnf install firefox
+excludepkgs=firefox
+NOFF
+    fi
     if ((${#installed[@]})); then
         dnf_ remove -y "${installed[@]}"
     else

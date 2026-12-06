@@ -86,6 +86,21 @@ else
     sudo bash "$F/jetbrains/install-jetbrains-toolbox" || warn "JetBrains Toolbox didn't install; run files/jetbrains/install-jetbrains-toolbox with sudo later"
 fi
 if rpm -q helium-bin >/dev/null 2>&1; then run sudo dnf $DNF_SKIP remove -y helium-bin; fi
+# Firefox stays off, also through version upgrades (the desktop's package
+# groups would put it back), as long as Brave or Chrome is there.
+if rpm -q brave-browser google-chrome-stable brave-browser-nightly 2>/dev/null | grep -v 'not installed' >/dev/null; then
+    if ! $DRY; then
+        sudo mkdir -p /etc/dnf/libdnf5.conf.d
+        sudo tee /etc/dnf/libdnf5.conf.d/20-onehand-no-firefox.conf >/dev/null <<'NOFF'
+[main]
+# Firefox stays off (the kit uses Brave and Chrome). Without this, a version
+# upgrade puts it back: the desktop's package groups include it.
+# Want Firefox after all? Delete this file, then: sudo dnf install firefox
+excludepkgs=firefox
+NOFF
+    fi
+    if rpm -q firefox >/dev/null 2>&1; then run sudo dnf $DNF_SKIP remove -y firefox; fi
+fi
 if compgen -G "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:imput:helium.repo" >/dev/null; then
     run sudo dnf $DNF_SKIP copr remove -y imput/helium || warn "couldn't turn off Helium's COPR"
 fi
