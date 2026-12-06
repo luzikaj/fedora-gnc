@@ -28,6 +28,7 @@ DOC = {
     "gnc-welcome": "welcome.md",
     "gnc-windows": "niri.md#finding-a-window",
     "install-lfk": "lfk.md",
+    "gnc-nvidia": "niri.md#nvidia-cards-and-video-codecs",
 }
 # What needs root (sudo), and when.
 ROOT_NOTE = {
@@ -36,6 +37,7 @@ ROOT_NOTE = {
     "gnc-update": "asks for sudo itself; run it as you",
     "gnc-login": "asks for sudo itself; run it as you",
     "gnc-bootscreen": "asks for sudo itself",
+    "gnc-nvidia": "`install`, `codecs`, `undo` ask for sudo themselves; run it as you",
     "install-jetbrains-toolbox": "yes (run with sudo)",
     "install-lfk": "yes (run with sudo)",
 }
@@ -64,6 +66,7 @@ SUMMARY = {
     "gnc-update": "update everything: the kit, then the system (dnf, Flatpaks); says when to reboot",
     "gnc-welcome": "the Welcome window: install, first steps, keys, updates",
     "gnc-windows": "find any open window by typing, jump to it",
+    "gnc-nvidia": "NVIDIA's driver for this card, GPU video decoding, full codecs, niri's VRAM fix",
     "install-jetbrains-toolbox": "install / update JetBrains Toolbox (checksum-verified)",
     "install-lfk": "install / update lfk (checksum-verified)",
 }

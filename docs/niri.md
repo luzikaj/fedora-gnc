@@ -256,6 +256,34 @@ job), EFI and swap partitions, encrypted (LUKS) ones, and anything already in
 - Give a drive a label before running it, to get a readable folder name
   (Thunar's or KDE's partition tools, or `sudo e2label /dev/sdX1 Data`).
 
+## NVIDIA cards and video codecs
+
+Fedora comes with nouveau (the open NVIDIA driver: slow, no CUDA) and with
+`ffmpeg-free` (no H.264 / HEVC / AAC encoders, some videos won't play).
+`gnc-nvidia` puts in NVIDIA's own driver and the full codecs from RPM Fusion:
+
+```
+gnc-nvidia            # the card, which driver it needs, what's installed (changes nothing)
+gnc-nvidia install    # driver + GPU video decoding + full codecs + niri's VRAM fix (asks y/N)
+gnc-nvidia codecs     # only the codecs (any machine, NVIDIA or not)
+gnc-nvidia undo       # back to nouveau (codecs stay)
+```
+
+- **Which driver:** RTX 20 / GTX 16 and newer get the current one
+  (`akmod-nvidia`); GTX 9xx / 10xx (Maxwell, Pascal) and Volta the 580xx
+  branch, the last NVIDIA makes for them. Older cards stay on nouveau.
+  `install --current` / `install --580xx` overrides the guess.
+- **Build:** akmods builds the driver for the kernel (a few minutes) and again
+  after every kernel update. `gnc-nvidia install` waits for the first build and
+  says DONE only when it's there; reboot then.
+- **Secure Boot on:** it asks for a one-time password, and at the next boot a
+  blue screen asks to **Enroll MOK** → Continue → Yes → that password (arrows +
+  Enter). Skip it and the driver doesn't load.
+- **niri's VRAM fix** (from niri's wiki): an NVIDIA profile in
+  `/etc/nvidia/nvidia-application-profiles-rc.d/` so niri uses ~100 MiB of
+  video memory instead of up to ~1 GiB.
+- Every dnf run takes a snapshot, so `gnc-snapshots undo` takes it back too.
+
 ## File dialogs (Open / Save as)
 
 They come from the GTK portal and float in the middle of the screen. GNOME's

@@ -3,6 +3,13 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-06
+- New `gnc-nvidia`: NVIDIA's own driver and full video codecs, on demand.
+  `gnc-nvidia` shows the card and which driver it needs (current, or 580xx for
+  GTX 9xx / 10xx), `gnc-nvidia install` puts in the driver, GPU video decoding
+  (libva-nvidia-driver), full ffmpeg + @multimedia and niri's VRAM fix, enrols
+  the signing key under Secure Boot and waits for the build;
+  `gnc-nvidia codecs` does only the codecs, `gnc-nvidia undo` goes back to
+  nouveau. See docs/niri.md, "NVIDIA cards and video codecs".
 - `gnc-version` checks for a newer kit through GitHub's public API too (no
   clone or `gh auth login` needed), shows the release underneath ("on
   Ultramarine 45"), and no longer ends in an error when it can't check.
