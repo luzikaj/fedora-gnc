@@ -3,6 +3,8 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-06
+- Logo headers (boot screen, wallpaper, wordmark): "niri · right hand only",
+  without LazyVim.
 - Boot screen: **Fedora 45 GNC** (the Fedora release, then the kit). It's part of
   the picture: for the next release, `node tools/branding-bootscreen.js 46`.
 - Firefox stays off: `/etc/dnf/libdnf5.conf.d/20-onehand-no-firefox.conf`

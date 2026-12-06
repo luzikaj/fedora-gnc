@@ -124,7 +124,7 @@ footer .sep {{ color:#4b5d78; margin:0 8px; }}
 <header>
   <div class="brand"><img src="{LOGO}">
     <div><div class="name">One-Handed <b>Fedora <span style="color:var(--vim)">GNC</span></b></div>
-    <div class="sub"><span class="n">niri</span> + <span class="v">LazyVim</span> · right hand only</div></div></div>
+    <div class="sub"><span class="n">niri</span> · right hand only</div></div></div>
   <div class="legend">
     <div><span class="hl">Mod</span> = hold <kbd>Right Alt</kbd></div>
     <div>Same directions everywhere: <kbd>e</kbd>← <kbd>h</kbd>↓ <kbd>t</kbd>↑ <kbd>d</kbd>→</div>

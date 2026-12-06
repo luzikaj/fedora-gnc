@@ -27,5 +27,5 @@
   </g>
   <text x="292" y="112" font-family="DejaVu Sans, sans-serif" font-size="54" font-weight="300" fill="#c9d6e8" letter-spacing="2">One-Handed</text>
   <text x="288" y="210" font-family="DejaVu Sans, sans-serif" font-size="96" font-weight="700" letter-spacing="2"><tspan fill="url(#txt)">Fedora </tspan><tspan fill="#7ee08a">GNC</tspan></text>
-  <text x="292" y="266" font-family="DejaVu Sans Mono, monospace" font-size="30" letter-spacing="2" fill="#8ea0b8">niri + LazyVim · right hand only</text>
+  <text x="292" y="266" font-family="DejaVu Sans Mono, monospace" font-size="30" letter-spacing="2" fill="#8ea0b8">niri · right hand only</text>
 </svg>
