@@ -26,6 +26,7 @@ usage() { sed -n '2,14s/^# \{0,1\}//p' "$0"; }
 
 want="${1:-}"
 now=false; [[ ${2:-} == --now || ${1:-} == --now ]] && now=true
+[[ ${2:-} == -- && ${3:-} == now ]] && now=true   # "-- now" typed with a space
 [[ $want == --now ]] && want="${2:-}"
 
 case "$want" in
@@ -67,6 +68,19 @@ else
         exit 1
     fi
     echo "Shell set to $want."
+fi
+
+# The chosen shell isn't running at all (it crashed, or something else ran in
+# its place): start it now, no need for --now.
+is_running() {
+    case "$1" in
+        dux)      pgrep -f '^(/usr/bin/)?dms run' >/dev/null ;;
+        noctalia) pgrep -x noctalia >/dev/null ;;
+    esac
+}
+if ! $now && [[ -n ${WAYLAND_DISPLAY:-} ]] && [[ $(current) == "$want" ]] && ! is_running "$want"; then
+    echo "$want isn't running: starting it."
+    now=true
 fi
 
 if $now && [[ -n ${WAYLAND_DISPLAY:-} ]]; then
