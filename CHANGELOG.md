@@ -19,7 +19,8 @@ Newest first. Note what changed and why; the ISO name carries the build date.
   Ultramarine 45"), and no longer ends in an error when it can't check.
 - New `gnc-drives`: internal data drives (a second SSD, a data disk) mounted at
   every boot. `gnc-drives` shows what's there, `gnc-drives auto` adds them to
-  `/etc/fstab` (to `/mnt/<label>`, `nofail` + automount, backup first),
+  `/etc/fstab` (each on a planet: `/mars`, `/jupiter` …, always the same one
+  for a drive, and in Thunar's sidebar; `nofail` + automount, backup first),
   `gnc-drives undo` takes them out. Never touched: the system disk, any disk
   with Windows on it (its own partitions or BitLocker), USB sticks, EFI, swap,
   LUKS. See docs/niri.md, "Internal drives".

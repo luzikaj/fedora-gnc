@@ -242,8 +242,11 @@ gnc-drives auto     # add them (asks y/N first), mount them now
 gnc-drives undo     # take out what gnc-drives added
 ```
 
-Each data partition goes to `/mnt/<its label>` (spaces become `_`), mounted
-when first opened, and skipped quietly at boot if the drive is gone. Left
+Each data partition gets a planet of its own: `/mars`, `/jupiter`, `/venus`…
+(short to type, and the same drive always lands on the same planet). It's
+mounted when first opened, skipped quietly at boot if the drive is gone, and
+added to Thunar's sidebar as "mars (Data)". Prefer `/mnt/<label>`?
+`ONEHAND_DRIVES_NAMES=labels gnc-drives auto`. Left
 alone, always: the disk the system runs from, **any disk with Windows on it**
 (recognised by Windows' own partitions or BitLocker), USB sticks (udiskie's
 job), EFI and swap partitions, encrypted (LUKS) ones, and anything already in
@@ -253,8 +256,7 @@ job), EFI and swap partitions, encrypted (LUKS) ones, and anything already in
   its own owners: can't write? `sudo chown $USER: /mnt/<name>`.
 - An NTFS drive Windows left in "fast startup" or hibernation won't mount:
   shut Windows down fully (Shift + Shut down), or turn fast startup off.
-- Give a drive a label before running it, to get a readable folder name
-  (Thunar's or KDE's partition tools, or `sudo e2label /dev/sdX1 Data`).
+- Already added under other names? `gnc-drives undo`, then `gnc-drives auto`.
 
 ## NVIDIA cards and video codecs
 
