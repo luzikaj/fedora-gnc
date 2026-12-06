@@ -148,12 +148,13 @@ password (USB sticks are udiskie's job; the Windows disk is left alone).
 
   gnc-drives            what's there and what would happen to each partition
   gnc-drives auto       add every data partition to /etc/fstab (asks first):
-                        each gets a planet of its own (/mars, /jupiter, …;
+                        each gets a planet of its own under /drives
+                        (/drives/mars, /drives/jupiter, …;
                         the same drive always the same planet) and a place
                         in Thunar's sidebar; skipped at boot if missing
   gnc-drives undo       remove what gnc-drives added (the drives stay as they are)
 
-ONEHAND_DRIVES_NAMES=labels gnc-drives auto: /mnt/<label> instead of planets.
+ONEHAND_DRIVES_NAMES=labels gnc-drives auto: /drives/<label> instead of planets.
 
 Never touched: the disk the system runs from, any disk with Windows on it
 (Windows' own system partitions or BitLocker), USB and removable drives,

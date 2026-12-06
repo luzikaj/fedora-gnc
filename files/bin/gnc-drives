@@ -4,12 +4,13 @@
 #
 #   gnc-drives            what's there and what would happen to each partition
 #   gnc-drives auto       add every data partition to /etc/fstab (asks first):
-#                         each gets a planet of its own (/mars, /jupiter, …;
+#                         each gets a planet of its own under /drives
+#                         (/drives/mars, /drives/jupiter, …;
 #                         the same drive always the same planet) and a place
 #                         in Thunar's sidebar; skipped at boot if missing
 #   gnc-drives undo       remove what gnc-drives added (the drives stay as they are)
 #
-# ONEHAND_DRIVES_NAMES=labels gnc-drives auto: /mnt/<label> instead of planets.
+# ONEHAND_DRIVES_NAMES=labels gnc-drives auto: /drives/<label> instead of planets.
 #
 # Never touched: the disk the system runs from, any disk with Windows on it
 # (Windows' own system partitions or BitLocker), USB and removable drives,
@@ -44,6 +45,7 @@ if [[ $mode == undo ]]; then
     sudo sed -i "/^$(printf '%s' "$BEGIN" | sed 's/[][\/.*^$]/\\&/g')\$/,/^$END\$/d" "$FSTAB"
     sudo systemctl daemon-reload
     for m in "${mnts[@]}"; do sudo rmdir "$m" 2>/dev/null; done   # only if empty
+    sudo rmdir /drives 2>/dev/null
     bm="$HOME/.config/gtk-3.0/bookmarks"
     for m in "${mnts[@]}"; do [[ -f $bm ]] && sed -i "\\#^file://$m\\( \\|\$\\)#d" "$bm"; done
     echo "Removed: ${mnts[*]:-nothing} (the drives' contents are untouched)."
@@ -71,18 +73,19 @@ taken() {   # a mount point that's planned, or exists and isn't an empty folder
     [[ -d $1 && -z "$(ls -A "$1" 2>/dev/null)" ]] && return 1
     return 0
 }
-mountpoint_for() {   # sets MP: /<planet> (or /mnt/<label>), unique
+ROOT=/drives
+mountpoint_for() {   # sets MP: /drives/<planet> (or /drives/<label>), unique
     local base n i k
     if [[ ${ONEHAND_DRIVES_NAMES:-planets} == labels ]]; then
         base="$(printf '%s' "${1:-$2}" | tr -c 'A-Za-z0-9._-' '_' | sed 's/_*$//')"
         [[ -n $base ]] || base="${2:0:8}"
-        MP="/mnt/$base"; n=2
-        while taken "$MP"; do MP="/mnt/${base}_$n"; n=$((n + 1)); done
+        MP="$ROOT/$base"; n=2
+        while taken "$MP"; do MP="$ROOT/${base}_$n"; n=$((n + 1)); done
     else
         # Picked from the UUID, so a drive keeps its planet from run to run.
         i=$(( $(printf '%s' "$2" | cksum | cut -d' ' -f1) % ${#PLANETS[@]} ))
         for ((k = 0; k < ${#PLANETS[@]}; k++)); do
-            MP="/${PLANETS[(i + k) % ${#PLANETS[@]}]}"
+            MP="$ROOT/${PLANETS[(i + k) % ${#PLANETS[@]}]}"
             taken "$MP" || break
         done
         n=2; base="$MP"
@@ -197,7 +200,7 @@ bm="$HOME/.config/gtk-3.0/bookmarks"; mkdir -p "${bm%/*}"; touch "$bm"
 for e in "${plan[@]}"; do
     IFS='|' read -r _ mp fs label _ <<<"$e"
     grep -qxF "file://$mp" "$bm" 2>/dev/null || grep -q "^file://$mp " "$bm" 2>/dev/null \
-        || printf 'file://%s %s\n' "$mp" "${mp#/}${label:+ ($label)}" >> "$bm"
+        || printf 'file://%s %s\n' "$mp" "${mp##*/}${label:+ ($label)}" >> "$bm"
 done
 echo "Backup of the old file: $backup  ·  Undo: gnc-drives undo"
 echo "Linux drives (ext4, btrfs, xfs) keep their own permissions: if you can't write, sudo chown ${SUDO_USER:-$(id -un)}: <folder>"

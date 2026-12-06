@@ -242,10 +242,11 @@ gnc-drives auto     # add them (asks y/N first), mount them now
 gnc-drives undo     # take out what gnc-drives added
 ```
 
-Each data partition gets a planet of its own: `/mars`, `/jupiter`, `/venus`…
+Each data partition gets a planet of its own in `/drives`: `/drives/mars`,
+`/drives/jupiter`…
 (short to type, and the same drive always lands on the same planet). It's
 mounted when first opened, skipped quietly at boot if the drive is gone, and
-added to Thunar's sidebar as "mars (Data)". Prefer `/mnt/<label>`?
+added to Thunar's sidebar as "mars (Data)". Prefer `/drives/<label>`?
 `ONEHAND_DRIVES_NAMES=labels gnc-drives auto`. Left
 alone, always: the disk the system runs from, **any disk with Windows on it**
 (recognised by Windows' own partitions or BitLocker), USB sticks (udiskie's
