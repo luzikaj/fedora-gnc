@@ -18,6 +18,7 @@ CI checks this page is current.
 | [`gnc-lock`](#gnc-lock) | the screen locks by itself when you're away (password to unlock) |  | no |  |
 | [`gnc-login`](#gnc-login) | the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM |  | asks for sudo itself; run it as you |  |
 | [`gnc-monitors`](#gnc-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
+| [`gnc-nvidia`](#gnc-nvidia) | NVIDIA's driver for this card, GPU video decoding, full codecs, niri's VRAM fix |  | `install`, `codecs`, `undo` ask for sudo themselves; run it as you |  |
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
@@ -263,6 +264,29 @@ run it by hand after plugging in a screen. It writes
 remembers which screen is which for gnc-second-screen.
 
 Settings (change here, or put them in ~/.config/environment.d/onehand.conf):
+```
+
+## gnc-nvidia
+
+Installed as `/usr/local/bin/gnc-nvidia`. More in [niri.md](niri.md#nvidia-cards-and-video-codecs).
+
+```
+gnc-nvidia: NVIDIA's own driver and full video codecs (RPM Fusion), set up for niri.
+
+  gnc-nvidia            what's here: the card, which driver it needs, what's
+                        installed and loaded, Secure Boot, codecs (changes nothing)
+  gnc-nvidia install    the driver for this card (asks first), video decoding
+                        on the GPU, full codecs, niri's VRAM fix; then reboot
+  gnc-nvidia codecs     only the codecs (full ffmpeg, @multimedia); any GPU
+  gnc-nvidia undo       remove NVIDIA's driver (back to nouveau); codecs stay
+
+The driver branch comes from the card: RTX 20 / GTX 16 and newer get the
+current one (akmod-nvidia); GTX 9xx / 10xx and Volta the last one for them
+(akmod-nvidia-580xx); older cards stay on nouveau. Force it with
+`install --current` or `install --580xx`.
+Secure Boot on: the akmods signing key is enrolled too (a password now, then
+"Enroll MOK" on the blue screen at the next boot). Every dnf run takes a
+snapshot first, so `gnc-snapshots undo` also takes it back.
 ```
 
 ## gnc-second-screen

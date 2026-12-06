@@ -233,6 +233,8 @@ SYSTEM_FILES=(
     "bin/gnc-lock|/usr/local/bin/gnc-lock"
     "bin/gnc-unpack|/usr/local/bin/gnc-unpack"
     "bin/gnc-drives|/usr/local/bin/gnc-drives"
+    # NVIDIA driver + full codecs on demand (gnc-nvidia install)
+    "bin/gnc-nvidia|/usr/local/bin/gnc-nvidia"
     "bin/gnc-speech|/usr/local/bin/gnc-speech"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
     "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"

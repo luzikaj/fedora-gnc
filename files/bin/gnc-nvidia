@@ -1,0 +1,271 @@
+#!/bin/bash
+# gnc-nvidia: NVIDIA's own driver and full video codecs (RPM Fusion), set up for niri.
+#
+#   gnc-nvidia            what's here: the card, which driver it needs, what's
+#                         installed and loaded, Secure Boot, codecs (changes nothing)
+#   gnc-nvidia install    the driver for this card (asks first), video decoding
+#                         on the GPU, full codecs, niri's VRAM fix; then reboot
+#   gnc-nvidia codecs     only the codecs (full ffmpeg, @multimedia); any GPU
+#   gnc-nvidia undo       remove NVIDIA's driver (back to nouveau); codecs stay
+#
+# The driver branch comes from the card: RTX 20 / GTX 16 and newer get the
+# current one (akmod-nvidia); GTX 9xx / 10xx and Volta the last one for them
+# (akmod-nvidia-580xx); older cards stay on nouveau. Force it with
+# `install --current` or `install --580xx`.
+# Secure Boot on: the akmods signing key is enrolled too (a password now, then
+# "Enroll MOK" on the blue screen at the next boot). Every dnf run takes a
+# snapshot first, so `gnc-snapshots undo` also takes it back.
+
+set -uo pipefail
+B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; D=$'\e[2m'; O=$'\e[0m'
+PROFILE_DIR=/etc/nvidia/nvidia-application-profiles-rc.d
+PROFILE="$PROFILE_DIR/50-limit-free-buffer-pool-in-wayland-compositors.json"
+AKMODS_KEY=/etc/pki/akmods/certs/public_key.der
+
+die()  { printf '%s✗%s %s\n' "$R" "$O" "$*" >&2; exit 1; }
+ok()   { printf '%s✓%s %s\n' "$G" "$O" "$*"; }
+warn() { printf '%s!%s %s\n' "$Y" "$O" "$*"; }
+step() { printf '\n%s==> %s%s\n' "$B" "$*" "$O"; }
+ask()  { local a; read -r -p "$1 [y/N] " a; [[ $a == [yYtT]* ]]; }
+has()  { rpm -q "$1" &>/dev/null; }
+
+usage() { sed -n '2,17s/^# \{0,1\}//p' "$0"; }
+
+mode="${1:-status}"; shift || true
+force=""
+for a in "$@"; do
+    case "$a" in
+        --current) force=current ;;
+        --580xx)   force=580xx ;;
+        *) die "Unknown option: $a (--current or --580xx)" ;;
+    esac
+done
+case "$mode" in
+    status|install|codecs|undo) ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+[[ $EUID -eq 0 ]] && die "Run it as you, not with sudo (it asks for sudo itself)."
+command -v lspci >/dev/null || die "lspci is missing: sudo dnf install pciutils"
+
+# ---------------------------------------------------------------- the card
+# NVIDIA display controllers (VGA 0300, 3D 0302): "name|device id".
+mapfile -t CARDS < <(
+    { lspci -nn -d 10de::0300; lspci -nn -d 10de::0302; } 2>/dev/null \
+    | sed -nE 's/^[0-9a-f:.]+ [^:]+: (.*) \[10de:([0-9a-f]{4})\].*/\1|\2/p'
+)
+
+# Which branch a device id needs. PCI ids climb with each generation:
+# Turing starts at 1e00 (RTX 20, GTX 16); Maxwell (1340) to Volta stop below it.
+branch_for() {
+    local id=$((16#$1))
+    if   (( id >= 16#1e00 )); then echo current
+    elif (( id >= 16#1340 )); then echo 580xx
+    else echo none
+    fi
+}
+
+BRANCH=""
+if ((${#CARDS[@]})); then
+    BRANCH="$(branch_for "${CARDS[0]##*|}")"
+fi
+[[ -n $force ]] && BRANCH=$force
+
+pkgs_for() {   # the packages of a branch
+    case "$1" in
+        current) echo akmod-nvidia xorg-x11-drv-nvidia xorg-x11-drv-nvidia-cuda ;;
+        580xx)   echo akmod-nvidia-580xx xorg-x11-drv-nvidia-580xx xorg-x11-drv-nvidia-580xx-cuda ;;
+    esac
+}
+installed_branch() {
+    if   has akmod-nvidia-580xx; then echo 580xx
+    elif has akmod-nvidia || has akmod-nvidia-open; then echo current
+    fi
+}
+secure_boot() { mokutil --sb-state 2>/dev/null | grep -q 'SecureBoot enabled'; }
+key_enrolled() { [[ -r $AKMODS_KEY ]] && mokutil --test-key "$AKMODS_KEY" 2>/dev/null | grep -q 'already enrolled'; }
+rpmfusion_on() {
+    compgen -G '/etc/yum.repos.d/rpmfusion-nonfree*.repo' >/dev/null \
+        && grep -qs '^enabled=1' /etc/yum.repos.d/rpmfusion-nonfree.repo /etc/yum.repos.d/rpmfusion-nonfree-updates.repo
+}
+running_kernel_module() {   # version of the nvidia module built for this kernel, if any
+    modinfo -k "$(uname -r)" -F version nvidia 2>/dev/null
+}
+
+# ---------------------------------------------------------------- status
+show_status() {
+    printf '%sCard%s\n' "$B" "$O"
+    if ((${#CARDS[@]} == 0)); then
+        echo "  No NVIDIA card here (in a VM, NVIDIA's driver isn't needed)."
+    else
+        for c in "${CARDS[@]}"; do echo "  ${c%|*}  ${D}[10de:${c##*|}]${O}"; done
+        case "$BRANCH" in
+            current) echo "  Needs: the current driver (akmod-nvidia)" ;;
+            580xx)   echo "  Needs: the 580xx driver (the last one for Maxwell, Pascal, Volta)" ;;
+            none)    echo "  Too old for NVIDIA's current drivers: nouveau (already in use) is the one to keep" ;;
+        esac
+    fi
+
+    printf '\n%sDriver%s\n' "$B" "$O"
+    local ib v; ib="$(installed_branch)"
+    if [[ -n $ib ]]; then
+        echo "  Installed: $ib branch"
+        v="$(running_kernel_module)"
+        [[ -n $v ]] && echo "  Built for this kernel: $v" \
+                    || warn "Not built for this kernel yet (sudo akmods --force, or wait a few minutes after an update)"
+    else
+        echo "  NVIDIA's driver isn't installed"
+    fi
+    if   [[ -d /sys/module/nvidia ]]; then echo "  In use now: nvidia $(cat /sys/module/nvidia/version 2>/dev/null)"
+    elif [[ -d /sys/module/nouveau ]]; then echo "  In use now: nouveau (open, slower; no CUDA)"
+    else echo "  In use now: neither nvidia nor nouveau"
+    fi
+
+    printf '\n%sSecure Boot%s\n' "$B" "$O"
+    if secure_boot; then
+        key_enrolled && echo "  On; the akmods key is enrolled" \
+                     || echo "  On; the akmods key isn't enrolled yet (gnc-nvidia install does it)"
+    else
+        echo "  Off (nothing to sign)"
+    fi
+
+    printf '\n%sVideo%s\n' "$B" "$O"
+    has ffmpeg && echo "  Codecs: full ffmpeg (H.264, HEVC, AAC …)" \
+               || echo "  Codecs: ffmpeg-free (some formats won't play): gnc-nvidia codecs"
+    has libva-nvidia-driver && echo "  GPU video decoding (VA-API): on" \
+                            || echo "  GPU video decoding (VA-API): off"
+    [[ -f $PROFILE ]] && echo "  niri VRAM fix: on" || echo "  niri VRAM fix: off"
+    echo
+}
+
+# ---------------------------------------------------------------- pieces
+enable_rpmfusion() {
+    rpmfusion_on && return 0
+    step "RPM Fusion (free + nonfree)"
+    local v; v="$(rpm -E %fedora)"
+    sudo dnf install -y \
+        "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$v.noarch.rpm" \
+        "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$v.noarch.rpm" \
+        || die "Couldn't enable RPM Fusion"
+    # Some RPM Fusion repo files come disabled (e.g. after an Ultramarine install).
+    sudo dnf config-manager setopt rpmfusion-nonfree.enabled=1 rpmfusion-nonfree-updates.enabled=1 &>/dev/null || true
+}
+
+install_codecs() {
+    enable_rpmfusion
+    step "Full codecs"
+    if has ffmpeg; then
+        ok "full ffmpeg already installed"
+    else
+        sudo dnf swap -y ffmpeg-free ffmpeg --allowerasing || warn "ffmpeg swap failed"
+    fi
+    sudo dnf update -y @multimedia --setopt=install_weak_deps=False \
+        --exclude=PackageKit-gstreamer-plugin || warn "@multimedia update failed"
+}
+
+enroll_key() {
+    secure_boot || return 0
+    step "Secure Boot: the key that signs the driver"
+    has akmods || sudo dnf install -y akmods mokutil || die "Couldn't install akmods"
+    [[ -r $AKMODS_KEY ]] || sudo kmodgenca -a || die "Couldn't make the signing key"
+    if key_enrolled; then ok "key already enrolled"; return 0; fi
+    echo "Pick a one-time password (you type it once more at the next boot)."
+    sudo mokutil --import "$AKMODS_KEY" || die "Couldn't queue the key"
+    NEED_MOK=true
+}
+
+niri_vram_fix() {
+    # niri's wiki (Nvidia, "High VRAM usage fix"): the driver keeps freed
+    # buffers, so niri can hold ~1 GiB of VRAM instead of ~100 MiB.
+    [[ -f $PROFILE ]] && return 0
+    sudo mkdir -p "$PROFILE_DIR"
+    sudo tee "$PROFILE" >/dev/null <<'JSON'
+{
+    "rules": [
+        {
+            "pattern": { "feature": "procname", "matches": "niri" },
+            "profile": "Limit Free Buffer Pool On Wayland Compositors"
+        }
+    ],
+    "profiles": [
+        {
+            "name": "Limit Free Buffer Pool On Wayland Compositors",
+            "settings": [ { "key": "GLVidHeapReuseRatio", "value": 0 } ]
+        }
+    ]
+}
+JSON
+    ok "niri VRAM fix: $PROFILE"
+}
+
+# ---------------------------------------------------------------- modes
+case "$mode" in
+status)
+    show_status
+    ;;
+
+codecs)
+    install_codecs
+    printf '\n%sDONE%s codecs\n' "$G$B" "$O"
+    ;;
+
+install)
+    ((${#CARDS[@]})) || [[ -n $force ]] || die "No NVIDIA card found (force with --current or --580xx)."
+    [[ $BRANCH == none ]] && die "This card is too old for NVIDIA's current drivers; nouveau is the one to keep."
+    show_status
+    other="$(installed_branch)"
+    if [[ -n $other && $other != "$BRANCH" ]]; then
+        warn "The $other branch is installed; it will be replaced by $BRANCH."
+    fi
+    ask "Install the $BRANCH driver, GPU video decoding, full codecs and niri's VRAM fix?" || exit 0
+
+    NEED_MOK=false
+    enable_rpmfusion
+    enroll_key
+
+    step "Kernel headers for the running kernel (to build the driver)"
+    sudo dnf install -y kernel-devel-"$(uname -r)" 2>/dev/null \
+        || sudo dnf install -y kernel-devel || warn "kernel-devel: install it if the build fails"
+
+    step "NVIDIA driver ($BRANCH)"
+    [[ -n $other && $other != "$BRANCH" ]] && sudo dnf remove -y '*nvidia*' --exclude=nvidia-gpu-firmware
+    # shellcheck disable=SC2046
+    sudo dnf install -y $(pkgs_for "$BRANCH") || die "Driver install failed"
+    # Keep it from going away with `dnf autoremove`.
+    sudo dnf mark user "$(pkgs_for "$BRANCH" | cut -d' ' -f1)" &>/dev/null || true
+
+    step "GPU video decoding (VA-API)"
+    sudo dnf install -y libva-nvidia-driver libva-utils || warn "libva-nvidia-driver failed"
+
+    install_codecs
+    step "niri"
+    niri_vram_fix
+
+    step "Building the driver for this kernel (a few minutes)"
+    sudo akmods --force --kernels "$(uname -r)" || warn "akmods reported a problem"
+    v="$(running_kernel_module)"
+    echo
+    if [[ -n $v ]]; then
+        printf '%sDONE%s NVIDIA %s built. Reboot to use it.\n' "$G$B" "$O" "$v"
+    else
+        printf '%sCHECK%s The driver isn'"'"'t built yet. Look at:\n' "$Y$B" "$O"
+        echo "  sudo find /var/cache/akmods -name '.last.log' -path '*nvidia*' -exec tail -40 {} \\;"
+        echo "Don't reboot until it shows up in: modinfo -F version nvidia"
+    fi
+    if $NEED_MOK; then
+        echo
+        echo "${B}At the next boot${O} a blue screen appears: Enroll MOK → Continue → Yes →"
+        echo "the password you just picked → Reboot. (Arrows + Enter.) Skip it and the"
+        echo "driver won't load."
+    fi
+    ;;
+
+undo)
+    ib="$(installed_branch)"
+    [[ -n $ib ]] || { echo "NVIDIA's driver isn't installed; nothing to undo."; exit 0; }
+    ask "Remove NVIDIA's driver ($ib) and go back to nouveau? (codecs stay)" || exit 0
+    sudo dnf remove -y '*nvidia*' --exclude=nvidia-gpu-firmware || die "Remove failed"
+    sudo rm -f "$PROFILE"
+    printf '\n%sDONE%s Reboot to use nouveau.\n' "$G$B" "$O"
+    ;;
+esac
