@@ -591,6 +591,7 @@ command = "\$greeter"
 user = "greetd"
 GREETD
     systemctl enable greetd.service
+    mkdir -p /etc/onehand; echo greetd > /etc/onehand/login-choice
     systemctl set-default graphical.target
 fi
 

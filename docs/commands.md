@@ -236,6 +236,10 @@ gnc-login: choose the login screen: the kit's (greetd) or the one you had.
   gnc-login back        back to the login screen you had before (SDDM on
                         Ultramarine / KDE, GDM on GNOME, …)
 
+Your choice is remembered (/etc/onehand/login-choice): when a system
+upgrade (e.g. Ultramarine 44 -> 45) switches to its own login screen
+(SDDM, Plasma Login), gnc-update puts yours back.
+
 The change shows from the next boot (switching now would end your session).
 Nothing is uninstalled, so `gnc-login back` always works. If the new login
 screen doesn't come up: Ctrl + Alt + F3, log in, gnc-login back, sudo reboot.

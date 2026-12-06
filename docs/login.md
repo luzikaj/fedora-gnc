@@ -12,13 +12,19 @@ The kit only sets right-handed Dvorak there. To switch, use `gnc-login`:
 gnc-login             # which login screen is in use
 gnc-login greetd      # the kit's: the Noctalia screen (text login as the fallback)
 gnc-login text        # the kit's text login only
-gnc-login back        # back to the one you had (SDDM, GDM, …)
+gnc-login back        # back to the one you had (SDDM, Plasma Login, GDM, …)
 ```
 
 Run it as yourself (it asks for sudo). The change shows from the **next boot**;
 switching straight away would end your session. Nothing is uninstalled, so
 `gnc-login back` always works; the one you had is remembered in
 `/etc/onehand/previous-login`.
+
+Your choice is kept in `/etc/onehand/login-choice`. A system upgrade (such as
+Ultramarine 44 → 45) may switch to its own login screen, SDDM or the newer
+**Plasma Login** (the KDE one with a clock, a round avatar and Uśpij /
+Uruchom ponownie / Wyłącz). If yours was the kit's, the next `gnc-update`
+switches back; from the next boot you see the Noctalia screen again.
 
 ## If the new login screen doesn't come up
 

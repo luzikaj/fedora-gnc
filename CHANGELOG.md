@@ -10,6 +10,10 @@ Newest first. Note what changed and why; the ISO name carries the build date.
   the signing key under Secure Boot and waits for the build;
   `gnc-nvidia codecs` does only the codecs, `gnc-nvidia undo` goes back to
   nouveau. See docs/niri.md, "NVIDIA cards and video codecs".
+- Login screen: after the Ultramarine 45 upgrade the KDE login screen
+  (Plasma Login) came back instead of the kit's. `gnc-login` now knows Plasma
+  Login and remembers your choice (`/etc/onehand/login-choice`); when a
+  system upgrade switches the login screen, `gnc-update` puts the kit's back.
 - `gnc-version` checks for a newer kit through GitHub's public API too (no
   clone or `gh auth login` needed), shows the release underneath ("on
   Ultramarine 45"), and no longer ends in an error when it can't check.

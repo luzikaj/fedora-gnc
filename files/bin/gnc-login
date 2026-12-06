@@ -9,12 +9,17 @@
 #   gnc-login back        back to the login screen you had before (SDDM on
 #                         Ultramarine / KDE, GDM on GNOME, …)
 #
+# Your choice is remembered (/etc/onehand/login-choice): when a system
+# upgrade (e.g. Ultramarine 44 -> 45) switches to its own login screen
+# (SDDM, Plasma Login), gnc-update puts yours back.
+#
 # The change shows from the next boot (switching now would end your session).
 # Nothing is uninstalled, so `gnc-login back` always works. If the new login
 # screen doesn't come up: Ctrl + Alt + F3, log in, gnc-login back, sudo reboot.
 
 set -euo pipefail
 PREV_FILE=/etc/onehand/previous-login
+CHOICE_FILE=/etc/onehand/login-choice
 TUI='tuigreet --time --remember --remember-session --asterisks --sessions /usr/share/wayland-sessions --cmd niri-session'
 
 info() { printf '\e[1;34m==>\e[0m %s\n' "$*"; }
@@ -36,6 +41,7 @@ describe() {
                 else echo "greetd: Noctalia login screen (text login if it can't start)"; fi
             else echo "greetd: text login (tuigreet)"; fi ;;
         sddm) echo "SDDM (the KDE / Ultramarine login screen)" ;;
+        plasmalogin|plasma-login*) echo "Plasma Login (the new KDE / Ultramarine login screen)" ;;
         gdm)  echo "GDM (the GNOME login screen)" ;;
         none) echo "none (text console login)" ;;
         *)    echo "$dm" ;;
@@ -60,7 +66,7 @@ dm="$(current)"
 if [[ "$mode" == back ]]; then
     prev="$(cat "$PREV_FILE" 2>/dev/null || true)"
     if [[ -z "$prev" ]]; then
-        for d in sddm gdm lightdm lxdm; do
+        for d in plasmalogin plasma-login sddm gdm lightdm lxdm; do
             systemctl cat "$d.service" >/dev/null 2>&1 && { prev="$d"; break; }
         done
     fi
@@ -70,6 +76,7 @@ if [[ "$mode" == back ]]; then
     info "Switching the login screen: $dm -> $prev"
     [[ "$dm" == none ]] || sudo systemctl disable "$dm.service"
     sudo systemctl enable --force "$prev.service"
+    echo back | sudo tee "$CHOICE_FILE" >/dev/null
     ok "from the next boot: $prev. Reboot when it suits you: sudo reboot"
     exit 0
 fi
@@ -116,6 +123,7 @@ if [[ "$dm" != greetd ]]; then
     [[ "$dm" == none ]] || sudo systemctl disable "$dm.service"
     sudo systemctl enable --force greetd.service
 fi
+echo greetd | sudo tee "$CHOICE_FILE" >/dev/null
 command -v restorecon >/dev/null && sudo restorecon -R /etc/greetd /etc/onehand 2>/dev/null || true
 
 if $noctalia; then ok "from the next boot: the Noctalia login screen (text login if it can't start)"

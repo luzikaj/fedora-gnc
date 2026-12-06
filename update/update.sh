@@ -499,7 +499,19 @@ if ! $DRY && { [[ -z "$bs_choice" ]] \
 else
     ok "boot screen: ${bs_choice:-onehand} (switch: gnc-bootscreen onehand | fedora)"
 fi
-if [[ -L /etc/systemd/system/display-manager.service ]] \
+# A system upgrade (Ultramarine 44 -> 45) can switch to its own login screen
+# (SDDM, Plasma Login). If the kit's was chosen, put it back.
+dm_now="$(basename "$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null)" .service 2>/dev/null)"
+if [[ "$(cat /etc/onehand/login-choice 2>/dev/null)" == greetd && "$dm_now" != greetd ]] \
+   && [[ -f /etc/greetd/config.toml ]] && systemctl cat greetd.service >/dev/null 2>&1; then
+    if $DRY; then printf '    [dry-run] login screen: %s -> greetd (your choice)\n' "${dm_now:-none}"
+    else
+        [[ -n $dm_now && $dm_now != display-manager ]] && sudo systemctl disable "$dm_now.service" 2>/dev/null
+        sudo systemctl enable --force greetd.service >/dev/null 2>&1 \
+            && ok "login screen: back to the kit's (the system upgrade had switched to ${dm_now:-another}); from the next boot" \
+            || warn "login screen: couldn't switch back to greetd (run gnc-login greetd)"
+    fi
+elif [[ -L /etc/systemd/system/display-manager.service ]] \
    && ! systemctl is-enabled --quiet greetd.service 2>/dev/null; then
     ok "login screen: $(basename "$(readlink -f /etc/systemd/system/display-manager.service)" .service) kept; the kit's: gnc-login greetd (docs: login.md)"
 fi
