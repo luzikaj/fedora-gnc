@@ -26,7 +26,7 @@ note() { printf '  \e[2m%s\e[0m\n' "$*"; }
 section() { printf '\n\e[1m%s\e[0m\n' "$*"; }
 
 keymap_exists() {
-    find /usr/lib/kbd/keymaps /lib/kbd/keymaps -name "$1.map*" 2>/dev/null | grep -q .
+    [[ -n "$(find /usr/lib/kbd/keymaps /lib/kbd/keymaps -name "$1.map*" -print -quit 2>/dev/null)" ]]
 }
 best_console_map() {
     local m; for m in "${CONSOLE_MAPS[@]}"; do keymap_exists "$m" && { echo "$m"; return; }; done

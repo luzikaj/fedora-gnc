@@ -17,7 +17,9 @@ case "$action" in
     ""|-h|--help) sed -n '2,12s/^# \{0,1\}//p' "$0"; exit 0 ;;
 esac
 
-running() { busctl --user list --no-pager 2>/dev/null | grep -q "^$APP "; }
+# Read the whole list into a variable: piping into grep -q would end busctl
+# early and, with pipefail, report "not running" when it is.
+running() { local l; l="$(busctl --user list --no-pager 2>/dev/null)"; [[ $'\n'"$l" == *$'\n'"$APP "* ]]; }
 
 if ! running; then
     flatpak info "$APP" >/dev/null 2>&1 || {

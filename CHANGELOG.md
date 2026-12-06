@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-06
+- Fix: `gnc-speech` said "Speech Note didn't start" while it was running, and
+  `gnc-keyboard-check` could miss an installed console keymap: both piped a
+  long list into `grep -q`, which with `pipefail` counts as a failure.
 - Fix: Mod + c opened Speech Note's window instead of dictating when Speech
   Note wasn't running (and closing that window quit it). The keys now run
   `gnc-speech`, which starts Speech Note in the tray first and waits for it;
