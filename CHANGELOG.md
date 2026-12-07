@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-07
+- Login screen on two screens: the Noctalia login screen showed on both but
+  took the keyboard only on the BenQ. `gnc-login screen` pins it to the main
+  screen (ASUS, `ONEHAND_MAIN_MONITOR`); `gnc-update` does it once by itself
+  when two screens are connected; `gnc-login screen all` undoes it.
 - **Luciole**, Noctalia's file manager, from Terra: **Mod + F6** (Thunar
   when it isn't installed), Columns view, Ctrl + e / d up / into a folder,
   Ctrl + h / t down / up in lists, F12 hidden files, Ctrl + j new tab. It also

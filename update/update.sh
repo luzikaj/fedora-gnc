@@ -513,6 +513,16 @@ fi
 # A system upgrade (Ultramarine 44 -> 45) can switch to its own login screen
 # (SDDM, Plasma Login). If the kit's was chosen, put it back.
 dm_now="$(basename "$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null)" .service 2>/dev/null)"
+# Two screens: the Noctalia login screen takes the keyboard on one only, so
+# pin it to the main screen (once; gnc-login screen all undoes it).
+if [[ $dm_now == greetd ]] && grep -qs gnc-greeter /etc/greetd/config.toml \
+   && [[ -f /var/lib/noctalia-greeter/greeter.toml ]] \
+   && ! sudo grep -qs 'gnc-login screen' /var/lib/noctalia-greeter/greeter.toml \
+   && [[ -n ${NIRI_SOCKET:-} ]] \
+   && (( $(niri msg --json outputs 2>/dev/null | jq 'length' 2>/dev/null || echo 0) > 1 )); then
+    if $DRY; then printf '    [dry-run] gnc-login screen (login screen on the main screen only)\n'
+    else /usr/local/bin/gnc-login screen || warn "couldn't pin the login screen to the main screen (gnc-login screen)"; fi
+fi
 # Machines already on greetd (the ISO, an earlier setup): record that choice.
 if [[ "$dm_now" == greetd && ! -e /etc/onehand/login-choice ]]; then
     run sudo sh -c 'mkdir -p /etc/onehand && echo greetd > /etc/onehand/login-choice'

@@ -241,6 +241,11 @@ gnc-login: choose the login screen: the kit's (greetd) or the one you had.
   gnc-login text        the kit's text login (tuigreet) only
   gnc-login back        back to the login screen you had before (SDDM on
                         Ultramarine / KDE, GDM on GNOME, …)
+  gnc-login screen      the Noctalia login screen only on your main screen
+                        (ONEHAND_MAIN_MONITOR, ASUS; run it in niri). With
+                        two screens it otherwise shows on both, and only
+                        one takes the keyboard
+  gnc-login screen all  on every screen again
 
 Your choice is remembered (/etc/onehand/login-choice): when a system
 upgrade (e.g. Ultramarine 44 -> 45) switches to its own login screen

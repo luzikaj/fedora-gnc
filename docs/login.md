@@ -37,6 +37,20 @@ The Noctalia screen writes why it fell back to the text login to
 `/var/log/noctalia-greeter/gnc-greeter.log`. To keep the text login for good:
 `gnc-login text` (or `sudo touch /etc/onehand/text-login`).
 
+## Two screens
+
+The Noctalia login screen shows on every screen but takes the keyboard on
+one only, not always the one in front of you. `gnc-update` pins it to the
+main screen (ASUS; the `ONEHAND_MAIN_MONITOR` setting, as for gnc-monitors)
+when two screens are connected; by hand, inside niri:
+
+```
+gnc-login screen        # only on the main screen, from the next login screen
+gnc-login screen all    # on every screen again
+```
+
+It's the `[output] name` line in `/var/lib/noctalia-greeter/greeter.toml`.
+
 ## Keyboard
 
 The text login uses the console's keyboard layout, the Noctalia screen and

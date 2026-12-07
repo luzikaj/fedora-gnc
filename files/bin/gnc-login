@@ -8,6 +8,11 @@
 #   gnc-login text        the kit's text login (tuigreet) only
 #   gnc-login back        back to the login screen you had before (SDDM on
 #                         Ultramarine / KDE, GDM on GNOME, …)
+#   gnc-login screen      the Noctalia login screen only on your main screen
+#                         (ONEHAND_MAIN_MONITOR, ASUS; run it in niri). With
+#                         two screens it otherwise shows on both, and only
+#                         one takes the keyboard
+#   gnc-login screen all  on every screen again
 #
 # Your choice is remembered (/etc/onehand/login-choice): when a system
 # upgrade (e.g. Ultramarine 44 -> 45) switches to its own login screen
@@ -54,13 +59,63 @@ case "$mode" in
         echo "Login screen: $(describe)"
         [[ -r "$PREV_FILE" ]] && echo "Before the kit's: $(cat "$PREV_FILE")  (gnc-login back)"
         exit 0 ;;
-    greetd|text|back) ;;
+    greetd|text|back|screen) ;;
     -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-    *) die "Unknown: $mode (gnc-login, gnc-login greetd, gnc-login text, gnc-login back)" ;;
+    *) die "Unknown: $mode (gnc-login, gnc-login greetd, gnc-login text, gnc-login back, gnc-login screen)" ;;
 esac
 [[ $EUID -ne 0 ]] || die "Run it as yourself; it asks for sudo."
 sudo -v || die "This needs sudo."
 dm="$(current)"
+
+# ------------------------------------------------------------------ screen
+# The Noctalia greeter shows on every screen, but takes the keyboard on one
+# only; pinning it to the main screen ([output] name) leaves no doubt.
+GTOML=/var/lib/noctalia-greeter/greeter.toml
+set_output_name() {   # $1 connector name, or empty to remove the pin
+    sudo python3 -I - "$GTOML" "$1" <<'PY'
+import sys
+path, name = sys.argv[1], sys.argv[2]
+try: lines = open(path).read().split("\n")
+except FileNotFoundError: lines = []
+out, sec, placed = [], None, False
+for l in lines:
+    t = l.strip()
+    if t.startswith("[") and t.endswith("]"):
+        sec = t
+        out.append(l)
+        if sec == "[output]" and name and not placed:
+            out.append('name = "%s"   # gnc-login screen' % name); placed = True
+        continue
+    if sec == "[output]" and t.replace(" ", "").startswith("name="):
+        continue
+    out.append(l)
+if name and not placed:
+    while out and out[-1] == "": out.pop()
+    out += ["", "# The login screen only here (gnc-login screen; gnc-login screen all undoes it)",
+            "[output]", 'name = "%s"   # gnc-login screen' % name, ""]
+open(path, "w").write("\n".join(out))
+PY
+    sudo chown greetd:greetd "$GTOML" 2>/dev/null || true
+}
+if [[ "$mode" == screen ]]; then
+    [[ -f $GTOML ]] || die "The Noctalia login screen isn't set up (gnc-login greetd first)."
+    if [[ "${2:-}" == all ]]; then
+        set_output_name ""; ok "the login screen shows on every screen again (from the next login screen)"; exit 0
+    fi
+    json="$(niri msg --json outputs 2>/dev/null)" || die "Run it inside niri (it asks niri which screen is which)."
+    want="${ONEHAND_MAIN_MONITOR:-ASUS}"
+    name="$(jq -r --arg w "${want,,}" 'to_entries[] | select(((.value.make // "") + " " + (.value.model // "")) | ascii_downcase | contains($w)) | .key' <<<"$json" | head -n1)"
+    if [[ -z $name ]]; then
+        name="$(niri msg --json focused-output 2>/dev/null | jq -r '.name // empty')"
+        [[ -n $name ]] && warn "no screen matches \"$want\" (ONEHAND_MAIN_MONITOR); using the focused one, $name"
+    fi
+    [[ -n $name ]] || die "Couldn't tell which screen is the main one."
+    desc="$(jq -r --arg n "$name" '.[$n] | ((.make // "") + " " + (.model // ""))' <<<"$json")"
+    set_output_name "$name"
+    ok "the login screen only on $name ($desc), from the next time it shows (log out or reboot)"
+    echo "    Wrong screen? ONEHAND_MAIN_MONITOR=<maker or model> gnc-login screen   ·   undo: gnc-login screen all"
+    exit 0
+fi
 
 # ------------------------------------------------------------------ back
 if [[ "$mode" == back ]]; then
