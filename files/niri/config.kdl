@@ -33,7 +33,8 @@
 //   Free keys    c dictate into the window (Speech Note)   i stop dictating
 //                a read the clipboard aloud   x stop reading / cancel
 //                z move the whole workspace to the other monitor
-//   Far away     Pause force-close (kills the app; deliberately hard to hit)
+//   Far away     F4 force-close (kills the app; deliberately a stretch)
+//   F5           pass all keys to the app (VMs, remote desktops); again = back
 //   Arrows       volume up / down, Left mute, Right play/pause
 //   F9 F10 F12   screenshot: window / selection / whole screen
 //   F11          audio devices (pavucontrol)
@@ -232,7 +233,9 @@ binds {
     // Break reminders: pause for an hour (meetings, deadlines); press again to resume.
     Mod+comma repeat=false hotkey-overlay-title="Pause break reminders [,]" { spawn "gnc-breaks" "pause"; }
 
-    Mod+Pause repeat=false hotkey-overlay-title="Force close app [Pause]" { spawn-sh "kill $(niri msg --json focused-window | jq -r .pid)"; }
+    // F4 (the G413 and the ThinkPad have no Pause key); Pause still works where there is one.
+    Mod+F4 repeat=false hotkey-overlay-title="Force close app [F4]" { spawn-sh "kill $(niri msg --json focused-window | jq -r .pid)"; }
+    Mod+Pause repeat=false hotkey-overlay-title=null { spawn-sh "kill $(niri msg --json focused-window | jq -r .pid)"; }
 
     // ------------------------------------------------ screenshots & misc
     // The same on the F-keys, nearer the right hand: F9 window, F10 a
@@ -240,7 +243,10 @@ binds {
     Mod+F9  repeat=false hotkey-overlay-title="Screenshot: window [F9]"    { screenshot-window; }
     Mod+F10 repeat=false hotkey-overlay-title="Screenshot: selection [F10]" { screenshot; }
     Mod+F12 repeat=false hotkey-overlay-title="Screenshot: screen [F12]"  { screenshot-screen; }
-    Mod+Scroll_Lock allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    // Pass all keys to the app (a VM, a remote desktop) and back: F5, never
+    // swallowed by the app itself. Scroll Lock too, on keyboards that have one.
+    Mod+F5 allow-inhibiting=false hotkey-overlay-title="Pass all keys to the app / back [F5]" { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Scroll_Lock allow-inhibiting=false hotkey-overlay-title=null { toggle-keyboard-shortcuts-inhibit; }
 
     // Mouse wheel, for the times you do grab the mouse.
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }

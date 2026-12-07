@@ -153,8 +153,8 @@ Details: [Speech Note](speech-note.md).
 | Mod + F6 | files: Luciole ([luciole.md](luciole.md)); Thunar when it isn't installed |
 | Mod + F7 | passwords: KeePassXC ([keepassxc.md](keepassxc.md)) |
 | Mod + `,` | pause the break reminders for an hour; again: back on (see below) [V] |
-| Mod + Pause | force-close an app that won't close (far away on purpose) |
-| Mod + Scroll Lock | pass all keys to the app (for remote desktops, VMs); press again to get them back |
+| Mod + F4 | force-close an app that won't close (a stretch on purpose; Pause too, where there is one) |
+| Mod + F5 | pass all keys to the app (for remote desktops, VMs); press again to get them back (Scroll Lock too, where there is one) |
 | Mod + mouse wheel | workspace up / down |
 
 Media, volume and brightness keys on the keyboard work as usual, with an

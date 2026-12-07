@@ -22,7 +22,7 @@ niri_cards = [
  ("Sound · shell", [(niri("↑","↓"), "Volume"), (niri("←"), "Mute"), (niri("→"), "Play / pause"),
              (niri("F11"), "Audio devices"), (niri("[","]"), "Notifs / clipboard"), (niri("PgDn"), "Settings"),
              (niri("F6"), "Files")]),
- ("Emergency · Misc", [(niri("Pause"), "Force close app"), (niri("ScrLk"), "Unblock shortcuts"), (niri("F9","F10"), "Shot: window / area"),
+ ("Emergency · Misc", [(niri("F4"), "Force close app"), (niri("F5"), "Keys to app / back"), (niri("F9","F10"), "Shot: window / area"),
              (niri("F12"), "Shot: screen"), (niri("F8"), "Power menu"), (niri(","), "Pause breaks"),
              (niri("F7"), "Passwords")]),
 ]

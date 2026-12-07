@@ -20,7 +20,7 @@ themselves when virt-manager connects.
 
 | Keys | Action |
 |---|---|
-| **Mod + Scroll Lock** | **send all keys to the VM**, including Mod + … shortcuts. Press again to get your shortcuts back. |
+| **Mod + F5** | **send all keys to the VM**, including Mod + … shortcuts. Press again to get your shortcuts back. |
 | Mod + `n` / `w` | from another workspace: up / down to `vm` |
 | F10 | open the menu bar of virt-manager (then arrows, Enter) |
 | Tab / Shift+Tab, arrows, Space, Enter | move through dialogs (Shift: tap Right Shift) |
@@ -35,7 +35,7 @@ Two things the one-handed setup changes:
   **Left Ctrl + Left Alt**, both on the left. Change it once:
   **Edit → Preferences → Console → Grab keys**, then press a combination
   you can reach (for example Right Ctrl + Menu). Or simply leave the VM
-  window: with Mod + Scroll Lock off, Mod + `e h t d` always works.
+  window: with Mod + F5 off, Mod + `e h t d` always works.
 
 ## Keyboard inside the guest
 
@@ -89,6 +89,6 @@ choose an ISO, start. Its 3D switch is under the VM's **Preferences →
 | A password prompt after all | your user isn't in `wheel`: `sudo usermod -aG wheel $USER`, log out and in |
 | Black screen in a niri guest, or Ghostty closes | 3D is off: Video → Virtio + 3D acceleration, Display → OpenGL |
 | "OpenGL is not supported" when starting with 3D | the host's GPU driver lacks it: turn 3D off for that VM |
-| Mod + key goes to the host instead of the VM | press **Mod + Scroll Lock** first |
+| Mod + key goes to the host instead of the VM | press **Mod + F5** first |
 | Wrong letters in the guest | the guest's layout isn't right-handed Dvorak (see above) |
 | No network in the guest | `sudo virsh net-start default && sudo virsh net-autostart default` |

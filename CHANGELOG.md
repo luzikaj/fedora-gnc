@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-07
+- The G413 TKL (and the ThinkPad) have no Scroll Lock or Pause: "pass all
+  keys to the app" (VMs) is now **Mod + F5**, force-close **Mod + F4**. The
+  old keys still work where they exist. Wallpaper, trainer and docs follow.
 - Login screen on two screens: the Noctalia login screen showed on both but
   took the keyboard only on the BenQ. `gnc-login screen` pins it to the main
   screen (ASUS, `ONEHAND_MAIN_MONITOR`); `gnc-update` does it once by itself
