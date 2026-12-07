@@ -87,6 +87,13 @@ window-rule {
     match app-id=r#"^xdg-desktop-portal"#
     open-floating true
 }
+window-rule {
+    // Luciole's Open / Save windows (it draws the file pickers when installed)
+    match app-id=r#"^dev\.noctalia\.luciole-chooser$"#
+    open-floating true
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 720; }
+}
 
 // ---- window list (Mod + .) and the long break: small floating boxes in the middle
 window-rule {

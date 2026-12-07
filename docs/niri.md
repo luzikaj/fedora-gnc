@@ -150,6 +150,7 @@ Details: [Speech Note](speech-note.md).
 | Mod + F10 | **screenshot of a selected area** |
 | Mod + F12 | **screenshot of the whole screen** |
 | Mod + F11 | audio devices (speakers, headphones, microphone) |
+| Mod + F6 | files: Luciole ([luciole.md](luciole.md)); Thunar when it isn't installed |
 | Mod + F7 | passwords: KeePassXC ([keepassxc.md](keepassxc.md)) |
 | Mod + `,` | pause the break reminders for an hour; again: back on (see below) [V] |
 | Mod + Pause | force-close an app that won't close (far away on purpose) |
@@ -246,7 +247,7 @@ Each data partition gets a planet of its own in `/drives`: `/drives/mars`,
 `/drives/jupiter`…
 (short to type, and the same drive always lands on the same planet). It's
 mounted when first opened, skipped quietly at boot if the drive is gone, and
-added to Thunar's sidebar as "mars (Data)". Prefer `/drives/<label>`?
+added to the file managers' sidebar as "mars (Data)". Prefer `/drives/<label>`?
 `ONEHAND_DRIVES_NAMES=labels gnc-drives auto`. Left
 alone, always: the disk the system runs from, **any disk with Windows on it**
 (recognised by Windows' own partitions or BitLocker), USB sticks (udiskie's
@@ -289,7 +290,7 @@ gnc-nvidia undo       # back to nouveau (codecs stay)
 
 ## File dialogs (Open / Save as)
 
-They come from the GTK portal and float in the middle of the screen. GNOME's
+They come from Luciole (Noctalia's file manager) or, without it, the GTK portal, and float in the middle of the screen. GNOME's
 portal, niri's default, needs Nautilus for them, which the kit doesn't
 install, so `~/.config/xdg-desktop-portal/niri-portals.conf` sends them to
 GTK. A dialog doesn't open? `systemctl --user restart xdg-desktop-portal`,

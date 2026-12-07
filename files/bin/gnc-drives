@@ -7,7 +7,7 @@
 #                         each gets a planet of its own under /drives
 #                         (/drives/mars, /drives/jupiter, …;
 #                         the same drive always the same planet) and a place
-#                         in Thunar's sidebar; skipped at boot if missing
+#                         in the file managers' sidebar; skipped at boot if missing
 #   gnc-drives undo       remove what gnc-drives added (the drives stay as they are)
 #
 # ONEHAND_DRIVES_NAMES=labels gnc-drives auto: /drives/<label> instead of planets.
@@ -195,7 +195,7 @@ for e in "${plan[@]}"; do
         fail=1
     fi
 done
-# Thunar (and every GTK file dialog) lists them in the sidebar.
+# Luciole, Thunar and the file dialogs list them in the sidebar.
 bm="$HOME/.config/gtk-3.0/bookmarks"; mkdir -p "${bm%/*}"; touch "$bm"
 for e in "${plan[@]}"; do
     IFS='|' read -r _ mp fs label _ <<<"$e"

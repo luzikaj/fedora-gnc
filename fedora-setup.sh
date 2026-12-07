@@ -180,6 +180,7 @@ USER_FILES=(
     "lfk/config.yaml|.config/lfk/config.yaml"
     "rodeo/config.toml|.config/rodeo/config.toml"
     "termide/config.toml|.config/termide/config.toml"
+    "luciole/config.toml|.config/luciole/config.toml"
     "wallpapers/onehanded-remix-2560x1440.png|Pictures/Wallpapers/onehanded-remix-2560x1440.png"
     "wallpapers/onehanded-remix-1920x1080.png|Pictures/Wallpapers/onehanded-remix-1920x1080.png"
     "wallpapers/niri-lazyvim-2560x1440.png|Pictures/Wallpapers/niri-lazyvim-2560x1440.png"
@@ -301,6 +302,10 @@ INSTALL_RODEO=true
 # the kit adds one-handed Ctrl + F-key panel keys): latest .rpm from its
 # GitHub releases, checksum-verified.
 INSTALL_TERMIDE=true
+
+# Luciole (Noctalia's file manager, Mod + F6; also draws the Open / Save
+# windows): from Fyra Labs' Terra, limited to the Noctalia packages.
+INSTALL_LUCIOLE=true
 
 # Install the Fresh editor from its latest GitHub release RPM, checksum-verified
 # (it has no Fedora or COPR package).
@@ -865,7 +870,7 @@ install_login_screen() {
         else
             sudo tee /etc/yum.repos.d/terra.repo >/dev/null <<'TERRA'
 [terra]
-name=Terra $releasever (only the Noctalia login screen; added by One-Handed Fedora Remix)
+name=Terra $releasever (only the Noctalia login screen and Luciole; added by One-Handed Fedora Remix)
 baseurl=https://repos.fyralabs.com/terra$releasever
 type=rpm
 skip_if_unavailable=True
@@ -874,8 +879,8 @@ repo_gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
 enabled=1
 metadata_expire=4h
-# Only the Noctalia login screen comes from Terra; everything else stays Fedora's.
-includepkgs=noctalia-greeter
+# Only the Noctalia login screen and Luciole come from Terra; everything else stays Fedora's.
+includepkgs=noctalia-greeter luciole luciole-nightly
 TERRA
         fi
     fi
@@ -934,6 +939,12 @@ install_termide() {
     fi
     rm -rf "$tmp"
     return $rc
+}
+
+install_luciole() {
+    if $DRY_RUN; then run "install Luciole from Terra, set its e h t d keys, open folders with it"; return 0; fi
+    sudo bash "${FILES_DIR}/luciole/install-luciole" &>>"$LOG_FILE" || return 1
+    bash "${FILES_DIR}/luciole/put-config.sh" "${FILES_DIR}/luciole/config.toml" &>>"$LOG_FILE" || true
 }
 
 setup_claude_code_repo() {
@@ -1106,6 +1117,7 @@ main() {
     $INSTALL_LFK       && step "Install lfk"             install_lfk
     $INSTALL_RODEO     && step "Install rodeo"           install_rodeo
     $INSTALL_TERMIDE   && step "Install termide"         install_termide
+    $INSTALL_LUCIOLE   && step "Install Luciole"         install_luciole
     $INSTALL_JETBRAINS_TOOLBOX && step "Install JetBrains Toolbox" install_jetbrains_toolbox
     step "Remove unwanted packages"      remove_packages
     $ENABLE_FLATHUB    && step "Set up Flathub/Flatpaks" setup_flathub

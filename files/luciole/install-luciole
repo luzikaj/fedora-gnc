@@ -1,0 +1,35 @@
+#!/bin/bash
+# install-luciole: install or upgrade Luciole, Noctalia's file manager (and
+# Open / Save file picker), from Fyra Labs' Terra repository. Run with sudo.
+#
+# On Ultramarine Terra is already there. Elsewhere the kit's terra.repo lets
+# only named packages through (includepkgs): Luciole is added to that list.
+set -uo pipefail
+[[ $EUID -eq 0 ]] || { echo "run with sudo" >&2; exit 1; }
+REPO=/etc/yum.repos.d/terra.repo
+if [[ -f $REPO ]] && grep -q '^includepkgs=' "$REPO" && ! grep -q '^includepkgs=.*luciole' "$REPO"; then
+    sed -i 's/^includepkgs=\(.*\)$/includepkgs=\1 luciole luciole-nightly/' "$REPO"
+fi
+if ! grep -qs '^\[terra\]' /etc/yum.repos.d/*.repo; then
+    cat > "$REPO" <<'TERRA'
+[terra]
+name=Terra $releasever (only named Noctalia packages; added by One-Handed Fedora Remix)
+baseurl=https://repos.fyralabs.com/terra$releasever
+type=rpm
+skip_if_unavailable=True
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
+enabled=1
+metadata_expire=4h
+# Only these come from Terra; everything else stays Fedora's.
+includepkgs=noctalia-greeter luciole luciole-nightly
+TERRA
+fi
+# A stable build when Terra has one, else the nightly one.
+if rpm -q luciole >/dev/null 2>&1 || rpm -q luciole-nightly >/dev/null 2>&1; then
+    dnf --setopt=skip_if_unavailable=True upgrade -y 'luciole*' >/dev/null 2>&1 || true
+elif ! dnf --setopt=skip_if_unavailable=True install -y luciole 2>/dev/null; then
+    dnf --setopt=skip_if_unavailable=True install -y luciole-nightly || { echo "Luciole isn't available from Terra right now" >&2; exit 1; }
+fi
+echo "Luciole $(rpm -q --qf '%{VERSION}' luciole luciole-nightly 2>/dev/null | grep -v 'not installed' | head -1) installed"

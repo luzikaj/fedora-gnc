@@ -134,6 +134,17 @@ fi
 [[ -e "$HOME/.config/termide/config.toml" ]] || put "$F/termide/config.toml" "$HOME/.config/termide/config.toml"
 ok "termide: Ctrl + p for every action, Ctrl + F-keys for panels (docs: termide.md)"
 
+# Luciole: Noctalia's file manager (Mod + F6) and the Open / Save windows.
+# Its config.toml is the kit's (your Settings changes live in settings.toml).
+if $DRY; then
+    printf '    [dry-run] install Luciole from Terra, set its keys, open folders with it\n'
+else
+    sudo bash "$F/luciole/install-luciole" >/dev/null || warn "Luciole didn't install (Terra unreachable?); run gnc-update kit later"
+    bash "$F/luciole/put-config.sh" "$F/luciole/config.toml"
+    systemctl --user try-restart xdg-desktop-portal.service 2>/dev/null || true
+fi
+ok "Luciole: Mod + F6, Ctrl + e / d up / into a folder (docs: luciole.md)"
+
 # yazi: file manager with the one-handed keys (y in the terminal)
 run sudo dnf $DNF_SKIP copr enable -y lihaohong/yazi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable yazi poppler-utils ffmpegthumbnailer 7zip ImageMagick fd-find ripgrep

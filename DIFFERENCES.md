@@ -137,7 +137,7 @@ current long-term-support release); gcc, make, git; the X11/GTK libraries the
 JetBrains IDEs need.
 
 **From Fedora's repositories:** Neovim (with tree-sitter, ripgrep, fd, fzf,
-lazygit's dependencies), fish, zoxide, foot, yazi (keys e h t d; `y` in fish), Thunar (graphical file manager), Ark (archives; Thunar right-click "Extract here"), VLC (video and audio), zathura (PDF viewer with e h t d keys, default for PDFs), Midnight Commander (`mc`, F12 switches panels, F4 edits in nvim), udiskie (USB sticks mount by themselves), `gnc-drives` (internal data drives into /etc/fstab, skipping the system and Windows disks), `gnc-nvidia` (NVIDIA's driver for the card, GPU video decoding, full codecs and niri's VRAM fix, on demand), automatic password lock after 5 idle minutes and before suspend (gnc-lock), nnn, htop, tmux, bat, jq, AWS CLI
+lazygit's dependencies), fish, zoxide, foot, yazi (keys e h t d; `y` in fish), Luciole (Noctalia's file manager from Terra, Mod + F6, Columns view, Ctrl + e / d; draws the Open / Save windows), Thunar (graphical file manager), Ark (archives; Thunar right-click "Extract here"), VLC (video and audio), zathura (PDF viewer with e h t d keys, default for PDFs), Midnight Commander (`mc`, F12 switches panels, F4 edits in nvim), udiskie (USB sticks mount by themselves), `gnc-drives` (internal data drives into /etc/fstab, skipping the system and Windows disks), `gnc-nvidia` (NVIDIA's driver for the card, GPU video decoding, full codecs and niri's VRAM fix, on demand), automatic password lock after 5 idle minutes and before suspend (gnc-lock), nnn, htop, tmux, bat, jq, AWS CLI
 v2, ydotool, pavucontrol, playerctl, wev, NetworkManager TUI, development basics
 (gcc, make, git, python3-pip).
 
@@ -257,7 +257,7 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
 | `onehand-ydotoold.service` | Virtual keyboard for dictation |
 | `onehand-branding.service` | Keeps the One-Handed Fedora Remix name in os-release |
 | User units `onehand-wallpaper`, `onehand-welcome` | First-login wallpaper and Welcome window |
-| `~/.config/niri/`, `nvim/`, `zed/`, `ghostty/`, `fish/conf.d/`, `k9s/`, `lfk/`, `rodeo/`, `termide/`, `yazi/`, `helix/`, `geany/`, `starship.toml` | Per-user configs (copied from `/etc/skel`) |
+| `~/.config/niri/`, `nvim/`, `zed/`, `ghostty/`, `fish/conf.d/`, `k9s/`, `lfk/`, `rodeo/`, `termide/`, `luciole/`, `yazi/`, `helix/`, `geany/`, `starship.toml` | Per-user configs (copied from `/etc/skel`) |
 
 ## 13. How it's built and maintained
 

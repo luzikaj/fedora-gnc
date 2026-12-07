@@ -2,6 +2,14 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-07
+- **Luciole**, Noctalia's file manager, from Terra: **Mod + F6** (Thunar
+  when it isn't installed), Columns view, Ctrl + e / d up / into a folder,
+  Ctrl + h / t down / up in lists, F12 hidden files, Ctrl + j new tab. It also
+  draws the Open / Save windows (`FileChooser=luciole;gtk;`) and opens
+  folders. The kit's `terra.repo` now lets `luciole` through as well. See
+  docs/luciole.md.
+
 ## 2026-12-06
 - New `gnc-nvidia`: NVIDIA's own driver and full video codecs, on demand.
   `gnc-nvidia` shows the card and which driver it needs (current, or 580xx for

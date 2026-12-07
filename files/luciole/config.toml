@@ -1,0 +1,29 @@
+# Luciole (Noctalia's file manager): the kit's settings, ~/.config/luciole/config.toml.
+# Luciole never writes this file; what you change in its Settings (Ctrl + ,)
+# goes to settings.toml next to it and wins. gnc-update refreshes this file.
+# F1 in Luciole lists every key.
+schema_version = 1
+
+[browser]
+# Columns view: folders side by side, left = up a level, right = inside.
+view_mode = "miller"
+chooser_view_mode = "miller"
+# Colours follow Noctalia's palette (colors.toml written by Noctalia).
+color_scheme = "auto"
+terminal_command = "gnc-terminal"
+date_format = "iso"
+time_format = "24h"
+# The kit's drives (/drives/…) and USB sticks show in the sidebar.
+show_drives = true
+
+# Right hand only: Ctrl is Right Ctrl tapped (sticky), then the key.
+# Plain letters can't be bound (Luciole wants a modifier); Super is niri's.
+[browser.keybinds]
+parent_folder = ["BackSpace", "Ctrl+e"]       # e = left: up a level
+open = ["Return", "Alt+Down", "Ctrl+d"]       # d = right: open / go inside
+toggle_hidden = ["F12"]                        # was Ctrl+H (h is "down" here)
+new_tab = ["Ctrl+j"]                           # was Ctrl+T (t is "up"); LazyVim's t -> j
+move_left = ["Left", "Ctrl+e"]                 # lists and dialogs
+move_down = ["Down", "Ctrl+h"]
+move_up = ["Up", "Ctrl+t"]
+move_right = ["Right", "Ctrl+d"]

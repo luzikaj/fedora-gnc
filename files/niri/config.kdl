@@ -37,6 +37,7 @@
 //   Arrows       volume up / down, Left mute, Right play/pause
 //   F9 F10 F12   screenshot: window / selection / whole screen
 //   F11          audio devices (pavucontrol)
+//   F6           files: Luciole (Thunar without it)   F7 passwords: KeePassXC
 //   F8           power menu: lock, suspend, log out, reboot, power off
 //
 // Two monitors: workspaces "code" (main screen), "web" and "notes" (second
@@ -176,6 +177,8 @@ binds {
     Mod+F11 repeat=false hotkey-overlay-title="Audio devices [F11]" { spawn "pavucontrol"; }
     // Passwords: opens KeePassXC, or brings the running one to the front.
     Mod+F7 repeat=false hotkey-overlay-title="Passwords: KeePassXC [F7]" { spawn "keepassxc"; }
+    // Files: Luciole (Noctalia's file manager), or Thunar when it isn't installed.
+    Mod+F6 repeat=false hotkey-overlay-title="Files: Luciole [F6]" { spawn-sh "command -v luciole >/dev/null && exec luciole || exec thunar"; }
 
     // ------------------------------------------------ top row: move windows
     // o r s u sit right above e h t d: same directions, but MOVE instead of focus.

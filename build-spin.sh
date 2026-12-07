@@ -180,12 +180,18 @@ collect_repos() {
 
     if [[ ${LOGIN_SCREEN:-tuigreet} == noctalia ]]; then
         info "Repo terra (only the Noctalia login screen)"
-        KS_REPOS+=("repo --name=spin-terra --baseurl=https://repos.fyralabs.com/terra${RELEASE} --includepkgs=noctalia-greeter")
+        KS_REPOS+=("repo --name=spin-terra --baseurl=https://repos.fyralabs.com/terra${RELEASE} --includepkgs=noctalia-greeter,luciole,luciole-nightly")
         CHECK_REPOS+=("terra|https://repos.fyralabs.com/terra${RELEASE}")
         EXTRA_PKGS+=(noctalia-greeter)
+        # Luciole (Noctalia's file manager): the stable build if Terra has one.
+        for p in luciole luciole-nightly; do
+            found="$(dnf -q repoquery --disablerepo='*' --repofrompath="lt,https://repos.fyralabs.com/terra${RELEASE}" \
+                     --repo=lt --setopt=lt.gpgcheck=0 "$p" 2>/dev/null || true)"
+            if [[ -n $found ]]; then EXTRA_PKGS+=("$p"); info "Luciole: $p"; break; fi
+        done
         cat > "$WORK/yum.repos.d/terra.repo" <<'EOF'
 [terra]
-name=Terra $releasever (only the Noctalia login screen; added by One-Handed Fedora Remix)
+name=Terra $releasever (only the Noctalia login screen and Luciole; added by One-Handed Fedora Remix)
 baseurl=https://repos.fyralabs.com/terra$releasever
 type=rpm
 skip_if_unavailable=True
@@ -194,8 +200,8 @@ repo_gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
 enabled=1
 metadata_expire=4h
-# Only the Noctalia login screen comes from Terra; everything else stays Fedora's.
-includepkgs=noctalia-greeter
+# Only the Noctalia login screen and Luciole come from Terra; everything else stays Fedora's.
+includepkgs=noctalia-greeter luciole luciole-nightly
 EOF
     fi
 

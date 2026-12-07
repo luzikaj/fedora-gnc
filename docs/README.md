@@ -21,6 +21,7 @@ that has its own shortcuts follows the same idea:
 | [Ghostty and fish (terminal)](ghostty-fish.md) | Copy/paste, shell shortcuts, autosuggestions |
 | [yazi (files)](yazi.md) | The file manager (`y` in the terminal), moved with e h t d |
 | [Midnight Commander](mc.md) | Two panels like Norton Commander (`mc`), F-keys; F12 switches panels |
+| [Luciole](luciole.md) | Noctalia's file manager (Mod + F6) and Open / Save windows; Ctrl + e / d up / into a folder |
 | [termide](termide.md) | Editor, two-panel file manager, terminals and git in one terminal window; panel keys on Ctrl + F-keys |
 | [rodeo](rodeo.md) | Two panels with Vim-style keys (`rodeo`), set to e h t d plus mc's F-keys |
 | [zathura (PDFs)](zathura.md) | The PDF viewer, scrolled with e h t d |

@@ -31,6 +31,7 @@ CI checks this page is current.
 | [`gnc-windows`](#gnc-windows) | find any open window by typing, jump to it | Mod + . | no |  |
 | [`install-jetbrains-toolbox`](#install-jetbrains-toolbox) | install / update JetBrains Toolbox (checksum-verified) |  | yes (run with sudo) |  |
 | [`install-lfk`](#install-lfk) | install / update lfk (checksum-verified) |  | yes (run with sudo) |  |
+| [`install-luciole`](#install-luciole) | install or upgrade Luciole, Noctalia's file manager (and |  | no |  |
 | [`install-rodeo`](#install-rodeo) | install or upgrade rodeo (two-panel file manager, Midnight |  | no |  |
 | [`install-termide`](#install-termide) | install or upgrade termide (terminal workspace: editor, |  | no |  |
 
@@ -151,7 +152,7 @@ password (USB sticks are udiskie's job; the Windows disk is left alone).
                         each gets a planet of its own under /drives
                         (/drives/mars, /drives/jupiter, …;
                         the same drive always the same planet) and a place
-                        in Thunar's sidebar; skipped at boot if missing
+                        in the file managers' sidebar; skipped at boot if missing
   gnc-drives undo       remove what gnc-drives added (the drives stay as they are)
 
 ONEHAND_DRIVES_NAMES=labels gnc-drives auto: /drives/<label> instead of planets.
@@ -527,6 +528,18 @@ Installed as the kit's `files/lfk/` (not on the PATH). More in [lfk.md](lfk.md).
 ```
 install-lfk: install or upgrade lfk (Kubernetes TUI) from its latest GitHub
 release .rpm, verified against the release's checksums.txt. Run with sudo.
+```
+
+## install-luciole
+
+Installed as `/usr/local/bin/install-luciole`.
+
+```
+install-luciole: install or upgrade Luciole, Noctalia's file manager (and
+Open / Save file picker), from Fyra Labs' Terra repository. Run with sudo.
+
+On Ultramarine Terra is already there. Elsewhere the kit's terra.repo lets
+only named packages through (includepkgs): Luciole is added to that list.
 ```
 
 ## install-rodeo
