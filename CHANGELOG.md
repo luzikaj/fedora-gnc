@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-08
+- **swayimg**, a light Wayland picture viewer, is now the default for pictures
+  (they used to open in ImageMagick's `display`). e / d previous / next,
+  t / h zoom, F9 / F10 rotate, F11 full screen, Return gallery; **Mod + F3**
+  shows the screenshots as a gallery. See docs/swayimg.md.
 - Starship shows the full path of the current folder (`~/git/fedora-gnc/update`),
   no longer shortened to first letters or cut at a git repo's top.
 

@@ -188,6 +188,11 @@ if ! $DRY && ! grep -qs '^application/pdf=' /etc/xdg/mimeapps.list; then
         || printf '[Default Applications]\n' | sudo tee -a /etc/xdg/mimeapps.list >/dev/null
     sudo sed -i '/^\[Default Applications\]/a application/pdf=org.pwmt.zathura.desktop' /etc/xdg/mimeapps.list
 fi
+# swayimg: the picture viewer (e / d previous / next, Return gallery)
+run sudo dnf $DNF_SKIP install -y --skip-unavailable swayimg
+put "$F/swayimg/init.lua" "$HOME/.config/swayimg/init.lua"
+put "$F/swayimg/config" "$HOME/.config/swayimg/config"
+$DRY || bash "$F/swayimg/set-default.sh"
 # udiskie: USB sticks mount by themselves (niri starts it at login)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable udiskie gvfs udisks2
 put "$F/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"

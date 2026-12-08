@@ -56,6 +56,7 @@ DNF_PACKAGES=(
     vlc                 # VLC: plays any video or audio file, DVDs, streams
     mc          # Midnight Commander: two-panel file manager (F-keys; F12 switches panels)
     zathura zathura-pdf-mupdf   # PDF viewer, keyboard driven (e h t d), the default for PDFs
+    swayimg                     # picture viewer (Wayland, light): e / d previous / next, gallery
     udiskie gvfs udisks2   # USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar
     # yazi's previews: PDFs, video thumbnails, archives, images
     poppler-utils ffmpegthumbnailer 7zip ImageMagick
@@ -164,6 +165,8 @@ USER_FILES=(
     "helix/config.toml|.config/helix/config.toml"
     "geany/keybindings.conf|.config/geany/keybindings.conf"
     "zathura/zathurarc|.config/zathura/zathurarc"
+    "swayimg/init.lua|.config/swayimg/init.lua"
+    "swayimg/config|.config/swayimg/config"
     "mc/mc.keymap|.config/mc/mc.keymap"
     "mc/ini|.config/mc/ini"
     "nvim/init.lua|.config/nvim/init.lua"
@@ -563,6 +566,10 @@ if ! grep -qs '^application/pdf=' "\$m"; then
     grep -qs '^\[Default Applications\]' "\$m" || printf '[Default Applications]\n' >> "\$m"
     sed -i '/^\[Default Applications\]/a application/pdf=org.pwmt.zathura.desktop' "\$m"
 fi
+# Pictures open in swayimg
+for t in image/jpeg image/png image/gif image/webp image/bmp image/tiff image/heic image/heif image/avif image/jxl image/svg+xml; do
+    grep -qs "^\$t=" "\$m" || sed -i "/^\[Default Applications\]/a \$t=swayimg.desktop" "\$m"
+done
 
 # Login screen
 login="$1"

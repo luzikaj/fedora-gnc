@@ -590,6 +590,12 @@
               ]
             },
             {
+              "a": "Screenshots gallery",
+              "k": [
+                "F3"
+              ]
+            },
+            {
               "a": "Pass all keys to the app (VMs)",
               "k": [
                 "F5"

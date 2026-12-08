@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 90 |
+| Fedora packages | 91 |
 | From other repositories (COPR, vendors) | 14 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -59,6 +59,7 @@ Command-line tools.
 | `mc` | Midnight Commander: two-panel file manager (F-keys; F12 switches panels) |
 | `zathura` | PDF viewer, keyboard driven (e h t d), the default for PDFs |
 | `zathura-pdf-mupdf` | PDF viewer, keyboard driven (e h t d), the default for PDFs |
+| `swayimg` | picture viewer (Wayland, light): e / d previous / next, gallery |
 | `udiskie` | USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar |
 | `gvfs` | USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar |
 | `udisks2` | USB sticks mount by themselves (udiskie, started by niri); Thunar's sidebar |

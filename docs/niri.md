@@ -148,8 +148,9 @@ Details: [Speech Note](speech-note.md).
 | Mod + → | play / pause |
 | Mod + F9 | **screenshot of the focused window** |
 | Mod + F10 | **screenshot of a selected area** |
-| Mod + F12 | **screenshot of the whole screen** |
+| Mod + F12 | **screenshot of the whole screen** (each one is saved in ~/Pictures/Screenshots and copied to the clipboard) |
 | Mod + F11 | audio devices (speakers, headphones, microphone) |
+| Mod + F3 | screenshots gallery (swayimg, [swayimg.md](swayimg.md)) |
 | Mod + F6 | files: Luciole ([luciole.md](luciole.md)); Thunar when it isn't installed |
 | Mod + F7 | passwords: KeePassXC ([keepassxc.md](keepassxc.md)) |
 | Mod + `,` | pause the break reminders for an hour; again: back on (see below) [V] |

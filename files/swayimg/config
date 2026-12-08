@@ -1,0 +1,24 @@
+# swayimg (image viewer) for One-Handed Fedora Remix: ~/.config/swayimg/config
+# Read by swayimg 4 and older (newer ones read init.lua next to it).
+# Viewer: e / d previous / next, t / h zoom in / out, F12 fit, F9 / F10
+# rotate, F11 full screen, Return gallery, Esc quit.
+# Gallery: e h t d move, Return opens. Docs: docs/swayimg.md
+
+[viewer]
+scale = optimal
+
+[keys.viewer]
+e = prev_file
+d = next_file
+t = zoom +25
+h = zoom -25
+F12 = zoom optimal
+F9 = rotate_left
+F10 = rotate_right
+F11 = fullscreen
+
+[keys.gallery]
+e = step_left
+h = step_down
+t = step_up
+d = step_right
