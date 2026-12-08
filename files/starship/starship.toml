@@ -2,8 +2,7 @@
 # Lives in ~/.config/starship.toml; the kit's update replaces it, so keep your
 # own changes in a copy and point STARSHIP_CONFIG at it if you want them kept.
 #
-# Left: you@machine, the folder you're in (from ~, inside a git repo from the
-# repo's top), git branch and status, lines added / removed since the last
+# Left: you@machine, the full path of the folder you're in (from ~), git branch and status, lines added / removed since the last
 # commit, the current Kubernetes context (and namespace), then the arrow, with
 # "sudo" before it while sudo still remembers your password. Right: the time. Shown only when they matter:
 # how long the last command took (over 2 s), its exit code when it failed,
@@ -33,11 +32,11 @@ success_symbol = '[❯](bold green)'
 error_symbol = '[❯](bold red)'
 
 [directory]
-# The whole path from ~ (or from the repo's top), long folder names cut to
-# their first letter except the last one: ~/g/fedora-gnc/update
-truncation_length = 8
-truncation_symbol = '…/'
-fish_style_pwd_dir_length = 1
+# The full path of the folder you're in, nothing shortened:
+# ~/git/fedora-gnc/update  (inside a git repo too; ~ is your home folder)
+truncation_length = 0
+truncate_to_repo = false
+fish_style_pwd_dir_length = 0
 style = 'bold cyan'
 format = 'in [$path]($style)[$read_only]($read_only_style) '
 read_only = ' (read-only)'

@@ -74,14 +74,14 @@ Changed the logo picture and still see the old one: `rm -rf ~/.cache/fastfetch/i
 ### The prompt (Starship)
 
 ```
-andrzej@ultramarine in ~/g/fedora-gnc (main) *+↑1 +12 -3 ⎈ prod-cluster (default)   20:04:31
+andrzej@ultramarine in ~/git/fedora-gnc (main) *+↑1 +12 -3 ⎈ prod-cluster (default)   20:04:31
 sudo ❯
 ```
 
 | Part | Shows |
 |---|---|
 | `andrzej@ultramarine` | you and the machine (red if you're root) |
-| `in ~/g/fedora-gnc` | the folder you're in (parent folders shortened to one letter) |
+| `in ~/git/fedora-gnc` | the full path of the folder you're in (`~` = your home folder) |
 | `(main)` | the git branch |
 | `* + ? - » ≡ !` | changed, staged, untracked, deleted, renamed files; a stash; a conflict |
 | `↑1` / `↓2` | commits not pushed yet / not pulled yet |

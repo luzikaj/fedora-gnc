@@ -2,6 +2,10 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-08
+- Starship shows the full path of the current folder (`~/git/fedora-gnc/update`),
+  no longer shortened to first letters or cut at a git repo's top.
+
 ## 2026-12-07
 - The G413 TKL (and the ThinkPad) have no Scroll Lock or Pause: "pass all
   keys to the app" (VMs) is now **Mod + F5**, force-close **Mod + F4**. The
