@@ -258,3 +258,8 @@ binds {
     // Shell keys (launcher, notifications, clipboard, lock, settings, power menu,
     // all shortcuts, media keys) are in shell.kdl.
 }
+
+// Your own niri settings. gnc-update replaces this file but never touches
+// local.kdl, so put your own keys, window rules and includes there (e.g.
+// include "work-session.kdl"). It comes last, so it overrides the kit.
+include "local.kdl"

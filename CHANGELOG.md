@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-09
+- niri: your own settings in `~/.config/niri/local.kdl`, read last by
+  `config.kdl` and never replaced by `gnc-update`. Include lines you added to
+  `config.kdl` yourself (e.g. `include "work-session.kdl"` on the work
+  laptop) are moved there by the update, also from the newest backup.
 - yazi: two panes side by side (the split-tabs plugin), with Midnight
   Commander's F-keys: F3 on / off, F12 other pane, F5 copy, F6 move there,
   F8 big preview. Downloaded by setup, the ISO and `gnc-update kit`. See

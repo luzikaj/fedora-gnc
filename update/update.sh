@@ -366,6 +366,35 @@ if ! $DRY && [[ $active == noctalia ]] && systemctl --user is-active -q dms.serv
     systemctl --user stop dms.service 2>/dev/null || true
     warn "Dux was running beside Noctalia (its own service); stopped. Log out and back in once."
 fi
+# Your own niri additions live in local.kdl (included last by config.kdl,
+# never replaced). Create it, then carry over any include line you had added
+# to config.kdl yourself (e.g. work-session.kdl), so replacing config.kdl
+# below doesn't drop it.
+local_kdl="$nd/local.kdl"
+if ! $DRY; then
+    [[ -e "$local_kdl" ]] || printf '%s\n' '// Your own niri settings: keys, window rules, includes.' \
+        '// gnc-update never touches this file. It is read last, so it overrides the kit.' > "$local_kdl"
+    kit_includes="$(grep -E '^[[:space:]]*include[[:space:]]' "$F/niri/config.kdl" | sed 's/^[[:space:]]*//')"
+    own_includes() {   # include lines of $1 that the kit's config.kdl doesn't have
+        [[ -e "$1" ]] || return 0
+        local l
+        while IFS= read -r l; do
+            l="$(sed 's/^[[:space:]]*//' <<<"$l")"
+            [[ $'\n'"$kit_includes"$'\n' == *$'\n'"$l"$'\n'* ]] || printf '%s\n' "$l"
+        done < <(grep -E '^[[:space:]]*include[[:space:]]' "$1" || true)
+    }
+    # The current config, and the newest backup (an earlier gnc-update may
+    # already have dropped a line from config.kdl).
+    newest_bak="$(ls -t "$nd"/config.kdl.bak.* 2>/dev/null | head -n1 || true)"
+    while IFS= read -r line; do
+        [[ -n "$line" ]] || continue
+        file="$(sed -E 's/.*"([^"]+)".*/\1/' <<<"$line")"
+        [[ $file == local.kdl ]] && continue
+        [[ $file == /* ]] || file="$nd/$file"
+        [[ -e "$file" ]] || continue              # don't carry over a broken include
+        grep -qxF -- "$line" "$local_kdl" || { echo "$line" >> "$local_kdl"; ok "kept your $line (now in local.kdl)"; }
+    done < <({ own_includes "$nd/config.kdl"; [[ -n "$newest_bak" ]] && own_includes "$newest_bak"; } | sort -u)
+fi
 old_cfg=""
 [[ -e "$nd/config.kdl" ]] && ! cmp -s "$F/niri/config.kdl" "$nd/config.kdl" && old_cfg="$nd/config.kdl.bak.$STAMP"
 put "$F/niri/config.kdl" "$nd/config.kdl"

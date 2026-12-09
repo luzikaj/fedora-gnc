@@ -299,6 +299,12 @@ then try again; still nothing: `journalctl --user -u xdg-desktop-portal -b`.
 
 ## Changing it
 
-Edit `~/.config/niri/config.kdl`. niri reloads it as soon as you save, and
-`niri validate` checks it for mistakes. Each shortcut's `hotkey-overlay-title`
-is the text Mod + Insert shows.
+Put your own keys, window rules and includes in **`~/.config/niri/local.kdl`**.
+`config.kdl` reads it last, so what you set there overrides the kit, and
+`gnc-update` never touches it (it replaces `config.kdl`, keeping the old one as
+`config.kdl.bak.<date>`). An `include` line you added to `config.kdl` yourself,
+such as `include "work-session.kdl"`, is moved to `local.kdl` by the next
+`gnc-update`, so it isn't lost.
+
+niri reloads its config as soon as you save, and `niri validate` checks it for
+mistakes. Each shortcut's `hotkey-overlay-title` is the text Mod + Insert shows.

@@ -552,6 +552,8 @@ mkdir -p "$1/.config/niri/dms" "$1/Pictures/Screenshots"
 for f in colors layout alttab binds; do
     [ -e "$1/.config/niri/dms/\$f.kdl" ] || : > "$1/.config/niri/dms/\$f.kdl"
 done
+# Your own niri additions; config.kdl includes it, gnc-update never touches it.
+[ -e "$1/.config/niri/local.kdl" ] || printf '%s\n' '// Your own niri settings: keys, window rules, includes.' '// gnc-update never touches this file. It is read last, so it overrides the kit.' > "$1/.config/niri/local.kdl"
 EOF
 }
 
