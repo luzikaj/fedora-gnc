@@ -19,7 +19,7 @@ that has its own shortcuts follows the same idea:
 | [Helix](helix.md) | The Helix editor (`hx`), the same keys as Zed |
 | [Geany](geany.md) | light GTK IDE; its Alt shortcuts moved to Ctrl |
 | [Ghostty and fish (terminal)](ghostty-fish.md) | Copy/paste, shell shortcuts, autosuggestions |
-| [yazi (files)](yazi.md) | The file manager (`y` in the terminal), moved with e h t d |
+| [yazi (files)](yazi.md) | The file manager (`y` in the terminal), moved with e h t d; F3 two panes |
 | [Midnight Commander](mc.md) | Two panels like Norton Commander (`mc`), F-keys; F12 switches panels |
 | [swayimg](swayimg.md) | pictures: e / d previous / next, t / h zoom, Mod + F3 screenshots gallery |
 | [Luciole](luciole.md) | Noctalia's file manager (Mod + F6) and Open / Save windows; Ctrl + e / d up / into a folder |

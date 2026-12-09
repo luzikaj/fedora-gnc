@@ -149,6 +149,7 @@ ok "Luciole: Mod + F6, Ctrl + e / d up / into a folder (docs: luciole.md)"
 run sudo dnf $DNF_SKIP copr enable -y lihaohong/yazi
 run sudo dnf $DNF_SKIP install -y --skip-unavailable yazi poppler-utils ffmpegthumbnailer 7zip ImageMagick fd-find ripgrep
 put "$F/yazi/keymap.toml" "$HOME/.config/yazi/keymap.toml"
+$DRY || bash "$F/yazi/install-plugins.sh" || warn "yazi: the two-pane plugin didn't download (no internet?); gnc-update kit later"
 
 # Starship: the fish prompt (folder, git status, Kubernetes context, time)
 run sudo dnf $DNF_SKIP copr enable -y chronoscrat/starship

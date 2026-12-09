@@ -13,6 +13,11 @@
 #   k = move to trash (was d) · K = delete for good (was D)
 #   j = new tab (was t t)     · J = rename tab (was t r)
 #
+# Two panes (the split-tabs plugin), F-keys like Midnight Commander:
+#
+#   F3 = two panes on / off · F12 = to the other pane
+#   F5 = copy to the other pane · F6 = move there · F8 = big preview below
+#
 # Everything else is yazi's own: Space select, y copy, x cut, p paste,
 # a new file (end with / for a folder), r rename, f filter, / find,
 # z jump with fzf, Z jump with zoxide, . hidden files, ~ or F1 all keys.
@@ -39,6 +44,13 @@ prepend_keymap = [
 	{ on = "K", run = "remove --permanently",     desc = "Delete for good" },
 	{ on = "j", run = "tab_create --current",     desc = "New tab here" },
 	{ on = "J", run = "tab_rename --interactive", desc = "Rename this tab" },
+
+	# Two panes (split-tabs plugin)
+	{ on = "<F3>",  run = "plugin split-tabs spl_toggle",                          desc = "Two panes on / off" },
+	{ on = "<F12>", run = "plugin split-tabs spl_switch_tab",                      desc = "To the other pane" },
+	{ on = "<F5>",  run = [ "escape --visual", "plugin split-tabs spl_copy" ],     desc = "Copy to the other pane" },
+	{ on = "<F6>",  run = [ "escape --visual", "plugin split-tabs spl_move" ],     desc = "Move to the other pane" },
+	{ on = "<F8>",  run = "plugin split-tabs spl_preview",                         desc = "Big preview below (two panes)" },
 ]
 
 [tasks]

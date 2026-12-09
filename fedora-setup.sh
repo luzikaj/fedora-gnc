@@ -530,6 +530,9 @@ install_user_files() {
     # Speech Note: allow the kit's keys (Mod + c / i / a / x) to drive it
     if $DRY_RUN; then run "turn on Speech Note's 'invoke actions' setting"
     else bash "${FILES_DIR}/speechnote/allow-actions.sh" || true; fi
+    # yazi's two-pane plugin (split-tabs: F3 on / off, F5 copy, F6 move)
+    if $DRY_RUN; then run "download yazi's two-pane plugin (split-tabs)"
+    else bash "${FILES_DIR}/yazi/install-plugins.sh" &>>"$LOG_FILE" || warn "yazi's two-pane plugin didn't download; gnc-update kit later"; fi
     if $DRY_RUN; then run "create the active shell files (${DEFAULT_SHELL}), Dux's include files and ~/Pictures/Screenshots"; return 0; fi
     user_setup_commands "$HOME" | bash -s
     if command -v niri &>/dev/null; then

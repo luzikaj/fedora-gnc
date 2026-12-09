@@ -2,6 +2,12 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-09
+- yazi: two panes side by side (the split-tabs plugin), with Midnight
+  Commander's F-keys: F3 on / off, F12 other pane, F5 copy, F6 move there,
+  F8 big preview. Downloaded by setup, the ISO and `gnc-update kit`. See
+  docs/yazi.md, "Two panes".
+
 ## 2026-12-08
 - **swayimg**, a light Wayland picture viewer, is now the default for pictures
   (they used to open in ImageMagick's `display`). e / d previous / next,

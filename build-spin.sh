@@ -323,6 +323,9 @@ make_payload() {
     # Speech Note: the kit's keys may drive it (its "invoke actions" setting)
     local sn="$stage/skel/.var/app/net.mkiol.SpeechNote/config/net.mkiol/dsnote"
     mkdir -p "$sn" && printf '[General]\nactions_api_enabled=true\nuse_tray=true\nstart_in_tray=true\n' > "$sn/settings.conf"
+    # yazi's two-pane plugin (split-tabs)
+    bash "${HERE}/files/yazi/install-plugins.sh" "$stage/skel/.config/yazi" \
+        && rm -rf "$stage"/skel/.config/yazi/plugins/*/.git || warn "yazi's two-pane plugin didn't download"
     # The guides, in every new user's Documents (same place gnc-update uses)
     local d
     for d in "${HERE}"/docs/*.md "${HERE}/DIFFERENCES.md"; do

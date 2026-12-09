@@ -59,6 +59,24 @@ In the help screen and in the job, pick and confirm lists, `h` / `t` move too.
 In text boxes (rename, new file), after Esc: `e` / `d` move a character, `l`
 to the end of a word, `k` cuts, `h` / `t` go through earlier entries, as in LazyVim.
 
+## Two panes (Midnight Commander style)
+
+The split-tabs plugin shows two folders side by side; each side is a tab of
+its own. F-keys as in Midnight Commander:
+
+| Key | Action |
+|---|---|
+| F3 | two panes on / off |
+| F12 | to the other pane |
+| F5 | copy the selected (or hovered) files to the other pane's folder |
+| F6 | move them there |
+| F8 | big preview below the two panes, on / off |
+
+Everything else works in the active pane as usual (e h t d, Space to select…).
+The plugin needs yazi 26.5.6 or newer (`yazi --version`) and lives in
+`~/.config/yazi/plugins/split-tabs.yazi`; `gnc-update kit` downloads it and
+keeps it up to date.
+
 ## Changing it
 
 Add or change keys in `~/.config/yazi/keymap.toml` (every action can be rebound;

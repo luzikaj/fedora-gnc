@@ -34,6 +34,7 @@ CI checks this page is current.
 | [`install-luciole`](#install-luciole) | install or upgrade Luciole, Noctalia's file manager (and |  | no |  |
 | [`install-rodeo`](#install-rodeo) | install or upgrade rodeo (two-panel file manager, Midnight |  | no |  |
 | [`install-termide`](#install-termide) | install or upgrade termide (terminal workspace: editor, |  | no |  |
+| [`install-plugins.sh`](#install-plugins.sh) | yazi's plugins for the kit, or their updates |  | no |  |
 
 ## gnc-bootscreen
 
@@ -565,4 +566,15 @@ Installed as `/usr/local/bin/install-termide`.
 install-termide: install or upgrade termide (terminal workspace: editor,
 two-panel file manager, terminal, git) from its latest GitHub release .rpm,
 verified against the release's .sha256. Run with sudo.
+```
+
+## install-plugins.sh
+
+Installed as `/usr/local/bin/install-plugins.sh`.
+
+```
+install-plugins.sh: yazi's plugins for the kit, or their updates.
+  install-plugins.sh [YAZI_CONFIG_DIR]      (default ~/.config/yazi)
+split-tabs: two folders side by side, like Midnight Commander
+(F3 on / off, F12 other side, F5 copy, F6 move there; docs/yazi.md).
 ```
