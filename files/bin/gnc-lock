@@ -30,6 +30,19 @@ lock_now() {
 case "${1:-}" in
     "") lock_now ;;
     daemon)
+        # Tell the GNOME screensaver setting whether the screen auto-locks, so
+        # apps that read it (e.g. Chrome's device-trust screen-lock signal,
+        # which only reads this key, whatever the session) see the real state
+        # on niri: true only while the watcher below actually locks.
+        if command -v gsettings >/dev/null \
+           && gsettings writable org.gnome.desktop.screensaver lock-enabled >/dev/null 2>&1; then
+            if [[ "$LOCK_MIN" != 0 ]]; then
+                gsettings set org.gnome.desktop.screensaver lock-enabled true
+                gsettings set org.gnome.desktop.screensaver lock-delay 'uint32 0'
+            else
+                gsettings set org.gnome.desktop.screensaver lock-enabled false
+            fi
+        fi
         command -v swayidle >/dev/null || { echo "swayidle is missing: sudo dnf install swayidle" >&2; exit 1; }
         args=(-w)
         if [[ "$LOCK_MIN" != 0 ]]; then

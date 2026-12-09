@@ -215,6 +215,11 @@ ONEHAND_SCREEN_OFF_MINUTES=15
 then log out and back in (`0` turns that part off). `gnc-lock status` shows
 whether it runs.
 
+While the automatic lock is on, `gnc-lock daemon` also sets the GNOME
+screensaver's `lock-enabled` setting to `true`, so apps that read it (such as
+Chrome's device-trust screen-lock signal) see that the screen locks, even
+though niri isn't GNOME. With `ONEHAND_LOCK_MINUTES=0` it's set to `false`.
+
 ## USB sticks and SD cards
 
 They mount by themselves when you plug them in: **udiskie** runs in the

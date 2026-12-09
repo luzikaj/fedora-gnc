@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-09
+- `gnc-lock daemon` sets `org.gnome.desktop.screensaver lock-enabled` to match
+  the automatic lock (true while it's on, false with `ONEHAND_LOCK_MINUTES=0`),
+  so apps that read it, like Chrome's device-trust screen-lock signal, see the
+  real state on niri.
 - `gnc-update` works in GNOME (the work laptop's work session): outside niri
   it updates only the system (dnf, Flatpaks) and leaves the kit to the niri
   account; `gnc-update kit` says so instead of writing niri's configs into the
