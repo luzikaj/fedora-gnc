@@ -11,6 +11,10 @@
 # The kit comes from your clone of luzikaj/fedora-gnc: the one the last
 # update ran from (REPO in /etc/onehand/version), or GNC_REPO=~/path, or
 # ~/git/fedora-gnc. No clone yet: it clones it to ~/git/fedora-gnc.
+# Outside niri (the GNOME work session, a text console) "gnc-update" updates
+# only the system: the kit writes niri's configs into your home folder and
+# belongs to your niri account. The login screen is never changed there.
+# GNC_UPDATE_ANYWHERE=1 gnc-update kit forces the kit anyway.
 # Every dnf run takes a snapshot first (gnc-snapshots list / undo).
 # At the end it says whether to reboot (new kernel, Mesa, niri, Dux Shell),
 # then a big DONE (or CHECK, if something failed): nothing runs after that.
@@ -70,6 +74,19 @@ if [[ "$what" == --check ]]; then
     echo
     echo "Update all of it: gnc-update"
     exit 0
+fi
+
+# The kit is for the niri account; elsewhere update just the system.
+in_niri() { [[ -n "${NIRI_SOCKET:-}" || "${XDG_CURRENT_DESKTOP:-}" == *niri* ]]; }
+if ! in_niri && [[ -z "${GNC_UPDATE_ANYWHERE:-}" ]]; then
+    case "$what" in
+        all)
+            info "Not in niri (${XDG_CURRENT_DESKTOP:-a console}): updating only the system."
+            echo "    The kit (configs, keys, gnc-* commands) updates from your niri account: gnc-update there."
+            what=system ;;
+        kit)
+            die "The kit updates from your niri account (it writes niri's configs into this home folder). Here: gnc-update system" ;;
+    esac
 fi
 
 sudo -v || die "This needs sudo."

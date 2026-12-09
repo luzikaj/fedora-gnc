@@ -326,6 +326,7 @@ git push
 # on your PC (already set up):
 gnc-version                        # installed kit version; is there a newer one?
 gnc-update                         # the kit (git pull + update.sh), then dnf + Flatpaks
+                                   # (outside niri, e.g. GNOME: only dnf + Flatpaks)
 # new ISO, on a Fedora machine of the release you want:
 ./build-spin.sh --generate-only && ./build-spin.sh
 ```

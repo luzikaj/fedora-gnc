@@ -3,6 +3,11 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-09
+- `gnc-update` works in GNOME (the work laptop's work session): outside niri
+  it updates only the system (dnf, Flatpaks) and leaves the kit to the niri
+  account; `gnc-update kit` says so instead of writing niri's configs into the
+  work account. Where `gnc-work-session` is installed and GDM is the login
+  screen, the update records `gdm` and never switches back to greetd.
 - niri: your own settings in `~/.config/niri/local.kdl`, read last by
   `config.kdl` and never replaced by `gnc-update`. Include lines you added to
   `config.kdl` yourself (e.g. `include "work-session.kdl"` on the work

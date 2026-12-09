@@ -444,6 +444,10 @@ gnc-update: update everything with one command: the kit, then the system.
 The kit comes from your clone of luzikaj/fedora-gnc: the one the last
 update ran from (REPO in /etc/onehand/version), or GNC_REPO=~/path, or
 ~/git/fedora-gnc. No clone yet: it clones it to ~/git/fedora-gnc.
+Outside niri (the GNOME work session, a text console) "gnc-update" updates
+only the system: the kit writes niri's configs into your home folder and
+belongs to your niri account. The login screen is never changed there.
+GNC_UPDATE_ANYWHERE=1 gnc-update kit forces the kit anyway.
 Every dnf run takes a snapshot first (gnc-snapshots list / undo).
 At the end it says whether to reboot (new kernel, Mesa, niri, Dux Shell),
 then a big DONE (or CHECK, if something failed): nothing runs after that.

@@ -558,6 +558,13 @@ if [[ $dm_now == greetd ]] && grep -qs gnc-greeter /etc/greetd/config.toml \
     if $DRY; then printf '    [dry-run] gnc-login screen (login screen on the main screen only)\n'
     else /usr/local/bin/gnc-login screen || warn "couldn't pin the login screen to the main screen (gnc-login screen)"; fi
 fi
+# The work laptop's GNOME work session needs GDM (gnc-work-session): keep it,
+# and record it so a later update doesn't put greetd back.
+if [[ $dm_now == gdm ]] && command -v gnc-work-session >/dev/null \
+   && [[ "$(cat /etc/onehand/login-choice 2>/dev/null)" != gdm ]]; then
+    run sudo sh -c 'mkdir -p /etc/onehand && echo gdm > /etc/onehand/login-choice'
+    ok "login screen: GDM kept (the GNOME work session needs it)"
+fi
 # Machines already on greetd (the ISO, an earlier setup): record that choice.
 if [[ "$dm_now" == greetd && ! -e /etc/onehand/login-choice ]]; then
     run sudo sh -c 'mkdir -p /etc/onehand && echo greetd > /etc/onehand/login-choice'
