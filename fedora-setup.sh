@@ -239,6 +239,8 @@ SYSTEM_FILES=(
     "bin/gnc-drives|/usr/local/bin/gnc-drives"
     # NVIDIA driver + full codecs on demand (gnc-nvidia install)
     "bin/gnc-nvidia|/usr/local/bin/gnc-nvidia"
+    # Rust on demand: rustup, rust-analyzer, bacon, mold (gnc-rust install)
+    "bin/gnc-rust|/usr/local/bin/gnc-rust"
     "bin/gnc-speech|/usr/local/bin/gnc-speech"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
     "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"

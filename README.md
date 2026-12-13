@@ -180,7 +180,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 | Editors | LazyVim (Neovim), Zed and Helix with the same keys; Geany (light IDE, Alt keys moved to Ctrl); Fresh; VS Code (its own keys) |
 | Passwords | KeePassXC, Mod + F7 ([keepassxc.md](docs/keepassxc.md)) |
 | Network | OpenConnect VPN (Cisco AnyConnect and others) through NetworkManager ([vpn.md](docs/vpn.md)) |
-| Development | Python 3 (pipx, uv), .NET 10 SDK, JetBrains Toolbox, lazygit, k9s, lfk, AWS CLI, Claude Code |
+| Development | Python 3 (pipx, uv), .NET 10 SDK, Rust on demand (`gnc-rust install`: rustup, bacon, mold; [rust.md](docs/rust.md)), JetBrains Toolbox, lazygit, k9s, lfk, AWS CLI, Claude Code |
 | Virtual machines | virt-manager on KVM, 3D guests, no password prompts; workspace `vm` |
 | Other apps | Obsidian, Typing Tutor, yazi (file manager, `y`), swayimg (picture viewer, e / d previous / next, Mod + F3 screenshots), Luciole (Noctalia's file manager, Mod + F6, also the Open / Save windows), Thunar (graphical file manager), Ark (archives; `gnc-unpack FILE` in the terminal), VLC (video, audio), zathura (PDFs, e h t d keys), Midnight Commander (`mc`, two panels), rodeo (two panels with Vim keys), termide (editor + file manager + terminals in one), nnn (Firefox removed); USB sticks mount by themselves (udiskie), internal data drives at boot with `gnc-drives auto` (never the Windows disk); NVIDIA driver and full codecs with `gnc-nvidia install`; the screen locks after 5 idle minutes (gnc-lock) |
 | Everyday care | break reminders for your hand (micro break every 25 min, Mod + , pauses); window finder (Mod + .); Btrfs snapshots before/after every update and hourly for home |

@@ -19,6 +19,7 @@ CI checks this page is current.
 | [`gnc-login`](#gnc-login) | the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM |  | asks for sudo itself; run it as you |  |
 | [`gnc-monitors`](#gnc-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
 | [`gnc-nvidia`](#gnc-nvidia) | NVIDIA's driver for this card, GPU video decoding, full codecs, niri's VRAM fix |  | `install`, `codecs`, `undo` ask for sudo themselves; run it as you |  |
+| [`gnc-rust`](#gnc-rust) | Rust on demand: rustup, rust-analyzer in every editor, bacon beside the editor, mold |  | `install` asks for sudo itself (dnf); run it as you |  |
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
@@ -303,6 +304,31 @@ current one (akmod-nvidia); GTX 9xx / 10xx and Volta the last one for them
 Secure Boot on: the akmods signing key is enrolled too (a password now, then
 "Enroll MOK" on the blue screen at the next boot). Every dnf run takes a
 snapshot first, so `gnc-snapshots undo` also takes it back.
+```
+
+## gnc-rust
+
+Installed as `/usr/local/bin/gnc-rust`. More in [rust.md](rust.md).
+
+```
+gnc-rust: a Rust setup for the kit: rustup, rust-analyzer in every editor, bacon.
+
+  gnc-rust            what's here: toolchain, tools, editor and cargo settings
+                      (changes nothing)
+  gnc-rust install    everything below (asks first); run it again any time,
+                      it only adds what's missing and never overwrites your files
+  gnc-rust here [DIR] bacon in a new terminal column next to the editor:
+                      checks DIR (default: this folder) on every save
+  gnc-rust update     newer Rust (rustup update) and newer bacon / nextest
+
+install puts in: rustup with the stable toolchain (rust-analyzer, clippy,
+rustfmt, rust-src); mold (faster linking) and lldb (debugger, lldb-dap) and
+just from Fedora; bacon and cargo-nextest (cargo install). Settings: clippy
+as the check in Helix, LazyVim's Rust extra, bacon's keys for the right hand
+(h / t scroll, F6 check, F7 clippy, F8 tests, F9 run, F5 again, ? help),
+mold in ~/.cargo/config.toml, ~/.cargo/bin on the PATH (fish, bash, and apps
+started from the launcher after the next login). Fresh and Zed find
+rust-analyzer by themselves. Every dnf run takes a snapshot first.
 ```
 
 ## gnc-second-screen

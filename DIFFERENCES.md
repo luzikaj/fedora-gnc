@@ -24,7 +24,7 @@ The shortcuts of each tool are described in detail in [`docs/`](docs/README.md).
 | Browser | Firefox | **Brave, Brave Nightly, Chrome**; Firefox removed |
 | Terminal / shell | Ptyxis + bash | **Ghostty + fish** (autosuggestions, zoxide, fzf), copy/paste without Shift |
 | Editors / IDEs | GNOME Text Editor | **LazyVim** (Neovim) and **Zed**, both with one-handed keymaps; Fresh; **JetBrains Toolbox** for IntelliJ IDEA, PyCharm, Rider |
-| Development | Python 3 | Python 3 with headers, **pipx** and **uv**; **.NET 10 SDK** |
+| Development | Python 3 | Python 3 with headers, **pipx** and **uv**; **.NET 10 SDK**; Rust on demand (`gnc-rust install`) |
 | Voice | None | **Speech Note**: offline dictation into any window, and read-aloud |
 | Multi-monitor | Manual | Screens detected at login; named workspaces pinned per screen; apps open on their screen |
 | Installer | GNOME live session + installer | Live session logs straight into niri; **Welcome window** with a guided install |
@@ -134,7 +134,10 @@ and terminal keys.
 **Development tooling (Fedora's repositories):** Python 3 with
 `python3-devel`, `pipx` and `uv`; the .NET 10 SDK (`dotnet-sdk-10.0`, the
 current long-term-support release); gcc, make, git; the X11/GTK libraries the
-JetBrains IDEs need.
+JetBrains IDEs need. Rust is not preinstalled: `gnc-rust install` adds rustup
+(stable, rust-analyzer, clippy, rustfmt), mold, lldb, just, bacon and
+cargo-nextest, and sets up Helix, LazyVim and bacon for the right hand
+([docs/rust.md](docs/rust.md)).
 
 **From Fedora's repositories:** Neovim (with tree-sitter, ripgrep, fd, fzf,
 lazygit's dependencies), fish, zoxide, foot, yazi (keys e h t d; `y` in fish), swayimg (picture viewer, e / d previous / next, Mod + F3 screenshots), Luciole (Noctalia's file manager from Terra, Mod + F6, Columns view, Ctrl + e / d; draws the Open / Save windows), Thunar (graphical file manager), Ark (archives; Thunar right-click "Extract here"), VLC (video and audio), zathura (PDF viewer with e h t d keys, default for PDFs), Midnight Commander (`mc`, F12 switches panels, F4 edits in nvim), udiskie (USB sticks mount by themselves), `gnc-drives` (internal data drives into /etc/fstab, skipping the system and Windows disks), `gnc-nvidia` (NVIDIA's driver for the card, GPU video decoding, full codecs and niri's VRAM fix, on demand), automatic password lock after 5 idle minutes and before suspend (gnc-lock), nnn, htop, tmux, bat, jq, AWS CLI

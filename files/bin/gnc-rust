@@ -1,0 +1,253 @@
+#!/bin/bash
+# gnc-rust: a Rust setup for the kit: rustup, rust-analyzer in every editor, bacon.
+#
+#   gnc-rust            what's here: toolchain, tools, editor and cargo settings
+#                       (changes nothing)
+#   gnc-rust install    everything below (asks first); run it again any time,
+#                       it only adds what's missing and never overwrites your files
+#   gnc-rust here [DIR] bacon in a new terminal column next to the editor:
+#                       checks DIR (default: this folder) on every save
+#   gnc-rust update     newer Rust (rustup update) and newer bacon / nextest
+#
+# install puts in: rustup with the stable toolchain (rust-analyzer, clippy,
+# rustfmt, rust-src); mold (faster linking) and lldb (debugger, lldb-dap) and
+# just from Fedora; bacon and cargo-nextest (cargo install). Settings: clippy
+# as the check in Helix, LazyVim's Rust extra, bacon's keys for the right hand
+# (h / t scroll, F6 check, F7 clippy, F8 tests, F9 run, F5 again, ? help),
+# mold in ~/.cargo/config.toml, ~/.cargo/bin on the PATH (fish, bash, and apps
+# started from the launcher after the next login). Fresh and Zed find
+# rust-analyzer by themselves. Every dnf run takes a snapshot first.
+
+set -uo pipefail
+B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; D=$'\e[2m'; O=$'\e[0m'
+
+CARGO_BIN="$HOME/.cargo/bin"
+CARGO_CFG="$HOME/.cargo/config.toml"
+HX_LANG="$HOME/.config/helix/languages.toml"
+LAZYVIM_JSON="$HOME/.config/nvim/lazyvim.json"
+RUST_EXTRA="lazyvim.plugins.extras.lang.rust"
+BACON_PREFS="${XDG_CONFIG_HOME:-$HOME/.config}/bacon/prefs.toml"
+FISH_PATH="$HOME/.config/fish/conf.d/gnc-rust.fish"
+BASH_PATH="$HOME/.bashrc.d/gnc-rust.sh"
+ENV_PATH="$HOME/.config/environment.d/50-gnc-rust.conf"
+DNF_PKGS=(rustup gcc mold lldb just)
+CARGO_TOOLS=(bacon cargo-nextest)
+COMPONENTS=(rust-analyzer clippy rustfmt rust-src)
+
+die()  { printf '%s✗%s %s\n' "$R" "$O" "$*" >&2; exit 1; }
+ok()   { printf '%s✓%s %s\n' "$G" "$O" "$*"; }
+warn() { printf '%s!%s %s\n' "$Y" "$O" "$*"; }
+step() { printf '\n%s==> %s%s\n' "$B" "$*" "$O"; }
+ask()  { local a; read -r -p "$1 [y/N] " a; [[ $a == [yYtT]* ]]; }
+has()  { rpm -q "$1" &>/dev/null; }
+
+usage() { sed -n '2,21s/^# \{0,1\}//p' "$0"; }
+
+mode="${1:-status}"; shift || true
+case "$mode" in
+    status|install|here|update) ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+[[ $EUID -eq 0 ]] && die "Run it as you, not with sudo (it asks for sudo itself)."
+
+# This run sees ~/.cargo/bin even before a new shell does.
+[[ ":$PATH:" == *":$CARGO_BIN:"* ]] || PATH="$CARGO_BIN:$PATH"
+
+# ---------------------------------------------------------------- status
+yes_no() { if "$@" &>/dev/null; then echo "${G}yes${O}"; else echo "${D}no${O}"; fi; }
+cfg_has() { [[ -f $1 ]] && grep -qsF -- "$2" "$1"; }
+
+show_status() {
+    printf '%sToolchain%s\n' "$B" "$O"
+    if command -v rustup &>/dev/null && [[ -n "$(rustup toolchain list 2>/dev/null)" ]]; then
+        echo "  rustc:  $(rustc --version 2>/dev/null || echo '?')"
+        echo "  cargo:  $(cargo --version 2>/dev/null || echo '?')"
+        local have; have="$(rustup component list --installed 2>/dev/null)"
+        for c in "${COMPONENTS[@]}"; do
+            if [[ $'\n'"$have" == *$'\n'"$c"* ]]; then echo "  $c: ${G}yes${O}"; else echo "  $c: ${D}no${O}"; fi
+        done
+    elif command -v cargo &>/dev/null; then
+        echo "  cargo from Fedora ($(cargo --version)), not rustup: gnc-rust install adds rustup"
+    else
+        echo "  No Rust yet: gnc-rust install"
+    fi
+
+    printf '\n%sTools%s\n' "$B" "$O"
+    for p in mold lldb just; do echo "  $p: $(yes_no has "$p")"; done
+    for t in bacon cargo-nextest; do echo "  $t: $(yes_no command -v "$t")"; done
+
+    printf '\n%sSettings%s\n' "$B" "$O"
+    echo "  mold in ~/.cargo/config.toml:     $(yes_no cfg_has "$CARGO_CFG" 'fuse-ld=mold')"
+    echo "  Helix checks with clippy:         $(yes_no cfg_has "$HX_LANG" 'clippy')"
+    echo "  LazyVim Rust extra:               $(yes_no cfg_has "$LAZYVIM_JSON" "$RUST_EXTRA")"
+    echo "  bacon keys for the right hand:    $(yes_no cfg_has "$BACON_PREFS" 'gnc-rust')"
+    echo "  ~/.cargo/bin on the PATH (fish):  $(yes_no test -f "$FISH_PATH")"
+    echo
+}
+
+# ---------------------------------------------------------------- pieces
+install_packages() {
+    step "Packages from Fedora: ${DNF_PKGS[*]}"
+    local missing=()
+    for p in "${DNF_PKGS[@]}"; do has "$p" || missing+=("$p"); done
+    if ((${#missing[@]})); then
+        sudo dnf install -y "${missing[@]}" || die "dnf couldn't install: ${missing[*]}"
+    else
+        ok "all there"
+    fi
+}
+
+install_toolchain() {
+    step "Rust toolchain (rustup, stable)"
+    if [[ -x $CARGO_BIN/rustup ]]; then
+        ok "rustup already set up in ~/.cargo"
+    else
+        # --no-modify-path: the PATH lines below are the kit's, one per shell.
+        rustup-init -y --no-modify-path --profile default --default-toolchain stable \
+            || die "rustup-init failed"
+    fi
+    rustup component add "${COMPONENTS[@]}" || warn "some components didn't install"
+}
+
+install_cargo_tools() {
+    step "bacon and cargo-nextest (built from source: a few minutes the first time)"
+    for t in "${CARGO_TOOLS[@]}"; do
+        cargo install --locked "$t" || warn "$t didn't build"
+    done
+}
+
+path_files() {
+    step "~/.cargo/bin on the PATH"
+    mkdir -p "$(dirname "$FISH_PATH")" "$(dirname "$BASH_PATH")" "$(dirname "$ENV_PATH")"
+    [[ -f $FISH_PATH ]] || printf '%s\n' '# gnc-rust: cargo and rustup tools' \
+        'fish_add_path -g $HOME/.cargo/bin' > "$FISH_PATH"
+    [[ -f $BASH_PATH ]] || printf '%s\n' '# gnc-rust: cargo and rustup tools' \
+        '[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"' > "$BASH_PATH"
+    # Apps started from the launcher (Zed, Helix in a new Ghostty) read this at login.
+    [[ -f $ENV_PATH ]] || printf '%s\n' '# gnc-rust: cargo and rustup tools' \
+        'PATH=$HOME/.cargo/bin:$PATH' > "$ENV_PATH"
+    ok "fish, bash now; apps from the launcher after the next login"
+}
+
+cargo_mold() {
+    step "Faster linking with mold (~/.cargo/config.toml)"
+    local header="[target.'cfg(target_os = \"linux\")']"
+    if cfg_has "$CARGO_CFG" 'fuse-ld=mold'; then
+        ok "already set"
+    elif cfg_has "$CARGO_CFG" "$header"; then
+        warn "$CARGO_CFG already has $header; add this line to it yourself:"
+        echo '    rustflags = ["-C", "link-arg=-fuse-ld=mold"]'
+    else
+        mkdir -p "$(dirname "$CARGO_CFG")"
+        printf '\n%s\n%s\n%s\n' '# gnc-rust: link with mold (much faster than the default linker)' \
+            "$header" 'rustflags = ["-C", "link-arg=-fuse-ld=mold"]' >> "$CARGO_CFG"
+        ok "added to $CARGO_CFG"
+    fi
+}
+
+helix_clippy() {
+    step "Helix: rust-analyzer checks with clippy"
+    if cfg_has "$HX_LANG" 'language-server.rust-analyzer'; then
+        if cfg_has "$HX_LANG" clippy; then ok "already set"
+        else warn "$HX_LANG already configures rust-analyzer; set its check.command = \"clippy\" there yourself"; fi
+    else
+        mkdir -p "$(dirname "$HX_LANG")"
+        printf '\n%s\n%s\n%s\n' '# gnc-rust: show clippy lints as you save' \
+            '[language-server.rust-analyzer.config.check]' 'command = "clippy"' >> "$HX_LANG"
+        ok "added to $HX_LANG"
+    fi
+}
+
+lazyvim_extra() {
+    step "LazyVim: the Rust extra (rustaceanvim, crates.nvim, debugging)"
+    command -v jq &>/dev/null || { warn "jq is missing: sudo dnf install jq, then run this again"; return 0; }
+    if cfg_has "$LAZYVIM_JSON" "$RUST_EXTRA"; then
+        ok "already on"; return 0
+    fi
+    mkdir -p "$(dirname "$LAZYVIM_JSON")"
+    local tmp; tmp="$(mktemp)"
+    if [[ -s $LAZYVIM_JSON ]]; then
+        jq --arg x "$RUST_EXTRA" '.extras = (((.extras // []) + [$x]) | unique)' \
+            "$LAZYVIM_JSON" > "$tmp" || { rm -f "$tmp"; warn "couldn't read $LAZYVIM_JSON; turn it on in :LazyExtras"; return 0; }
+    else
+        jq -n --arg x "$RUST_EXTRA" '{extras: [$x]}' > "$tmp"
+    fi
+    mv "$tmp" "$LAZYVIM_JSON"
+    ok "on; the next nvim start installs it (rust-analyzer comes from rustup, not Mason)"
+}
+
+bacon_keys() {
+    step "bacon: keys for the right hand"
+    if cfg_has "$BACON_PREFS" 'gnc-rust'; then ok "already set"; return 0; fi
+    if [[ -s $BACON_PREFS ]] && grep -q '^\[keybindings\]' "$BACON_PREFS"; then
+        warn "$BACON_PREFS already has [keybindings]; the kit's are in docs/rust.md"
+        return 0
+    fi
+    mkdir -p "$(dirname "$BACON_PREFS")"
+    cat >> "$BACON_PREFS" <<'TOML'
+
+# gnc-rust: bacon for the right hand. h / t scroll like everywhere in the kit;
+# the jobs sit on F-keys. ? opens bacon's help (h no longer does).
+[keybindings]
+h = "scroll-lines(1)"
+t = "scroll-lines(-1)"
+F6 = "job:check"
+F7 = "job:clippy"
+F8 = "job:nextest"
+F9 = "job:run"
+TOML
+    ok "written to $BACON_PREFS"
+}
+
+open_here() {
+    local dir="${1:-$PWD}"
+    dir="$(cd "$dir" 2>/dev/null && pwd)" || die "No such folder: ${1:-}"
+    command -v bacon &>/dev/null || die "bacon isn't installed: gnc-rust install"
+    [[ -f $dir/Cargo.toml ]] || warn "No Cargo.toml in $dir; bacon will say so"
+    # A new window opens as a column right of the focused one in niri.
+    local flag="${XDG_RUNTIME_DIR:-/tmp}/onehand-terminal-use-foot"
+    if [[ ! -e $flag ]] && command -v ghostty &>/dev/null; then
+        setsid -f ghostty --working-directory="$dir" -e bacon >/dev/null 2>&1
+    elif command -v foot &>/dev/null; then
+        setsid -f foot --working-directory="$dir" bacon >/dev/null 2>&1
+    else
+        die "No terminal found (ghostty or foot)"
+    fi
+    ok "bacon is watching $dir (F6 check · F7 clippy · F8 tests · F9 run · q quit)"
+}
+
+# ---------------------------------------------------------------- modes
+case "$mode" in
+status)
+    show_status
+    ;;
+
+install)
+    show_status
+    ask "Install Rust (rustup), mold, lldb, just, bacon, cargo-nextest and the editor settings?" || exit 0
+    install_packages
+    install_toolchain
+    path_files
+    cargo_mold
+    install_cargo_tools
+    helix_clippy
+    lazyvim_extra
+    bacon_keys
+    printf '\n%sDONE%s Rust is ready. Open a new terminal, then in a project:\n' "$G$B" "$O"
+    echo "  cargo new hello && cd hello && gnc-rust here    # bacon beside the editor"
+    echo "  hx src/main.rs    or    nvim src/main.rs        # rust-analyzer starts by itself"
+    ;;
+
+here)
+    open_here "${1:-}"
+    ;;
+
+update)
+    command -v rustup &>/dev/null || die "rustup isn't set up: gnc-rust install"
+    step "Rust toolchain"
+    rustup update || warn "rustup update failed"
+    install_cargo_tools
+    printf '\n%sDONE%s %s\n' "$G$B" "$O" "$(rustc --version 2>/dev/null)"
+    ;;
+esac

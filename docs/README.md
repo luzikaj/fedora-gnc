@@ -17,6 +17,7 @@ that has its own shortcuts follows the same idea:
 | [LazyVim (Neovim)](lazyvim.md) | Editor keys |
 | [Zed](zed.md) | Editor keys (Helix mode), matching LazyVim |
 | [Helix](helix.md) | The Helix editor (`hx`), the same keys as Zed |
+| [Rust](rust.md) | `gnc-rust install`: rustup, rust-analyzer in LazyVim / Helix / Fresh / Zed, bacon beside the editor (F-keys), mold |
 | [Geany](geany.md) | light GTK IDE; its Alt shortcuts moved to Ctrl |
 | [Ghostty and fish (terminal)](ghostty-fish.md) | Copy/paste, shell shortcuts, autosuggestions |
 | [yazi (files)](yazi.md) | The file manager (`y` in the terminal), moved with e h t d; F3 two panes |

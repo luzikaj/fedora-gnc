@@ -2,6 +2,16 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-13
+- New `gnc-rust`: Rust on demand. `gnc-rust install` puts in rustup (stable
+  with rust-analyzer, clippy, rustfmt, rust-src), mold, lldb and just from
+  Fedora, bacon and cargo-nextest; sets clippy as Helix's check, turns on
+  LazyVim's Rust extra, links with mold, puts ~/.cargo/bin on the PATH, and
+  gives bacon right-hand keys (h / t scroll, F6 check, F7 clippy, F8 tests,
+  F9 run). It only adds what's missing and never overwrites your files.
+  `gnc-rust here` opens bacon in a column next to the editor; `gnc-rust update`
+  updates the toolchain and tools. See docs/rust.md.
+
 ## 2026-12-09
 - `gnc-lock daemon` sets `org.gnome.desktop.screensaver lock-enabled` to match
   the automatic lock (true while it's on, false with `ONEHAND_LOCK_MINUTES=0`),
