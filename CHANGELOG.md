@@ -11,6 +11,9 @@ Newest first. Note what changed and why; the ISO name carries the build date.
   F9 run). It only adds what's missing and never overwrites your files.
   `gnc-rust here` opens bacon in a column next to the editor; `gnc-rust update`
   updates the toolchain and tools. See docs/rust.md.
+- New guide docs/rust-learn.md: a 12-lesson Rust course in the kit's
+  toolchain (bacon F-keys, LazyVim / Helix / Fresh keys), building `liczby`,
+  a numerology command.
 
 ## 2026-12-09
 - `gnc-lock daemon` sets `org.gnome.desktop.screensaver lock-enabled` to match

@@ -1,5 +1,8 @@
 # Rust
 
+New to Rust? After `gnc-rust install`, follow the course in
+[rust-learn.md](rust-learn.md).
+
 Rust isn't preinstalled; one command adds it, set up for the right hand and
 for every editor in the kit:
 
