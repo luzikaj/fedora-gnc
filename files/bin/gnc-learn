@@ -11,6 +11,8 @@
 #   gnc-learn nvim --new     Neovim tutor from the start again
 #   gnc-learn sheets         printable weekly cheat sheets (PDF)
 #   gnc-learn niri           the niri tutorial (PDF)
+#   gnc-learn rust           Learning Rust: 12 lessons in the kit's toolchain
+#                            (needs gnc-rust install first; it says so)
 #   gnc-learn docs           the kit's guides (keys of every app): opens the
 #                            folder ~/Documents/Fedora-GNC-docs
 #   gnc-learn where          where the files are
@@ -73,6 +75,17 @@ docs() {   # the folder in the file manager; the list here too
     command -v xdg-open >/dev/null && setsid -f xdg-open "$DOCS" >/dev/null 2>&1
 }
 
+rust_course() {   # the guide in the terminal: bat (paged, coloured), else less
+    local f="$DOCS/rust-learn.md"
+    [[ -r $f ]] || { echo "The Rust course isn't here yet: run the kit's update (gnc-update kit)." >&2; return 1; }
+    if ! command -v cargo >/dev/null && [[ ! -x $HOME/.cargo/bin/cargo ]]; then
+        echo "Rust isn't installed yet: the course starts with gnc-rust install (docs: rust.md)."
+        echo "Showing the course anyway; q leaves it."; sleep 2
+    fi
+    if command -v bat >/dev/null; then bat --paging=always --style=plain --language=markdown "$f"
+    else less "$f"; fi
+}
+
 where() {
     echo "Tutorials:   $LEARN"
     ls -1 "$LEARN" 2>/dev/null | sed 's/^/  /'
@@ -90,6 +103,7 @@ menu() {
         printf '  %sr%s  Neovim tutor       start it over from lesson 1\n' "$B" "$O"
         printf '  %ss%s  Cheat sheets       one printable page per week (PDF)\n' "$B" "$O"
         printf '  %sp%s  niri tutorial      the full niri guide (PDF)\n' "$B" "$O"
+        printf '  %su%s  Learning Rust      12 lessons with bacon and your editor (after gnc-rust install)\n' "$B" "$O"
         printf "  %sg%s  Guides             the kit's docs: keys of every app (opens the folder)\n" "$B" "$O"
         printf '\n  %sMod + Insert always shows every shortcut.%s\n\n  ' "$D" "$O"
         local k; IFS= read -rsn1 k || exit 0
@@ -100,6 +114,7 @@ menu() {
             r|R) nvim_tutor --new ;;
             s|S) open_file cheat-sheets.pdf; sleep 1 ;;
             p|P) open_file niri-tutorial.pdf; sleep 1 ;;
+            u|U) rust_course ;;
             g|G) docs; sleep 2 ;;
             q|Q|''|$'\e') echo; exit 0 ;;
         esac
@@ -113,8 +128,9 @@ case "${1:-}" in
     nvim|vim|tutor)  nvim_tutor "${2:-}" ;;
     sheets)          open_file cheat-sheets.pdf ;;
     niri)            open_file niri-tutorial.pdf ;;
+    rust)            rust_course ;;
     where)           where ;;
     docs|guides)     docs ;;
-    -h|--help)       sed -n '2,16s/^# \{0,1\}//p' "$0" ;;
+    -h|--help)       sed -n '2,18s/^# \{0,1\}//p' "$0" ;;
     *)               echo "Unknown: $1 (try gnc-learn --help)" >&2; exit 2 ;;
 esac

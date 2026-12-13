@@ -13,7 +13,7 @@ Newest first. Note what changed and why; the ISO name carries the build date.
   updates the toolchain and tools. See docs/rust.md.
 - New guide docs/rust-learn.md: a 12-lesson Rust course in the kit's
   toolchain (bacon F-keys, LazyVim / Helix / Fresh keys), building `liczby`,
-  a numerology command.
+  a numerology command. `gnc-learn rust` (or `u` in its menu) opens it.
 
 ## 2026-12-09
 - `gnc-lock daemon` sets `org.gnome.desktop.screensaver lock-enabled` to match

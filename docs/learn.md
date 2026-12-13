@@ -16,6 +16,7 @@ window (The one-handed keys → Enter), or in a terminal:
 | `r` | `gnc-learn nvim --new` | the Neovim tutor from lesson 1 again |
 | `s` | `gnc-learn sheets` | **cheat sheets**: one printable A4 page per week, with a daily drill checklist (PDF) |
 | `p` | `gnc-learn niri` | the full **niri tutorial** (PDF) |
+| `u` | `gnc-learn rust` | **Learning Rust**: 12 lessons building a small numerology command with bacon and your editor ([rust-learn.md](rust-learn.md)); after `gnc-rust install` |
 | `g` | `gnc-learn docs` | **the guides**: every doc of the kit (keys of each app), in `~/Documents/Fedora-GNC-docs`; opens the folder |
 | | `gnc-learn where` | where the files are |
 
