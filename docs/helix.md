@@ -7,6 +7,10 @@ runs in Helix mode) and the same moves as [LazyVim](lazyvim.md).
 
 Config: `~/.config/helix/config.toml`. Run `:config-reload` after editing it.
 
+To learn it with these keys: **`gnc-learn helix`** (or `x` in the `gnc-learn`
+menu), a tutor you practise in, 12 lessons. Helix's own `:tutor` uses the
+default keys.
+
 ## Movement
 
 | Key | Action | Keycap | Helix's |

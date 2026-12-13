@@ -14,6 +14,8 @@ window (The one-handed keys → Enter), or in a terminal:
 | `d` | `gnc-learn dojo` | **niri Dojo**: live lessons that watch niri and tick off each step, ~5 min ([dojo.md](dojo.md)); `--solo`, `--from N` work too |
 | `n` | `gnc-learn nvim` | **Neovim tutor** (Polish), in the style of vimtutor, for LazyVim with your keys: 11 lessons and a final |
 | `r` | `gnc-learn nvim --new` | the Neovim tutor from lesson 1 again |
+| `x` | `gnc-learn helix` | **Helix tutor**, the same idea for Helix (`hx`) with your keys: 12 lessons (select first, then act; many cursors) and a final |
+| `X` | `gnc-learn helix --new` | the Helix tutor from lesson 1 again |
 | `s` | `gnc-learn sheets` | **cheat sheets**: one printable A4 page per week, with a daily drill checklist (PDF) |
 | `p` | `gnc-learn niri` | the full **niri tutorial** (PDF) |
 | `u` | `gnc-learn rust` | **Learning Rust**: 12 lessons building a small numerology command with bacon and your editor ([rust-learn.md](rust-learn.md)); after `gnc-rust install` |

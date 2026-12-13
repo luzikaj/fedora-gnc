@@ -1,0 +1,254 @@
+===============================================================================
+   GNC HELIX TUTOR  -  Helix with your one-handed keys (right-handed Dvorak)
+===============================================================================
+
+ How to use it:  in a terminal type   gnc-learn helix
+                 (or the launcher Mod + ' -> "One-Handed Learning" -> x)
+ You practise ON THIS FILE. Lines marked  --->  are for you to fix.
+ It is your own copy: progress stays between sessions (save with :w).
+ Broke something? Quit without saving (:q!) or start over:  gnc-learn helix --new
+
+ Helix's own tutor (:tutor) uses Helix's default keys; this one uses yours.
+
+ Cheat sheet (your ~/.config/helix/config.toml):
+
+     e = <-    h = down    t = up    d = ->          (home keys)
+     k = delete the selection (Helix: d)    D = delete without copying
+     j = till a character   (Helix: t)      l / L = end of word / WORD (Helix: e / E)
+     Ctrl+t in insert mode = back to normal mode  (tap Right Ctrl, then t)
+
+ Move to the next lesson with  h  (down)  or  z H  (half a page).
+
+
+===============================================================================
+ LESSON 1: MOVING  e h t d
+===============================================================================
+
+ The cursor is on the first letter of this line. Practise:
+   - d d d d  goes right,  e e e e  comes back left
+   - h  down,  t  up
+   - 5h  jumps 5 lines down,  5t  5 lines up
+
+---> Move onto the X in this line using only d:   ....X....
+---> Now go one line down (h) and stand on the Y:   ........Y
+---> Go back up (t) and left (e) to the start of the line.
+
+ TIP:  g h = start of the line,  g l = end of the line,
+       g g = top of the file,    g e = last line.
+       Try it: g e (end of the file), then g g, then come back here by
+       searching:  /LESSON 1  and Enter.
+
+
+===============================================================================
+ LESSON 2: SELECT FIRST, THEN ACT
+===============================================================================
+
+ This is what makes Helix different from Vim. Every move SELECTS what it
+ passed over, and then a command acts on the selection:
+
+   w = select to the start of the next word
+   b = select back to the start of the word
+   l = select to the end of the word   (Helix: e)
+   L = the same for a WORD (with dots, brackets, dashes)
+   ; = drop the selection (keep only the cursor)
+
+ Then:  k = delete it,  c = change it (delete and type),  y = copy it.
+
+---> Delete the extra words: put the cursor on "very" and press  w k  twice.
+---> This line is very very very long.
+
+---> foo.bar(baz) qux-quux   <- compare l (stops at . and ( ) with L (whole chunks)
+
+
+===============================================================================
+ LESSON 3: TYPING, AND BACK WITH  Ctrl+t
+===============================================================================
+
+   i = insert before the selection     a = after it (append)
+   I = at the start of the line        A = at the end of the line
+   o = new line below                  O = new line above
+   Ctrl+t = back to normal mode (instead of Esc; sticky: tap Right Ctrl, then t)
+
+---> This line is missing an endin
+     (A, type g, Ctrl+t)
+---> Add a line below this one with  o , type anything, then Ctrl+t.
+
+
+===============================================================================
+ LESSON 4: WHOLE LINES  x
+===============================================================================
+
+   x = select the whole line; press x again to add the next line
+   x k = delete the line          x y = copy the line
+   p = paste after the selection  P = paste before it
+
+---> Delete this line with  x k
+---> Copy this line (x y), go down (h) and paste it below (p).
+---> Select these three lines with  x x x  and delete them (k):
+     one
+     two
+
+ TIP:  u = undo,  U = redo.  Undo whatever you broke here: u u u.
+
+
+===============================================================================
+ LESSON 5: CHANGE  c
+===============================================================================
+
+   c = delete the selection and start typing in its place
+
+---> Change the wrong word: cursor on "cat", then  l c  dog  Ctrl+t
+     The quick brown cat jumps over the lazy fox.
+
+---> Change the whole line: x c, type a new sentence, Ctrl+t.
+     Replace all of this.
+
+   r = replace each selected character with one you type:  r x
+---> Fix the typo: stand on the 9 and press  r o   ->   Hell9 world
+
+
+===============================================================================
+ LESSON 6: JUMP TO A CHARACTER  f  j
+===============================================================================
+
+   f + character = select up to and including that character
+   j + character = select up to just before it      (Helix: t)
+   F / T = the same, backwards
+   Alt+. repeats the last f / j; with one hand it's easier to just press f again.
+
+---> Delete everything up to the comma: cursor at the start, then  f , k
+     remove this part, but keep this one.
+---> Change the text inside the brackets: cursor on "old",  j )  c  new  Ctrl+t
+     call(old value)
+
+
+===============================================================================
+ LESSON 7: INSIDE AND AROUND  m  (match mode)
+===============================================================================
+
+   m i w = select the word under the cursor (inside)
+   m i (  = inside brackets      m a (  = the brackets too (around)
+   m i "  = inside quotes        m m    = jump to the matching bracket
+
+---> Change the word under the cursor without moving to its start:
+     cursor anywhere in "middle", then  m i w  c  centre  Ctrl+t
+     the middle word
+
+---> Empty the quotes: cursor inside them,  m i "  k
+     name = "delete me"
+
+   Surround:  m s (  adds brackets around the selection,
+              m d (  removes them,   m r ( [  changes ( ) into [ ].
+---> Put brackets around "this": select it (m i w), then  m s (
+     wrap this
+
+
+===============================================================================
+ LESSON 8: SEARCH  /  n  N
+===============================================================================
+
+   / text Enter = search forward       ? = backward
+   n / N = next / previous match       * = search for the current selection
+
+---> Search for "needle" (/needle Enter) and press n to find each one.
+     hay hay needle hay needle hay hay hay needle
+
+ TIP:  Space / = search all files in the folder (a list you filter as you type).
+
+
+===============================================================================
+ LESSON 9: MANY CURSORS AT ONCE
+===============================================================================
+
+ Helix edits many places at once. One way:
+
+   C = add a cursor on the next line (the same column)
+   , = back to one cursor
+
+---> Put "- " in front of the three lines: cursor on the first "a",
+     C C (three cursors), i - space, Ctrl+t, then , (one cursor).
+     apples
+     apricots
+     avocados
+
+ The most useful way: select a region, then  s  (select inside it):
+
+   % = select the whole file
+   s text Enter = turn every match inside the selection into a cursor
+
+---> Rename "tmp" to "total" in the block below:
+     select the three lines (x x x), s tmp Enter, c total Ctrl+t, then ,
+     let tmp = 0;
+     tmp = tmp + 1;
+     print(tmp);
+
+
+===============================================================================
+ LESSON 10: SPACE MENU, FILES AND SPLITS
+===============================================================================
+
+   Space f = file picker (type to filter, Enter opens)
+   Space b = open files (buffers)        Space / = search in all files
+   Space ? = every command, searchable   : = command line (:w, :q …)
+
+   Splits:  :vsplit  or  :hsplit  opens one,
+            Space w + e h t d  moves between them (or Ctrl+w + the same),
+            Space w + E H T D  swaps them,   Space w q  closes one.
+
+---> Open a split with  :vsplit , move to it (Space w d), back (Space w e),
+     then close it (Space w q).
+
+ View:  z h / z t scroll one line,  z H / z T half a page,
+        z c puts this line in the middle,  z u at the top.
+
+
+===============================================================================
+ LESSON 11: CODE  (the language server)
+===============================================================================
+
+ In a code file (Rust, Python, …) Helix asks the language server:
+
+   Space k = explain what's under the cursor   g d = go to the definition
+   Space a = fix it for me (code actions)      Space r = rename everywhere
+   Space d = all errors in a list              ] d / [ d = next / previous error
+   g r = where it's used                       Ctrl+o = jump back
+
+ Try it later in a real project; for Rust: gnc-rust install, then
+ gnc-learn rust (the course uses Helix keys too).
+
+   > / < = indent / unindent the selection     ~ = switch case
+   J = join the selected lines into one        Ctrl+c = comment / uncomment
+
+---> Join these two lines into one: x x, then J
+     first half
+     second half
+
+
+===============================================================================
+ LESSON 12: SAVE AND QUIT
+===============================================================================
+
+   :w  = save           :q  = quit          :wq (or :x) = save and quit
+   :q! = quit without saving                :config-reload = reload your keys
+   :o file = open a file                    :reload = read the file again
+
+ Save your progress now with  :w .
+
+
+===============================================================================
+ FINAL EXERCISE
+===============================================================================
+
+ Fix this function using only what you learned (no arrow keys):
+
+--->  fn greet(nmae: &str) -> Strin {
+--->      let msg = format!("Helo, {}!", nmae)
+--->      msg msg
+--->  }
+
+ Hints: rename every "nmae" at once (lesson 9: select the lines, s nmae
+ Enter, c name); a or i to add a missing letter (Strin, Helo); A to add
+ the missing ; at the end of a line; w + k for the doubled word.
+
+ Done! The full key list: docs/helix.md (gnc-learn docs), or Space ? in Helix.
+ Start over any time:  gnc-learn helix --new

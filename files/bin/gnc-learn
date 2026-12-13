@@ -9,6 +9,8 @@
 #   gnc-learn dojo [ARGS]    niri Dojo, live-checked niri lessons (--solo, --from N)
 #   gnc-learn nvim           Neovim tutor (Polish): your own copy, progress kept
 #   gnc-learn nvim --new     Neovim tutor from the start again
+#   gnc-learn helix          Helix tutor: your own copy, progress kept
+#   gnc-learn helix --new    Helix tutor from the start again
 #   gnc-learn sheets         printable weekly cheat sheets (PDF)
 #   gnc-learn niri           the niri tutorial (PDF)
 #   gnc-learn rust           Learning Rust: 12 lessons in the kit's toolchain
@@ -26,6 +28,7 @@ here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 
 state="${XDG_DATA_HOME:-$HOME/.local/share}/onehand"
 tutor="$state/nvim-tutor.txt"
+hx_tutor="$state/helix-tutor.txt"
 
 B=$'\e[1m'; D=$'\e[2m'; O=$'\e[0m'
 
@@ -53,6 +56,18 @@ nvim_tutor() {
     # Lesson 10 opens files with Space f f: start in the Neovim config folder.
     [[ -d $HOME/.config/nvim ]] && cd "$HOME/.config/nvim"
     exec nvim "$tutor"
+}
+
+helix_tutor() {
+    need helix-tutor.txt
+    command -v hx >/dev/null || { echo "Helix isn't installed: sudo dnf install helix" >&2; exit 1; }
+    mkdir -p "$state"
+    if [[ ${1:-} == --new && -e $hx_tutor ]]; then
+        cp -f "$hx_tutor" "$hx_tutor.old"
+        echo "Starting over (your previous copy: $hx_tutor.old)."
+    fi
+    [[ ${1:-} == --new || ! -e $hx_tutor ]] && cp -f "$LEARN/helix-tutor.txt" "$hx_tutor"
+    exec hx "$hx_tutor"
 }
 
 dojo() {
@@ -91,6 +106,7 @@ where() {
     ls -1 "$LEARN" 2>/dev/null | sed 's/^/  /'
     echo "Guides:      $DOCS"
     echo "Your Neovim tutor copy: $tutor$([[ -e $tutor ]] || echo ' (not started yet)')"
+    echo "Your Helix tutor copy:  $hx_tutor$([[ -e $hx_tutor ]] || echo ' (not started yet)')"
 }
 
 menu() {
@@ -101,6 +117,8 @@ menu() {
         printf '  %sd%s  niri Dojo          live lessons in niri, ~5 min (one-screen course on a laptop)\n' "$B" "$O"
         printf '  %sn%s  Neovim tutor       LazyVim with your keys, 11 lessons + a final (Polish)\n' "$B" "$O"
         printf '  %sr%s  Neovim tutor       start it over from lesson 1\n' "$B" "$O"
+        printf '  %sx%s  Helix tutor        Helix with your keys, 12 lessons + a final\n' "$B" "$O"
+        printf '  %sX%s  Helix tutor        start it over from lesson 1\n' "$B" "$O"
         printf '  %ss%s  Cheat sheets       one printable page per week (PDF)\n' "$B" "$O"
         printf '  %sp%s  niri tutorial      the full niri guide (PDF)\n' "$B" "$O"
         printf '  %su%s  Learning Rust      12 lessons with bacon and your editor (after gnc-rust install)\n' "$B" "$O"
@@ -112,6 +130,8 @@ menu() {
             d|D) dojo ;;
             n|N) nvim_tutor ;;
             r|R) nvim_tutor --new ;;
+            x) helix_tutor ;;
+            X) helix_tutor --new ;;
             s|S) open_file cheat-sheets.pdf; sleep 1 ;;
             p|P) open_file niri-tutorial.pdf; sleep 1 ;;
             u|U) rust_course ;;
@@ -126,11 +146,12 @@ case "${1:-}" in
     trainer)         open_file trainer.html ;;
     dojo)            shift; dojo "$@" ;;
     nvim|vim|tutor)  nvim_tutor "${2:-}" ;;
+    helix|hx)        helix_tutor "${2:-}" ;;
     sheets)          open_file cheat-sheets.pdf ;;
     niri)            open_file niri-tutorial.pdf ;;
     rust)            rust_course ;;
     where)           where ;;
     docs|guides)     docs ;;
-    -h|--help)       sed -n '2,18s/^# \{0,1\}//p' "$0" ;;
+    -h|--help)       sed -n '2,20s/^# \{0,1\}//p' "$0" ;;
     *)               echo "Unknown: $1 (try gnc-learn --help)" >&2; exit 2 ;;
 esac

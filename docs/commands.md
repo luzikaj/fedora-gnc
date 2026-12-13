@@ -201,6 +201,8 @@ The same lessons on every machine with the kit: they're installed in
   gnc-learn dojo [ARGS]    niri Dojo, live-checked niri lessons (--solo, --from N)
   gnc-learn nvim           Neovim tutor (Polish): your own copy, progress kept
   gnc-learn nvim --new     Neovim tutor from the start again
+  gnc-learn helix          Helix tutor: your own copy, progress kept
+  gnc-learn helix --new    Helix tutor from the start again
   gnc-learn sheets         printable weekly cheat sheets (PDF)
   gnc-learn niri           the niri tutorial (PDF)
   gnc-learn rust           Learning Rust: 12 lessons in the kit's toolchain

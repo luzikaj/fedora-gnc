@@ -233,6 +233,7 @@ SYSTEM_FILES=(
     "learn/cheat-sheets.pdf|/usr/local/share/onehand/learn/cheat-sheets.pdf"
     "learn/niri-tutorial.pdf|/usr/local/share/onehand/learn/niri-tutorial.pdf"
     "learn/nvim-tutor.txt|/usr/local/share/onehand/learn/nvim-tutor.txt"
+    "learn/helix-tutor.txt|/usr/local/share/onehand/learn/helix-tutor.txt"
     "bin/gnc-breaks|/usr/local/bin/gnc-breaks"
     "bin/gnc-lock|/usr/local/bin/gnc-lock"
     "bin/gnc-unpack|/usr/local/bin/gnc-unpack"

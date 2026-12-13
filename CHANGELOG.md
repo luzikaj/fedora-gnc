@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-13
+- New Helix tutor with your keys: `gnc-learn helix` (or `x` in the menu;
+  `--new` / `X` starts over). 12 lessons in the file itself: e h t d, select
+  then act, `x` lines, `c`, `f` / `j`, match mode, search, many cursors,
+  the Space menu and splits, code actions, and a final exercise.
 - New `gnc-rust`: Rust on demand. `gnc-rust install` puts in rustup (stable
   with rust-analyzer, clippy, rustfmt, rust-src), mold, lldb and just from
   Fedora, bacon and cargo-nextest; sets clippy as Helix's check, turns on

@@ -297,7 +297,7 @@ put "$F/dojo/onehand-dojo.desktop" /usr/share/applications/onehand-dojo.desktop 
 # gnc-learn: every tutorial in one menu, the same on every machine
 put "$F/bin/gnc-learn" /usr/local/bin/gnc-learn sudo 755
 put "$F/learn/onehand-learn.desktop" /usr/share/applications/onehand-learn.desktop sudo
-for f in trainer.html cheat-sheets.pdf niri-tutorial.pdf nvim-tutor.txt; do
+for f in trainer.html cheat-sheets.pdf niri-tutorial.pdf nvim-tutor.txt helix-tutor.txt; do
     put "$F/learn/$f" "/usr/local/share/onehand/learn/$f" sudo
 done
 put "$F/bin/gnc-breaks" /usr/local/bin/gnc-breaks sudo 755
