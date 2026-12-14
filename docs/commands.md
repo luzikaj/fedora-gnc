@@ -24,7 +24,7 @@ CI checks this page is current.
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
 | [`gnc-speech`](#gnc-speech) | send an action to Speech Note (what Mod + c / i / a / x run) | Mod + c (`start-listening-active-window`), Mod + i (`stop-listening`), Mod + a (`start-reading-clipboard`), Mod + x (`cancel`) | no |  |
-| [`gnc-storage`](#gnc-storage) | how full your disks are, in one table: size, used, free, and a |  | no |  |
+| [`gnc-storage`](#gnc-storage) | how full your disks are, in one table (size, used, free, a bar) |  | no |  |
 | [`gnc-terminal`](#gnc-terminal) | Ghostty, or foot when Ghostty can't start (VMs) | Mod + Enter | no |  |
 | [`gnc-unpack`](#gnc-unpack) | unpack any archive into a folder next to it, one command for all |  | no |  |
 | [`gnc-update`](#gnc-update) | update everything: the kit, then the system (dnf, Flatpaks); says when to reboot |  | asks for sudo itself; run it as you |  |
@@ -429,8 +429,8 @@ first, so the action reaches it instead of opening its window.
 Installed as `/usr/local/bin/gnc-storage`. More in [niri.md](niri.md#how-full-the-disks-are).
 
 ```
-gnc-storage: how full your disks are, in one table: size, used, free, and a
-bar (green, yellow from 75 %, red from 90 %).
+gnc-storage: how full your disks are, in one table (size, used, free, a bar).
+The bar is green, yellow from 75 %, red from 90 %.
 
   gnc-storage          every disk and USB stick in use
   gnc-storage -a       also the small system ones (boot, EFI)

@@ -1,6 +1,6 @@
 #!/bin/bash
-# gnc-storage: how full your disks are, in one table: size, used, free, and a
-# bar (green, yellow from 75 %, red from 90 %).
+# gnc-storage: how full your disks are, in one table (size, used, free, a bar).
+# The bar is green, yellow from 75 %, red from 90 %.
 #
 #   gnc-storage          every disk and USB stick in use
 #   gnc-storage -a       also the small system ones (boot, EFI)
