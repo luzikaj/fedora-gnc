@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-14
+- `gnc-drives` fix: Windows on an older MBR disk ("System Reserved" boot
+  partition, in any language, a bootable NTFS partition or a hidden recovery
+  one) is now recognised and left alone. It had been mounted like a data
+  disk. `gnc-drives auto` takes out such entries an earlier run added.
 - New `gnc-search`: find any file on every disk by typing part of its name
   (fzf over your home, /drives, USB sticks, /mnt); `-t TEXT` searches inside
   files and opens the editor at the line. F-keys: F2 show in folder, F3 copy

@@ -162,7 +162,8 @@ password (USB sticks are udiskie's job; the Windows disk is left alone).
 ONEHAND_DRIVES_NAMES=labels gnc-drives auto: /drives/<label> instead of planets.
 
 Never touched: the disk the system runs from, any disk with Windows on it
-(Windows' own system partitions or BitLocker), USB and removable drives,
+(Windows' own system partitions, its "System Reserved" boot partition on
+older disks, or BitLocker), USB and removable drives,
 EFI and swap partitions, and anything already in /etc/fstab.
 /etc/fstab is backed up first (/etc/fstab.bak.<time>) and checked before use.
 ```

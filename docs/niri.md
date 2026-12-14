@@ -268,7 +268,7 @@ mounted when first opened, skipped quietly at boot if the drive is gone, and
 added to the file managers' sidebar as "mars (Data)". Prefer `/drives/<label>`?
 `ONEHAND_DRIVES_NAMES=labels gnc-drives auto`. Left
 alone, always: the disk the system runs from, **any disk with Windows on it**
-(recognised by Windows' own partitions or BitLocker), USB sticks (udiskie's
+(recognised by Windows' own partitions, the "System Reserved" boot partition of older disks, or BitLocker), USB sticks (udiskie's
 job), EFI and swap partitions, encrypted (LUKS) ones, and anything already in
 `/etc/fstab`. The old file is kept as `/etc/fstab.bak.<date-time>`.
 

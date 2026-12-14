@@ -13,7 +13,8 @@
 # ONEHAND_DRIVES_NAMES=labels gnc-drives auto: /drives/<label> instead of planets.
 #
 # Never touched: the disk the system runs from, any disk with Windows on it
-# (Windows' own system partitions or BitLocker), USB and removable drives,
+# (Windows' own system partitions, its "System Reserved" boot partition on
+# older disks, or BitLocker), USB and removable drives,
 # EFI and swap partitions, and anything already in /etc/fstab.
 # /etc/fstab is backed up first (/etc/fstab.bak.<time>) and checked before use.
 
@@ -53,7 +54,7 @@ if [[ $mode == undo ]]; then
 fi
 
 # ---------------------------------------------------------------- look
-json="$(lsblk -J -b -o NAME,PATH,PKNAME,TYPE,SIZE,FSTYPE,LABEL,UUID,PARTTYPE,MOUNTPOINTS,RM,HOTPLUG,TRAN)" \
+json="$(lsblk -J -b -o NAME,PATH,PKNAME,TYPE,SIZE,FSTYPE,LABEL,UUID,PARTTYPE,PARTFLAGS,PTTYPE,MOUNTPOINTS,RM,HOTPLUG,TRAN)" \
     || die "lsblk failed"
 
 # Every disk, with its partitions flattened (children of children too).
@@ -64,6 +65,12 @@ disks="$(jq -c '[.blockdevices[] | select(.type=="disk")
 FSTAB_LIVE="$(grep -v '^[[:space:]]*#' "$FSTAB" 2>/dev/null || true)"
 in_fstab() { [[ -n $1 ]] && grep -iE "(^|[=[:space:]\"/])$1\"?([[:space:]]|$)" >/dev/null <<<"$FSTAB_LIVE"; }
 
+# What an earlier gnc-drives auto added (to take out what shouldn't be there).
+BLOCK_LINES="$(sed -n "/^# >>> gnc-drives/,/^$END\$/p" "$FSTAB" 2>/dev/null | grep '^UUID=' || true)"
+in_block() { [[ -n $1 ]] && grep -i "^UUID=$1[[:space:]]" >/dev/null <<<"$BLOCK_LINES"; }
+block_mp() { grep -i "^UUID=$1[[:space:]]" <<<"$BLOCK_LINES" | awk '{print $2; exit}'; }
+
+stale=()     # "uuid|mountpoint": added earlier, but Windows after all
 plan=()      # "uuid|mountpoint|fstype|label|path"
 used_mp=()
 PLANETS=(mercury venus mars jupiter saturn uranus neptune pluto)
@@ -103,10 +110,19 @@ for ((i = 0; i < ndisks; i++)); do
     mounts="$(jq -r '[.parts[].mountpoints[]?, .disk.mountpoints[]?] | map(select(. != null)) | join(" ")' <<<"$d")"
     types="$(jq -r '[.parts[].parttype // ""] | join(" ")' <<<"$d")"
     fstypes="$(jq -r '[.parts[].fstype // ""] | join(" ")' <<<"$d")"
+    # Windows on an old-style (MBR) disk has no Microsoft partition types:
+    # its "System Reserved" boot partition (any language), a hidden recovery
+    # partition (type 0x27), or an NTFS partition marked bootable gives it away.
+    mbr_windows="$(jq -r '
+        [.parts[] | select(
+            ((.fstype // "") == "ntfs" and ((.label // "") | test("^(System Reserved|Zastrzeżone przez system|System-reserviert|Réservé au système|Riservato per il sistema|Reservado para el sistema|Rezervováno systémem|Systeemgereserveerd|Зарезервировано системой)$"; "i")))
+            or ((.parttype // "") | ascii_downcase) == "0x27"
+            or (((.fstype // "") == "ntfs") and ((.partflags // "") == "0x80"))
+        )] | length' <<<"$d")"
 
     why=""
     if [[ " $mounts " =~ \ (/|/boot|/boot/efi|/home|/var|\[SWAP\])\  ]]; then why="the system runs from it"
-    elif [[ " ${types,,} " == *" $MSR "* || " ${types,,} " == *" $WINRE "* || " $fstypes " == *" BitLocker "* ]]; then why="Windows is on it"
+    elif [[ " ${types,,} " == *" $MSR "* || " ${types,,} " == *" $WINRE "* || " $fstypes " == *" BitLocker "* || ${mbr_windows:-0} -gt 0 ]]; then why="Windows is on it"
     elif [[ $rm == true || $hp == true || $tran == usb ]]; then why="USB / removable (udiskie mounts it)"
     fi
     printf '  %s%s%s  %s GB%s\n' "$B" "$dpath" "$O" "$((dsize / 1000000000))" "${why:+  ${D}— left alone: $why${O}}"
@@ -122,7 +138,10 @@ for ((i = 0; i < ndisks; i++)); do
         uuid="$(jq -r '.uuid // ""' <<<"$p")"; ptype="$(jq -r '.parttype // ""' <<<"$p" | tr A-Z a-z)"
         psize="$(jq -r .size <<<"$p")"; pm="$(jq -r '[.mountpoints[]?] | map(select(. != null)) | join(" ")' <<<"$p")"
         state=""
-        if [[ -n $why ]]; then state="${D}skipped${O}"
+        if [[ $why == "Windows is on it" ]] && in_block "$uuid"; then
+            stale+=("$uuid|$(block_mp "$uuid")")
+            state="${Y}added by an earlier gnc-drives, but it's Windows: gnc-drives auto takes it out${O}"
+        elif [[ -n $why ]]; then state="${D}skipped${O}"
         elif [[ $ptype == "$EFI" ]]; then state="${D}skipped: EFI${O}"
         elif [[ -z $fs || $fs == swap || $fs == crypto_LUKS || $fs == LVM2_member ]]; then state="${D}skipped: ${fs:-no filesystem}${O}"
         elif [[ ! $fs =~ ^(ext4|ext3|btrfs|xfs|f2fs|ntfs|exfat|vfat)$ ]]; then state="${D}skipped: $fs${O}"
@@ -138,17 +157,20 @@ for ((i = 0; i < ndisks; i++)); do
 done
 echo
 
-if ((${#plan[@]} == 0)); then
+if ((${#plan[@]} == 0 && ${#stale[@]} == 0)); then
     echo "Nothing to add: every internal data drive is already mounted at boot, or there's none."
     exit 0
 fi
 if [[ $mode == list ]]; then
-    echo "Add the ${Y}yellow${O} ones to /etc/fstab: ${B}gnc-drives auto${O}"
+    echo "Apply the ${Y}yellow${O} ones (add new drives, take Windows ones out): ${B}gnc-drives auto${O}"
     exit 0
 fi
 
 # ---------------------------------------------------------------- auto
-read -r -p "Mount these ${#plan[@]} at every boot? [y/N] " ans
+q=""
+((${#plan[@]})) && q="Mount these ${#plan[@]} at every boot"
+((${#stale[@]})) && q="${q:+$q, and t}${q:-T}ake out ${#stale[@]} Windows partition(s)"
+read -r -p "$q? [y/N] " ans
 [[ ${ans,,} == y* || ${ans,,} == t* ]] || { echo "Nothing changed."; exit 0; }
 
 uid="${SUDO_UID:-$(id -u)}"; gid="${SUDO_GID:-$(id -g)}"
@@ -168,10 +190,18 @@ lines+=("$END")
 
 tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
 # Keep what's there; replace an earlier gnc-drives block with the merged one.
-old_block="$(sed -n "/^# >>> gnc-drives/,/^$END\$/p" "$FSTAB" | grep '^UUID=' || true)"
+old_block="$BLOCK_LINES"
+for e in "${stale[@]}"; do
+    old_block="$(grep -iv "^UUID=${e%%|*}[[:space:]]" <<<"$old_block" || true)"
+done
 sed "/^# >>> gnc-drives/,/^$END\$/d" "$FSTAB" > "$tmp"
-{ [[ -n $old_block ]] && { printf '%s\n' "$BEGIN"; printf '%s\n' "$old_block"; printf '%s\n' "${lines[@]:1:${#lines[@]}-2}"; printf '%s\n' "$END"; } \
-  || printf '%s\n' "${lines[@]}"; } >> "$tmp"
+new_lines=("${lines[@]:1:${#lines[@]}-2}")
+if [[ -n $old_block || ${#new_lines[@]} -gt 0 ]]; then
+    { printf '%s\n' "$BEGIN"
+      [[ -n $old_block ]] && printf '%s\n' "$old_block"
+      ((${#new_lines[@]})) && printf '%s\n' "${new_lines[@]}"
+      printf '%s\n' "$END"; } >> "$tmp"
+fi
 # Only a file that parses goes in (the folders don't exist yet, and older
 # entries may point at disks that are gone: those aren't ours to judge).
 check="$(findmnt --verify --tab-file "$tmp" 2>&1)"
@@ -182,6 +212,12 @@ fi
 backup="$FSTAB.bak.$(date +%Y%m%d-%H%M%S)"
 sudo cp -a "$FSTAB" "$backup" && sudo install -m 644 "$tmp" "$FSTAB" || die "couldn't write $FSTAB"
 command -v restorecon >/dev/null && sudo restorecon "$FSTAB" 2>/dev/null
+for e in "${stale[@]}"; do
+    mp="${e#*|}"; [[ -n $mp ]] || continue
+    sudo systemctl stop "$(systemd-escape -p --suffix=automount "$mp")" 2>/dev/null
+    sudo umount "$mp" 2>/dev/null; sudo rmdir "$mp" 2>/dev/null
+    printf '%s✓%s %s taken out (Windows)\n' "$G" "$O" "$mp"
+done
 for e in "${plan[@]}"; do IFS='|' read -r _ mp _ <<<"$e"; sudo mkdir -p "$mp"; done
 sudo systemctl daemon-reload
 fail=0
@@ -197,11 +233,14 @@ for e in "${plan[@]}"; do
 done
 # Luciole, Thunar and the file dialogs list them in the sidebar.
 bm="$HOME/.config/gtk-3.0/bookmarks"; mkdir -p "${bm%/*}"; touch "$bm"
+for e in "${stale[@]}"; do
+    m="${e#*|}"; [[ -n $m ]] && sed -i "\\#^file://$m\\( \\|\$\\)#d" "$bm"
+done
 for e in "${plan[@]}"; do
     IFS='|' read -r _ mp fs label _ <<<"$e"
     grep -qxF "file://$mp" "$bm" 2>/dev/null || grep -q "^file://$mp " "$bm" 2>/dev/null \
         || printf 'file://%s %s\n' "$mp" "${mp##*/}${label:+ ($label)}" >> "$bm"
 done
 echo "Backup of the old file: $backup  ·  Undo: gnc-drives undo"
-echo "Linux drives (ext4, btrfs, xfs) keep their own permissions: if you can't write, sudo chown ${SUDO_USER:-$(id -un)}: <folder>"
+((${#plan[@]})) && echo "Linux drives (ext4, btrfs, xfs) keep their own permissions: if you can't write, sudo chown ${SUDO_USER:-$(id -un)}: <folder>"
 exit $fail
