@@ -1,0 +1,98 @@
+#!/bin/bash
+# gnc-storage: how full your disks are, in one table: size, used, free, and a
+# bar (green, yellow from 75 %, red from 90 %).
+#
+#   gnc-storage          every disk and USB stick in use
+#   gnc-storage -a       also the small system ones (boot, EFI)
+#
+# What takes the space: gdu <folder> (arrows or e h t d, d deletes; ? help).
+# Another view of the same: duf.
+# One line per partition, even when it's mounted in several places (the
+# system's / and /home share one btrfs partition: shown once, with both).
+
+set -uo pipefail
+B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; D=$'\e[2m'; O=$'\e[0m'
+[[ -t 1 ]] || { B=; G=; Y=; R=; D=; O=; }
+
+all=false
+case "${1:-}" in
+    -a|--all) all=true ;;
+    "") ;;
+    -h|--help) sed -n '2,13s/^# \{0,1\}//p' "$0"; exit 0 ;;
+    *) echo "Unknown: $1 (gnc-storage, gnc-storage -a)" >&2; exit 2 ;;
+esac
+
+size() {   # bytes -> "512 GB", "1.8 TB", "740 MB" (powers of 1000, like disk labels)
+    awk -v b="$1" 'BEGIN {
+        split("B KB MB GB TB PB", u, " "); i = 1
+        while (b >= 1000 && i < 6) { b /= 1000; i++ }
+        printf (b < 10 && i > 1) ? "%.1f %s" : "%.0f %s", b, u[i] }'
+}
+
+bar() {   # percent -> 20-character bar, coloured by how full
+    local p=$1 n=$(( ($1 * 20 + 50) / 100 )) c=$G
+    (( p >= 75 )) && c=$Y
+    (( p >= 90 )) && c=$R
+    local i out="$c"
+    for ((i = 0; i < 20; i++)); do
+        (( i == n )) && out+="$D"
+        (( i < n )) && out+="█" || out+="░"
+    done
+    printf '%s%s' "$out" "$O"
+}
+
+# Real filesystems only: no RAM disks, snaps, containers or firmware.
+data="$(df -B1 --output=source,fstype,size,used,avail,target \
+        -x tmpfs -x devtmpfs -x squashfs -x overlay -x efivarfs -x fuse.portal \
+        2>/dev/null | tail -n +2)" || true
+[[ -n $data ]] || { echo "df found no disks." >&2; exit 1; }
+
+# One row per source (device); the mount points are collected.
+declare -A FS SIZE USED FREE WHERE
+order=()
+while read -r src fs sz us av tgt; do
+    [[ $src == /dev/* || $fs == nfs* || $fs == cifs || $fs == fuse.* ]] || continue
+    if ! $all; then
+        [[ $tgt == /boot || $tgt == /boot/efi || $tgt == /efi ]] && continue
+    fi
+    if [[ -z ${FS[$src]+x} ]]; then
+        order+=("$src"); FS[$src]=$fs; SIZE[$src]=$sz; USED[$src]=$us; FREE[$src]=$av; WHERE[$src]=$tgt
+    else
+        WHERE[$src]+=" $tgt"
+    fi
+done <<<"$data"
+
+what() {   # a readable name: the label, "USB", or the device
+    local src=$1 label rm tran
+    label="$(lsblk -dno LABEL "$src" 2>/dev/null | head -n1)"
+    rm="$(lsblk -dno RM "$src" 2>/dev/null | head -n1 | tr -d ' ')"
+    tran="$(lsblk -no TRAN "/dev/$(lsblk -dno PKNAME "$src" 2>/dev/null | head -n1)" 2>/dev/null | head -n1 | tr -d ' ')"
+    local name="${label:-${src#/dev/}}"
+    [[ $src == /dev/mapper/luks-* || $src == /dev/dm-* ]] && name="${label:-encrypted}"
+    [[ $rm == 1 || $tran == usb ]] && name="$name (USB)"
+    printf '%s' "$name"
+}
+
+printf '\n %s%-24s %-18s %9s %9s %9s  %-20s %5s%s\n' "$B" "Where" "Disk" "Size" "Used" "Free" "" "Full" "$O"
+tot_s=0; tot_u=0; tot_f=0; warn=()
+for src in "${order[@]}"; do
+    s=${SIZE[$src]}; u=${USED[$src]}; f=${FREE[$src]}
+    (( s > 0 )) || continue
+    # % of the space you can use (used + free), as df counts it
+    p=$(( (u * 100 + (u + f) / 2) / ( (u + f) > 0 ? (u + f) : 1 ) ))
+    where=${WHERE[$src]}
+    (( ${#where} > 24 )) && where="${where:0:23}…"
+    printf ' %-24s %-18.18s %9s %9s %9s  %s %4s%%\n' \
+        "$where" "$(what "$src")" "$(size "$s")" "$(size "$u")" "$(size "$f")" "$(bar "$p")" "$p"
+    # Network shares don't count towards your own disks.
+    if [[ $src == /dev/* ]]; then tot_s=$((tot_s + s)); tot_u=$((tot_u + u)); tot_f=$((tot_f + f)); fi
+    (( p >= 90 )) && warn+=("${WHERE[$src]%% *}")
+done
+printf ' %s%-24s %-18s %9s %9s %9s%s\n\n' "$D" "Your disks together" "" "$(size $tot_s)" "$(size $tot_u)" "$(size $tot_f)" "$O"
+
+if ((${#warn[@]})); then
+    printf ' %sAlmost full: %s%s\n' "$R" "${warn[*]}" "$O"
+    echo "   Make room: gnc-snapshots list (old snapshots), flatpak uninstall --unused,"
+    echo "   sudo dnf clean all; what takes the space: gdu ${warn[0]}"
+    echo
+fi

@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-14
+- New `gnc-storage`: how full every disk and USB stick is, in one table (size,
+  used, free, a coloured bar), with tips when one is almost full. Plus `duf`
+  and `gdu` (folder-by-folder usage, a TUI). See docs/niri.md.
 - Ghostty: Dracula colours on a near-black background (`#101116`, white
   text about 18 : 1) instead of the grey default, and `minimum-contrast = 4.5`
   so faint text (hints, comments) is brightened. See docs/ghostty-fish.md.

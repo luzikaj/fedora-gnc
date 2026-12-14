@@ -46,6 +46,7 @@ DNF_PACKAGES=(
     ripgrep
     fd-find
     bat
+    duf gdu     # disks: duf = how full (a table), gdu = what takes the space (TUI)
     gcc
     make
     python3-pip
@@ -238,6 +239,7 @@ SYSTEM_FILES=(
     "bin/gnc-lock|/usr/local/bin/gnc-lock"
     "bin/gnc-unpack|/usr/local/bin/gnc-unpack"
     "bin/gnc-drives|/usr/local/bin/gnc-drives"
+    "bin/gnc-storage|/usr/local/bin/gnc-storage"
     # NVIDIA driver + full codecs on demand (gnc-nvidia install)
     "bin/gnc-nvidia|/usr/local/bin/gnc-nvidia"
     # Rust on demand: rustup, rust-analyzer, bacon, mold (gnc-rust install)

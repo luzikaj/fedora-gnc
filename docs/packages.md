@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 91 |
+| Fedora packages | 93 |
 | From other repositories (COPR, vendors) | 14 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 4 |
@@ -45,6 +45,8 @@ Command-line tools.
 | `ripgrep` | fast text search (rg); LazyVim and yazi use it |
 | `fd-find` | fast file search (fd); LazyVim and yazi use it |
 | `bat` | cat with syntax colours |
+| `duf` | disks: duf = how full (a table), gdu = what takes the space (TUI) |
+| `gdu` | disks: duf = how full (a table), gdu = what takes the space (TUI) |
 | `gcc` | C compiler (native modules, Neovim plugins) |
 | `make` | build tool |
 | `python3-pip` | Python package installer |

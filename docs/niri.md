@@ -238,6 +238,18 @@ eject icon in Thunar's sidebar. An encrypted stick asks for its password.
 Not mounting? Check that udiskie runs: `pgrep -a udiskie`; start it by hand
 with `udiskie --automount --notify --smart-tray &`.
 
+## How full the disks are
+
+```
+gnc-storage        # one table: each disk and USB stick, size, used, free, a bar
+gdu ~              # what takes the space, folder by folder (q quits, ? help)
+duf                # another table view, with more detail
+```
+
+`gnc-storage` shows a partition once even when it's mounted in several places
+(the system's `/` and `/home` share one), colours the bar yellow from 75 % and
+red from 90 %, and says what to clean when a disk is almost full.
+
 ## Internal drives (second SSD, data disk)
 
 A drive built into the computer (not USB) isn't mounted at boot unless it's in

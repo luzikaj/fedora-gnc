@@ -24,6 +24,7 @@ CI checks this page is current.
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
 | [`gnc-speech`](#gnc-speech) | send an action to Speech Note (what Mod + c / i / a / x run) | Mod + c (`start-listening-active-window`), Mod + i (`stop-listening`), Mod + a (`start-reading-clipboard`), Mod + x (`cancel`) | no |  |
+| [`gnc-storage`](#gnc-storage) | how full your disks are, in one table: size, used, free, and a |  | no |  |
 | [`gnc-terminal`](#gnc-terminal) | Ghostty, or foot when Ghostty can't start (VMs) | Mod + Enter | no |  |
 | [`gnc-unpack`](#gnc-unpack) | unpack any archive into a folder next to it, one command for all |  | no |  |
 | [`gnc-update`](#gnc-update) | update everything: the kit, then the system (dnf, Flatpaks); says when to reboot |  | asks for sudo itself; run it as you |  |
@@ -421,6 +422,23 @@ gnc-speech: send an action to Speech Note (what Mod + c / i / a / x run).
 Any other Speech Note action works too (flatpak run net.mkiol.SpeechNote
 --help lists them). When Speech Note isn't running, it's started in the tray
 first, so the action reaches it instead of opening its window.
+```
+
+## gnc-storage
+
+Installed as `/usr/local/bin/gnc-storage`. More in [niri.md](niri.md#how-full-the-disks-are).
+
+```
+gnc-storage: how full your disks are, in one table: size, used, free, and a
+bar (green, yellow from 75 %, red from 90 %).
+
+  gnc-storage          every disk and USB stick in use
+  gnc-storage -a       also the small system ones (boot, EFI)
+
+What takes the space: gdu <folder> (arrows or e h t d, d deletes; ? help).
+Another view of the same: duf.
+One line per partition, even when it's mounted in several places (the
+system's / and /home share one btrfs partition: shown once, with both).
 ```
 
 ## gnc-terminal
