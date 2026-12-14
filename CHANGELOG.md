@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-14
+- niri: **Mod + Shift + e / d** moves the column all the way to the left / right
+  edge (first / last in the workspace). The kit's first Shift shortcuts: tap
+  Right Shift (sticky), then Mod + e or d. Wallpaper, trainer and docs follow.
 - `gnc-update` now installs the keyboard layout file
   `/etc/xkb/symbols/dvorak_r_pl` too (only the first setup did, so
   `gnc-keyboard-check` kept finding it missing).

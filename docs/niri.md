@@ -34,6 +34,8 @@ Config: `~/.config/niri/config.kdl` (shortcuts), `onehand-rules.kdl`
 | `r` | move window down (into the next workspace at the end) | [Y] |
 | `s` | move window up (into the previous workspace at the end) | [U] |
 | `u` | move column right | [I] |
+| `Shift` + `e` | column all the way to the left edge (first in the workspace) | [G] |
+| `Shift` + `d` | column all the way to the right edge (last in the workspace) | [K] |
 | `y` | fullscreen | [O] |
 | `b` | maximize column | [P] |
 | `;` | pull the window on the left into this column | [[] |

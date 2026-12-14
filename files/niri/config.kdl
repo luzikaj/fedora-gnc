@@ -22,6 +22,7 @@
 //                u move column right  y fullscreen   b maximize
 //                ; = pull in / push out
 //   Home row     e h t d focus left / down / up / right (same as Helix)
+//                Shift + e / d  column to the left / right edge (the only Shift keys)
 //                k floating
 //                - overview   Enter terminal
 //   Bottom row   n workspace up   w workspace down
@@ -190,6 +191,11 @@ binds {
     Mod+r hotkey-overlay-title="Move window down [r]" { move-window-down-or-to-workspace-down; }
     Mod+s hotkey-overlay-title="Move window up [s]" { move-window-up-or-to-workspace-up; }
     Mod+u hotkey-overlay-title="Move column right [u]" { move-column-right; }
+    // The column all the way to the left / right edge (the start / end of the
+    // workspace): Shift + the focus keys. The kit's only Shift shortcuts; with
+    // sticky Right Shift: tap Right Shift, then Mod + e / d.
+    Mod+Shift+e repeat=false hotkey-overlay-title="Column to the left edge [Shift e]" { move-column-to-first; }
+    Mod+Shift+d repeat=false hotkey-overlay-title="Column to the right edge [Shift d]" { move-column-to-last; }
     Mod+y repeat=false hotkey-overlay-title="Fullscreen [y]" { fullscreen-window; }
     Mod+b repeat=false hotkey-overlay-title="Maximize column [b]" { maximize-column; }
     Mod+semicolon hotkey-overlay-title="Pull window in from left [;]" { consume-or-expel-window-left; }

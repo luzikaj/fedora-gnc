@@ -374,6 +374,18 @@
               ]
             },
             {
+              "a": "Column all the way to the left edge (with Shift)",
+              "k": [
+                "E"
+              ]
+            },
+            {
+              "a": "Column all the way to the right edge (with Shift)",
+              "k": [
+                "D"
+              ]
+            },
+            {
               "a": "Pull window from the left into this column",
               "k": [
                 ";"
