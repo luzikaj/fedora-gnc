@@ -122,7 +122,7 @@ menu() {
         printf '  %ss%s  Cheat sheets       one printable page per week (PDF)\n' "$B" "$O"
         printf '  %sp%s  niri tutorial      the full niri guide (PDF)\n' "$B" "$O"
         printf '  %su%s  Learning Rust      12 lessons with bacon and your editor (after gnc-rust install)\n' "$B" "$O"
-        printf "  %sg%s  Guides             the kit's docs: keys of every app (opens the folder)\n" "$B" "$O"
+        printf "  %sg%s  Docs               the kit's docs: keys of every app (opens the folder)\n" "$B" "$O"
         printf '\n  %sMod + Insert always shows every shortcut.%s\n\n  ' "$D" "$O"
         local k; IFS= read -rsn1 k || exit 0
         case "$k" in
