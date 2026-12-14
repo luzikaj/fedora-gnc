@@ -283,6 +283,9 @@ ok "virt-manager: VMs open on the workspace \"vm\" (docs: virtualization.md)"
 # ------------------------------------------------------------------ 2. keyboard
 step "3/10  Sticky Right Ctrl / Right Shift (keyd)"
 put "$F/keyd/default.conf" /etc/keyd/default.conf sudo
+# The layout itself (right-handed Dvorak + Polish); niri, the login screen and
+# the console read it from here.
+put "$F/xkb/dvorak_r_pl" /etc/xkb/symbols/dvorak_r_pl sudo 644
 run sudo systemctl restart keyd || warn "keyd didn't restart; reboot to apply"
 ok "tap Right Ctrl or Right Shift, then the key (a tap is forgotten after 1 s)"
 

@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-14
+- `gnc-update` now installs the keyboard layout file
+  `/etc/xkb/symbols/dvorak_r_pl` too (only the first setup did, so
+  `gnc-keyboard-check` kept finding it missing).
 - `gnc-drives` fix: Windows on an older MBR disk ("System Reserved" boot
   partition, in any language, a bootable NTFS partition or a hidden recovery
   one) is now recognised and left alone. It had been mounted like a data
