@@ -31,6 +31,7 @@ DOC = {
     "gnc-nvidia": "niri.md#nvidia-cards-and-video-codecs",
     "gnc-rust": "rust.md",
     "gnc-storage": "niri.md#how-full-the-disks-are",
+    "gnc-search": "ghostty-fish.md#finding-files-on-every-disk",
 }
 # What needs root (sudo), and when.
 ROOT_NOTE = {

@@ -1,0 +1,111 @@
+#!/bin/bash
+# gnc-search: find any file on your disks by typing part of its name (fzf).
+#
+#   gnc-search [WORDS]        files and folders: your home, every /drives/… disk,
+#                             USB sticks and /mnt; type to narrow the list
+#   gnc-search -t TEXT        inside files: every line containing TEXT
+#   gnc-search -a [WORDS]     the whole system too (/usr, /etc, /opt …)
+#   gnc-search -H …           hidden files and folders too (.config …)
+#   gnc-search -d DIR …       only in DIR
+#
+# In the list:  arrows / PgUp PgDn move, Enter opens (in its app; text in
+# your editor, at the line with -t), F2 shows it in the file manager,
+# F3 copies its path, F4 prints the path and quits (for cd "$(…)"),
+# F5 opens it in the editor, F8 preview on / off, Esc quits.
+# Skipped: .git, node_modules, caches and the Trash.
+
+set -uo pipefail
+die() { printf '\e[31m✗\e[0m %s\n' "$*" >&2; exit 1; }
+
+command -v fzf >/dev/null || die "fzf is missing: sudo dnf install fzf"
+FD="$(command -v fd || command -v fdfind || true)"
+[[ -n $FD ]] || die "fd is missing: sudo dnf install fd-find"
+
+mode=files; all=false; hidden=(); dirs=()
+while (($#)); do
+    case "$1" in
+        -t|--text) mode=text; shift ;;
+        -a|--all) all=true; shift ;;
+        -H|--hidden) hidden=(--hidden); shift ;;
+        -d|--dir) [[ -d ${2:-} ]] || die "No such folder: ${2:-}"; dirs+=("$2"); shift 2 ;;
+        -h|--help) sed -n '2,17s/^# \{0,1\}//p' "$0"; exit 0 ;;
+        --) shift; break ;;
+        -*) die "Unknown: $1 (gnc-search --help)" ;;
+        *) break ;;
+    esac
+done
+query="$*"
+
+# Where to look
+if ((${#dirs[@]} == 0)); then
+    if $all; then
+        dirs=(/)
+    else
+        dirs=("$HOME")
+        for d in /drives/* "/run/media/${USER:-$(id -un)}"/* /mnt/* /home/shared; do
+            [[ -d $d && -r $d ]] && dirs+=("$d")
+        done
+    fi
+fi
+
+EXCLUDES=(--exclude .git --exclude node_modules --exclude .cache --exclude '.local/share/Trash'
+          --exclude '.snapshots' --exclude proc --exclude sys --exclude dev --exclude run/user
+          --exclude tmp --exclude 'var/cache' --exclude 'var/lib/containers' --exclude 'var/tmp')
+
+EDITOR_CMD="${VISUAL:-${EDITOR:-}}"
+[[ -n $EDITOR_CMD ]] || for e in nvim hx nano; do command -v "$e" >/dev/null && { EDITOR_CMD=$e; break; }; done
+
+preview_file='if [ -d {} ]; then ls -la --color=always {} | head -100;
+  elif command -v bat >/dev/null; then bat --color=always --style=plain --line-range :200 {} 2>/dev/null || file {};
+  else head -200 {} 2>/dev/null || file {}; fi'
+
+copy() { command -v wl-copy >/dev/null && echo 'printf %s {} | wl-copy' || echo 'echo {}'; }
+
+common=(--height=100% --layout=reverse --border=rounded --info=inline-right
+        --bind 'f8:toggle-preview' --bind 'pgup:page-up' --bind 'pgdn:page-down'
+        --preview-window 'right,50%,border-left')
+
+if [[ $mode == files ]]; then
+    header="Enter open · F2 show in folder · F3 copy path · F4 print path · F5 editor · F8 preview · Esc quit"
+    pick="$("$FD" --no-ignore-vcs --follow "${hidden[@]}" "${EXCLUDES[@]}" --color=always \
+              . "${dirs[@]}" 2>/dev/null \
+        | fzf --ansi --scheme=path --query "$query" "${common[@]}" \
+              --prompt 'name > ' --header "$header" \
+              --preview "$preview_file" \
+              --bind "f2:execute-silent(setsid -f xdg-open \"\$(dirname {})\" >/dev/null 2>&1)" \
+              --bind "f3:execute-silent($(copy))+bell" \
+              --bind "f4:become(echo PRINT:{})" \
+              --bind "f5:execute($EDITOR_CMD {})")"
+    [[ -n $pick ]] || exit 0
+    # F4: only print the path (for cd "$(gnc-search …)", or copying).
+    if [[ $pick == PRINT:* ]]; then echo "${pick#PRINT:}"; exit 0; fi
+    if [[ -e $pick ]]; then
+        if [[ -d $pick ]]; then setsid -f xdg-open "$pick" >/dev/null 2>&1
+        else
+            case "$(file -b --mime-type "$pick" 2>/dev/null)" in
+                text/*|application/json|application/x-shellscript|inode/x-empty) exec $EDITOR_CMD "$pick" ;;
+                *) setsid -f xdg-open "$pick" >/dev/null 2>&1 ;;
+            esac
+        fi
+    fi
+    echo "$pick"
+else
+    command -v rg >/dev/null || die "ripgrep is missing: sudo dnf install ripgrep"
+    [[ -n $query ]] || die "What to look for? gnc-search -t TEXT"
+    header="Enter open at the line · F2 show in folder · F3 copy path · F8 preview · Esc quit"
+    pick="$(rg --line-number --no-heading --color=always --smart-case --no-ignore-vcs \
+              "${hidden[@]}" --glob '!.git' --glob '!node_modules' --glob '!.cache' \
+              -- "$query" "${dirs[@]}" 2>/dev/null \
+        | fzf --ansi --delimiter : "${common[@]}" --prompt "$query > " --header "$header" \
+              --preview 'command -v bat >/dev/null && bat --color=always --style=numbers --highlight-line {2} {1} 2>/dev/null || sed -n "1,200p" {1}' \
+              --preview-window 'right,50%,border-left,+{2}-10' \
+              --bind "f2:execute-silent(setsid -f xdg-open \"\$(dirname {1})\" >/dev/null 2>&1)" \
+              --bind "f3:execute-silent($(copy | sed 's/{}/{1}/'))+bell")"
+    [[ -n $pick ]] || exit 0
+    file="${pick%%:*}"; rest="${pick#*:}"; line="${rest%%:*}"
+    case "$(basename "$EDITOR_CMD")" in
+        hx|helix)   exec "$EDITOR_CMD" "$file:$line" ;;
+        nvim|vim|nano) exec "$EDITOR_CMD" "+$line" "$file" ;;
+        *)          exec $EDITOR_CMD "$file" ;;
+    esac
+fi

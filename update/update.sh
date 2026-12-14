@@ -308,6 +308,7 @@ put "$F/bin/gnc-lock" /usr/local/bin/gnc-lock sudo 755
 put "$F/bin/gnc-unpack" /usr/local/bin/gnc-unpack sudo 755
 put "$F/bin/gnc-drives" /usr/local/bin/gnc-drives sudo 755
 put "$F/bin/gnc-storage" /usr/local/bin/gnc-storage sudo 755
+put "$F/bin/gnc-search" /usr/local/bin/gnc-search sudo 755
 put "$F/bin/gnc-nvidia" /usr/local/bin/gnc-nvidia sudo 755
 put "$F/bin/gnc-rust" /usr/local/bin/gnc-rust sudo 755
 put "$F/bin/gnc-speech" /usr/local/bin/gnc-speech sudo 755

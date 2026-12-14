@@ -15,6 +15,33 @@ delete the colour lines and add `theme = <name>`; `ghostty +list-themes` shows
 every built-in theme with a preview. After saving, Ctrl+Shift+, reloads the
 config (or open a new window).
 
+## Finding files on every disk
+
+`gnc-search` lists every file in your home folder, on each `/drives/…` disk,
+on USB sticks and in `/mnt`; type part of a name and the list narrows at once
+(fzf; the words don't have to be in order).
+
+```
+gnc-search                 # everything, then type
+gnc-search faktura 2026    # start with these words already typed
+gnc-search -t "umowa"      # inside files: every line with the text
+gnc-search -d /drives/mars # only on one disk or folder
+gnc-search -a              # the whole system too (/usr, /etc …); -H hidden files
+```
+
+| Key | Does |
+|---|---|
+| arrows, PgUp / PgDn | move in the list |
+| Enter | open it: text in your editor (with `-t` at that line), the rest in its app |
+| F2 | show it in the file manager |
+| F3 | copy its path |
+| F4 | print the path and quit: `cd (dirname (gnc-search))` |
+| F5 | open it in the editor |
+| F8 | preview on / off |
+| Esc | quit |
+
+`.git`, `node_modules`, caches and the Trash are skipped.
+
 ## Typing shortcuts (fish)
 
 `cd..`, `cd/home/git` and `cd~/x` without the space are fixed as you press

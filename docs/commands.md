@@ -20,6 +20,7 @@ CI checks this page is current.
 | [`gnc-monitors`](#gnc-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
 | [`gnc-nvidia`](#gnc-nvidia) | NVIDIA's driver for this card, GPU video decoding, full codecs, niri's VRAM fix |  | `install`, `codecs`, `undo` ask for sudo themselves; run it as you |  |
 | [`gnc-rust`](#gnc-rust) | Rust on demand: rustup, rust-analyzer in every editor, bacon beside the editor, mold |  | `install` asks for sudo itself (dnf); run it as you |  |
+| [`gnc-search`](#gnc-search) | find any file on your disks by typing part of its name (fzf) |  | no |  |
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
@@ -334,6 +335,27 @@ as the check in Helix, LazyVim's Rust extra, bacon's keys for the right hand
 mold in ~/.cargo/config.toml, ~/.cargo/bin on the PATH (fish, bash, and apps
 started from the launcher after the next login). Fresh and Zed find
 rust-analyzer by themselves. Every dnf run takes a snapshot first.
+```
+
+## gnc-search
+
+Installed as `/usr/local/bin/gnc-search`. More in [ghostty-fish.md](ghostty-fish.md#finding-files-on-every-disk).
+
+```
+gnc-search: find any file on your disks by typing part of its name (fzf).
+
+  gnc-search [WORDS]        files and folders: your home, every /drives/… disk,
+                            USB sticks and /mnt; type to narrow the list
+  gnc-search -t TEXT        inside files: every line containing TEXT
+  gnc-search -a [WORDS]     the whole system too (/usr, /etc, /opt …)
+  gnc-search -H …           hidden files and folders too (.config …)
+  gnc-search -d DIR …       only in DIR
+
+In the list:  arrows / PgUp PgDn move, Enter opens (in its app; text in
+your editor, at the line with -t), F2 shows it in the file manager,
+F3 copies its path, F4 prints the path and quits (for cd "$(…)"),
+F5 opens it in the editor, F8 preview on / off, Esc quits.
+Skipped: .git, node_modules, caches and the Trash.
 ```
 
 ## gnc-second-screen

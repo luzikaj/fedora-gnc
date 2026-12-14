@@ -240,6 +240,7 @@ SYSTEM_FILES=(
     "bin/gnc-unpack|/usr/local/bin/gnc-unpack"
     "bin/gnc-drives|/usr/local/bin/gnc-drives"
     "bin/gnc-storage|/usr/local/bin/gnc-storage"
+    "bin/gnc-search|/usr/local/bin/gnc-search"
     # NVIDIA driver + full codecs on demand (gnc-nvidia install)
     "bin/gnc-nvidia|/usr/local/bin/gnc-nvidia"
     # Rust on demand: rustup, rust-analyzer, bacon, mold (gnc-rust install)

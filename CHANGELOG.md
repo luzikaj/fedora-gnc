@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-14
+- New `gnc-search`: find any file on every disk by typing part of its name
+  (fzf over your home, /drives, USB sticks, /mnt); `-t TEXT` searches inside
+  files and opens the editor at the line. F-keys: F2 show in folder, F3 copy
+  path, F4 print path, F5 editor, F8 preview. See docs/ghostty-fish.md.
 - New `gnc-storage`: how full every disk and USB stick is, in one table (size,
   used, free, a coloured bar), with tips when one is almost full. Plus `duf`
   and `gdu` (folder-by-folder usage, a TUI). See docs/niri.md.
