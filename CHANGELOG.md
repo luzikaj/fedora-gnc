@@ -2,6 +2,12 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-14
+- Ghostty: Dracula colours on a near-black background (`#101116`, white
+  text about 18 : 1) instead of the grey default, and `minimum-contrast = 4.5`
+  so faint text (hints, comments) is brightened. See docs/ghostty-fish.md.
+- `gnc-learn`: the menu item is "Docs" (was "Guides").
+
 ## 2026-12-13
 - New Helix tutor with your keys: `gnc-learn helix` (or `x` in the menu;
   `--new` / `X` starts over). 12 lessons in the file itself: e h t d, select

@@ -16,3 +16,31 @@ copy-on-select = clipboard
 # niri draws the window frame.
 window-decoration = false
 confirm-close-surface = false
+
+# Colours: Dracula, on a near-black background for more contrast.
+# minimum-contrast lifts any text that would be too faint to read
+# (4.5 = the usual accessibility level; 1 turns it off).
+# Another theme instead: delete the lines below and add  theme = <name>
+# (ghostty +list-themes shows them all, with a preview).
+background = #101116
+foreground = #f8f8f2
+cursor-color = #f8f8f2
+selection-background = #44475a
+selection-foreground = #ffffff
+palette = 0=#21222c
+palette = 1=#ff5555
+palette = 2=#50fa7b
+palette = 3=#f1fa8c
+palette = 4=#bd93f9
+palette = 5=#ff79c6
+palette = 6=#8be9fd
+palette = 7=#f8f8f2
+palette = 8=#7b88b8
+palette = 9=#ff6e6e
+palette = 10=#69ff94
+palette = 11=#ffffa5
+palette = 12=#d6acff
+palette = 13=#ff92df
+palette = 14=#a4ffff
+palette = 15=#ffffff
+minimum-contrast = 4.5

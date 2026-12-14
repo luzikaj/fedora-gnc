@@ -5,6 +5,16 @@ shell stays bash, so scripts and the text console are unaffected.
 
 Config: `~/.config/ghostty/config` and `~/.config/fish/conf.d/onehand.fish`.
 
+## Colours
+
+Dracula's colours on a near-black background, for strong contrast: white text
+on `#101116`, about 18 : 1. `minimum-contrast = 4.5` brightens any text that
+would still be too faint (grey hints, comments), so nothing drops below the
+usual accessibility level. Want another look? In `~/.config/ghostty/config`
+delete the colour lines and add `theme = <name>`; `ghostty +list-themes` shows
+every built-in theme with a preview. Ghostty applies a saved config at once
+(or Ctrl+Shift+, reloads it).
+
 ## Typing shortcuts (fish)
 
 `cd..`, `cd/home/git` and `cd~/x` without the space are fixed as you press
