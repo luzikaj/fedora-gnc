@@ -23,6 +23,7 @@ that has its own shortcuts follows the same idea:
 | [Ghostty and fish (terminal)](ghostty-fish.md) | Copy/paste, shell shortcuts, autosuggestions |
 | [yazi (files)](yazi.md) | The file manager (`y` in the terminal), moved with e h t d; F3 two panes |
 | [Midnight Commander](mc.md) | Two panels like Norton Commander (`mc`), F-keys; F12 switches panels |
+| [tmux](tmux.md) | panes and sessions in the terminal: prefix Ctrl + Space, then e h t d, v / s split |
 | [swayimg](swayimg.md) | pictures: e / d previous / next, t / h zoom, Mod + F3 screenshots gallery |
 | [Luciole](luciole.md) | Noctalia's file manager (Mod + F6) and Open / Save windows; Ctrl + e / d up / into a folder |
 | [termide](termide.md) | Editor, two-panel file manager, terminals and git in one terminal window; panel keys on Ctrl + F-keys |

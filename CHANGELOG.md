@@ -3,6 +3,12 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-15
+- tmux for the right hand (`~/.config/tmux/tmux.conf`): prefix Ctrl + Space
+  (sticky), then e h t d between panes, E H T D to resize, v / s split, c / n / w
+  windows, z zoom, a pick, y copy mode with e h t d, q detach; mouse on,
+  windows from 1, Dracula colours. Your own additions: `local.conf`. The
+  wallpaper's bottom-right box is now "Tabs · panes" (Ghostty and tmux).
+  See docs/tmux.md.
 - Wallpaper: the bottom-right box shows Ghostty's tab keys (new, next /
   previous, close, go to 1…9, and niri's own tabs) instead of the screens
   sketch; the second-screen keys stay in "Workspaces · Monitors".

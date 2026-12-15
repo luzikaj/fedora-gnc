@@ -166,6 +166,7 @@ USER_FILES=(
     "helix/config.toml|.config/helix/config.toml"
     "geany/keybindings.conf|.config/geany/keybindings.conf"
     "zathura/zathurarc|.config/zathura/zathurarc"
+    "tmux/tmux.conf|.config/tmux/tmux.conf"
     "swayimg/init.lua|.config/swayimg/init.lua"
     "swayimg/config|.config/swayimg/config"
     "mc/mc.keymap|.config/mc/mc.keymap"

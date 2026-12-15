@@ -215,6 +215,7 @@ ok "Helix: hx; e h t d to move, k delete, Ctrl+t leaves insert (docs: helix.md)"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable geany
 put "$F/geany/keybindings.conf" "$HOME/.config/geany/keybindings.conf"
 put "$F/zathura/zathurarc" "$HOME/.config/zathura/zathurarc"
+put "$F/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
 # Midnight Commander: the kit's keys always; its settings file only if there's
 # none yet (mc saves your menu choices there)
 put "$F/mc/mc.keymap" "$HOME/.config/mc/mc.keymap"
