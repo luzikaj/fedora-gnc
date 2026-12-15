@@ -54,7 +54,8 @@ term_rows = [(C("c"), "Copy (if selected)"), (C("v"), "Paste"), (keys("→")+'<s
              (keys("z","name"), "Jump to folder"), (C("r"), "History search"), (C("t"), "Pick a file")]
 tab_rows = [(C("⇧","t"), "New tab"), (C("PgDn")+'<span class="or">/</span>'+k("PgUp"), "Next / previous tab"),
             (C("⇧","w"), "Close tab"), (keys("Alt","1…9"), "Go to tab 1…9"),
-            (niri("/")+'<span class="or">+</span>'+k(";"), "niri tabs: any app")]
+            (niri("/")+'<span class="or">+</span>'+k(";"), "niri tabs: any app"),
+            ('<span class="note">Sticky: tap Right Ctrl, tap Right Shift, then t / w</span>', "")]
 def rows(rs):
     return "".join(f'<div class="row"><span class="keys">{a}</span><span class="what">{b}</span></div>' for a,b in rs)
 def cards(cs, side):
