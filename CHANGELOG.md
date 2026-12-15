@@ -2,6 +2,11 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-15
+- Wallpaper: the bottom-right box shows Ghostty's tab keys (new, next /
+  previous, close, go to 1…9, and niri's own tabs) instead of the screens
+  sketch; the second-screen keys stay in "Workspaces · Monitors".
+
 ## 2026-12-14
 - niri: **Mod + Shift + e / d** moves the column all the way to the left / right
   edge (first / last in the workspace). The kit's first Shift shortcuts: tap

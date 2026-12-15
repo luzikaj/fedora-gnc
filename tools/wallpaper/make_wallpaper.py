@@ -52,6 +52,9 @@ vim_rows2 = [(keys("k","K"), "Trash / delete"), (keys("r"), "Rename"), (keys("j"
              (keys("f","/"), "Filter / find"), (keys("z","Z"), "Jump: fzf / zoxide"), (keys("."), "Hidden files")]
 term_rows = [(C("c"), "Copy (if selected)"), (C("v"), "Paste"), (keys("→")+'<span class="or">or</span>'+C("f"), "Take suggestion"),
              (keys("z","name"), "Jump to folder"), (C("r"), "History search"), (C("t"), "Pick a file")]
+tab_rows = [(C("⇧","t"), "New tab"), (C("PgDn")+'<span class="or">/</span>'+k("PgUp"), "Next / previous tab"),
+            (C("⇧","w"), "Close tab"), (keys("Alt","1…9"), "Go to tab 1…9"),
+            (niri("/")+'<span class="or">+</span>'+k(";"), "niri tabs: any app")]
 def rows(rs):
     return "".join(f'<div class="row"><span class="keys">{a}</span><span class="what">{b}</span></div>' for a,b in rs)
 def cards(cs, side):
@@ -144,12 +147,7 @@ footer .sep {{ color:#4b5d78; margin:0 8px; }}
   <div class="card web"><h3>Files <small>yazi · <code>y</code> in the terminal · <kbd>~</kbd> all keys · <kbd>q</kbd> quit here</small></h3>
     <div class="cols2"><div>{rows(vim_rows1)}</div><div>{rows(vim_rows2)}</div></div></div>
   <div class="card term"><h3>Terminal <small>Ghostty + fish</small></h3>{rows(term_rows)}</div>
-  <div class="card mon"><h3>Screens</h3>
-    <div class="screens">
-      <div class="scr main"><b>Main · you work here</b><span class="ws"><i>code</i> Zed, Ghostty</span><span class="ws"><i>web</i> free</span><span class="ws"><i>notes</i> Obsidian · <i>vm</i></span></div>
-      <div class="scr side"><b>Second</b><span class="ws">shows this sheet</span><span class="ws">+ windows you send</span></div>
-    </div>
-    <div class="tip"><kbd class="mod">Mod</kbd><kbd>End</kbd> send window there / back · <kbd>q</kbd> sleep / wake · <kbd>Home</kbd> jump</div></div>
+  <div class="card mon"><h3>Terminal tabs <small>Ghostty</small></h3>{rows(tab_rows)}</div>
 </div>
 <footer>
   <div><b>First time</b> Speech Note: download a Polish model<span class="sep">·</span>Welcome window: Mod + ' → <code>Welcome</code></div>
