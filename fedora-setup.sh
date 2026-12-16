@@ -313,6 +313,11 @@ INSTALL_RODEO=true
 # GitHub releases, checksum-verified.
 INSTALL_TERMIDE=true
 
+# Passenger (free C# / .NET IDE, like Visual Studio; uses the .NET SDK above):
+# its latest GitHub release, checksum-verified, installed for you in
+# ~/.local/opt/passenger (about 280 MB). It updates itself after that.
+INSTALL_PASSENGER=true
+
 # Luciole (Noctalia's file manager, Mod + F6; also draws the Open / Save
 # windows): from Fyra Labs' Terra, limited to the Noctalia packages.
 INSTALL_LUCIOLE=true
@@ -540,6 +545,11 @@ install_user_files() {
     # yazi's two-pane plugin (split-tabs: F3 on / off, F5 copy, F6 move)
     if $DRY_RUN; then run "download yazi's two-pane plugin (split-tabs)"
     else bash "${FILES_DIR}/yazi/install-plugins.sh" &>>"$LOG_FILE" || warn "yazi's two-pane plugin didn't download; gnc-update kit later"; fi
+    # Passenger (C# / .NET IDE), per user; it updates itself afterwards
+    if $INSTALL_PASSENGER; then
+        if $DRY_RUN; then run "download, verify and install Passenger in ~/.local/opt/passenger"
+        else bash "${FILES_DIR}/passenger/install-passenger" &>>"$LOG_FILE" || warn "Passenger didn't install; run files/passenger/install-passenger later"; fi
+    fi
     if $DRY_RUN; then run "create the active shell files (${DEFAULT_SHELL}), Dux's include files and ~/Pictures/Screenshots"; return 0; fi
     user_setup_commands "$HOME" | bash -s
     if command -v niri &>/dev/null; then

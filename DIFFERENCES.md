@@ -23,7 +23,7 @@ The shortcuts of each tool are described in detail in [`docs/`](docs/README.md).
 | Modifier keys | Standard | **keyd**: Right Alt = Mod when held, AltGr (Polish letters) when tapped; **sticky** Right Ctrl / Right Shift |
 | Browser | Firefox | **Brave, Brave Nightly, Chrome**; Firefox removed |
 | Terminal / shell | Ptyxis + bash | **Ghostty + fish** (autosuggestions, zoxide, fzf), copy/paste without Shift |
-| Editors / IDEs | GNOME Text Editor | **LazyVim** (Neovim) and **Zed**, both with one-handed keymaps; Fresh; **JetBrains Toolbox** for IntelliJ IDEA, PyCharm, Rider |
+| Editors / IDEs | GNOME Text Editor | **LazyVim** (Neovim) and **Zed**, both with one-handed keymaps; Fresh; **JetBrains Toolbox** for IntelliJ IDEA, PyCharm, Rider; **Passenger** (C# / .NET) |
 | Development | Python 3 | Python 3 with headers, **pipx** and **uv**; **.NET 10 SDK**; Rust on demand (`gnc-rust install`) |
 | Voice | None | **Speech Note**: offline dictation into any window, and read-aloud |
 | Multi-monitor | Manual | Screens detected at login; named workspaces pinned per screen; apps open on their screen |
@@ -181,6 +181,11 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
   `jetbrains-toolbox`, launcher entry "JetBrains Toolbox"). On first start it
   sets itself up per user in `~/.local/share/JetBrains/Toolbox`, updates
   itself, and installs whichever IDEs you pick.
+- **Passenger** (C# / .NET IDE like Visual Studio, MIT): its latest GitHub
+  release, checked against the release's `SHA256SUMS`, installed per user by
+  its own `install.sh` in `~/.local/opt/passenger` (command `passenger-ide`,
+  launcher entry "Passenger"). It updates itself; `gnc-update` installs it only
+  when it's missing. Visual Studio keys, not moved to e h t d.
 
 ## 7. Browser
 

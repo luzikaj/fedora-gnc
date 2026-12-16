@@ -77,7 +77,7 @@ else
 fi
 
 # ------------------------------------------------------------------ 2. development
-step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, rodeo, termide, yazi, Helix, Geany, virt-manager; Helium, Rune and Mango removed"
+step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, rodeo, termide, Passenger, yazi, Helix, Geany, virt-manager; Helium, Rune and Mango removed"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable python3 python3-devel python3-pip pipx uv dotnet-sdk-10.0 \
     libXtst libXi libXrender xcb-util-keysyms gtk3 curl jq
 if $DRY; then
@@ -133,6 +133,14 @@ else
 fi
 [[ -e "$HOME/.config/termide/config.toml" ]] || put "$F/termide/config.toml" "$HOME/.config/termide/config.toml"
 ok "termide: Ctrl + p for every action, Ctrl + F-keys for panels (docs: termide.md)"
+
+# Passenger: C# / .NET IDE, installed for you once; it updates itself after that
+if $DRY; then
+    printf '    [dry-run] install Passenger in ~/.local/opt/passenger if it is missing\n'
+else
+    bash "$F/passenger/install-passenger" || warn "Passenger didn't install; run files/passenger/install-passenger later"
+fi
+ok "Passenger: passenger-ide (C# / .NET IDE; docs: passenger.md)"
 
 # Luciole: Noctalia's file manager (Mod + F6) and the Open / Save windows.
 # Its config.toml is the kit's (your Settings changes live in settings.toml).

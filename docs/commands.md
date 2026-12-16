@@ -35,6 +35,7 @@ CI checks this page is current.
 | [`install-jetbrains-toolbox`](#install-jetbrains-toolbox) | install / update JetBrains Toolbox (checksum-verified) |  | yes (run with sudo) |  |
 | [`install-lfk`](#install-lfk) | install / update lfk (checksum-verified) |  | yes (run with sudo) |  |
 | [`install-luciole`](#install-luciole) | install or upgrade Luciole, Noctalia's file manager (and |  | no |  |
+| [`install-passenger`](#install-passenger) | install Passenger, the C# / .NET IDE, for you (checksum-verified) |  | no, run it as you (asks for sudo only for missing libraries) |  |
 | [`install-rodeo`](#install-rodeo) | install or upgrade rodeo (two-panel file manager, Midnight |  | no |  |
 | [`install-termide`](#install-termide) | install or upgrade termide (terminal workspace: editor, |  | no |  |
 | [`install-plugins.sh`](#install-plugins.sh) | yazi's plugins for the kit, or their updates |  | no |  |
@@ -621,6 +622,19 @@ Open / Save file picker), from Fyra Labs' Terra repository. Run with sudo.
 
 On Ultramarine Terra is already there. Elsewhere the kit's terra.repo lets
 only named packages through (includepkgs): Luciole is added to that list.
+```
+
+## install-passenger
+
+Installed as the kit's `files/passenger/` (not on the PATH). More in [passenger.md](passenger.md).
+
+```
+install-passenger: install Passenger, a free IDE for C# and .NET (Visual
+Studio-like), for you (no root): its latest release from GitHub, checked
+against the release's SHA256SUMS, installed by its own install.sh into
+~/.local/opt/passenger, with `passenger-ide` and a menu entry. Run as you.
+Installed once it updates itself (Help | Check for Updates), so this only
+installs when it's missing; --force installs the latest again.
 ```
 
 ## install-rodeo

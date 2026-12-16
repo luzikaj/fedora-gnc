@@ -19,6 +19,7 @@ that has its own shortcuts follows the same idea:
 | [Helix](helix.md) | The Helix editor (`hx`), the same keys as Zed |
 | [Learning Rust](rust-learn.md) | A 12-lesson course in the kit's toolchain: build `liczby`, a numerology command, with bacon and your editor |
 | [Rust](rust.md) | `gnc-rust install`: rustup, rust-analyzer in LazyVim / Helix / Fresh / Zed, bacon beside the editor (F-keys), mold |
+| [Passenger](passenger.md) | C# / .NET IDE like Visual Studio (`passenger-ide`); F-keys to run, debug, step |
 | [Geany](geany.md) | light GTK IDE; its Alt shortcuts moved to Ctrl |
 | [Ghostty and fish (terminal)](ghostty-fish.md) | Copy/paste, shell shortcuts, autosuggestions |
 | [yazi (files)](yazi.md) | The file manager (`y` in the terminal), moved with e h t d; F3 two panes |

@@ -2,6 +2,14 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-16
+- New: **Passenger**, a free C# / .NET IDE like Visual Studio (solution
+  explorer, debugger, NuGet, git), on the kit's .NET 10 SDK. Installed for you
+  in `~/.local/opt/passenger` from its latest release (checksum-verified);
+  start it from the launcher or with `passenger-ide [folder or .sln]`. It
+  updates itself. Visual Studio keys (F5 run, F9 breakpoint, F10 / F11 step,
+  F12 definition). See docs/passenger.md.
+
 ## 2026-12-15
 - tmux for the right hand (`~/.config/tmux/tmux.conf`): prefix Ctrl + Space
   (sticky), then e h t d between panes, E H T D to resize, v / s split, c / n / w

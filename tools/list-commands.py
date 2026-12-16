@@ -28,6 +28,7 @@ DOC = {
     "gnc-welcome": "welcome.md",
     "gnc-windows": "niri.md#finding-a-window",
     "install-lfk": "lfk.md",
+    "install-passenger": "passenger.md",
     "gnc-nvidia": "niri.md#nvidia-cards-and-video-codecs",
     "gnc-rust": "rust.md",
     "gnc-storage": "niri.md#how-full-the-disks-are",
@@ -44,6 +45,7 @@ ROOT_NOTE = {
     "gnc-rust": "`install` asks for sudo itself (dnf); run it as you",
     "install-jetbrains-toolbox": "yes (run with sudo)",
     "install-lfk": "yes (run with sudo)",
+    "install-passenger": "no, run it as you (asks for sudo only for missing libraries)",
 }
 # Started by themselves (not by you).
 AUTO = {
@@ -74,10 +76,12 @@ SUMMARY = {
     "gnc-rust": "Rust on demand: rustup, rust-analyzer in every editor, bacon beside the editor, mold",
     "install-jetbrains-toolbox": "install / update JetBrains Toolbox (checksum-verified)",
     "install-lfk": "install / update lfk (checksum-verified)",
+    "install-passenger": "install Passenger, the C# / .NET IDE, for you (checksum-verified)",
 }
 INSTALLED_AT = {
     "install-jetbrains-toolbox": "the kit's `files/jetbrains/` (not on the PATH)",
     "install-lfk": "the kit's `files/lfk/` (not on the PATH)",
+    "install-passenger": "the kit's `files/passenger/` (not on the PATH)",
 }
 
 
