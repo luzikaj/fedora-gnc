@@ -65,5 +65,5 @@ when it saves your changes.
 ## Where it comes from
 
 `geany` from Fedora's own repository. It replaced Rune (an IDE around Helix);
-the update removes Rune from machines that had it and leaves its settings in
+the update removes Rune from machines that had it (wherever it was installed, and as the default for text files) and leaves its settings in
 `~/.rune` (delete that folder if you like).

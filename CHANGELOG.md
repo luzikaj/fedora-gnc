@@ -2,6 +2,12 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-18
+- `gnc-update` removes Rune wherever it is, not only the kit's old copy in
+  /opt/rune: Rune's own install in your home folder, an RPM or a Flatpak,
+  their launcher entries, and "open with Rune" defaults for text files (Rune
+  kept showing up, ticked, in Open With). Only entries named exactly "Rune".
+
 ## 2026-12-16
 - New: **Passenger**, a free C# / .NET IDE like Visual Studio (solution
   explorer, debugger, NuGet, git), on the kit's .NET 10 SDK. Installed for you

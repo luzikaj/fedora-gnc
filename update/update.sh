@@ -230,13 +230,51 @@ put "$F/mc/mc.keymap" "$HOME/.config/mc/mc.keymap"
 [[ -e "$HOME/.config/mc/ini" ]] || put "$F/mc/ini" "$HOME/.config/mc/ini"
 ok "Geany: launcher 'Geany'; Ctrl keys, F5 run, F9 build (docs: geany.md)"
 
-# Rune is no longer part of the kit: remove the copy an earlier update installed
-# (its settings in ~/.rune stay; delete that folder if you like).
+# Rune is no longer part of the kit: remove it wherever it was installed (the
+# kit's old copy in /opt/rune, Rune's own installer in your home, an RPM or a
+# Flatpak), its launcher entries, and "open with Rune" defaults. Only entries
+# named exactly "Rune" count (RuneLite and friends are left alone). Its
+# settings in ~/.rune stay; delete that folder if you like.
+rune_ids=() rune_gone=false
+for d in /usr/local/share/applications /usr/share/applications "$HOME/.local/share/applications"; do
+    for f in "$d"/*.desktop; do
+        [[ -f $f ]] && grep -qx 'Name=Rune' "$f" || continue
+        rune_ids+=("$(basename "$f")")
+        exe="$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$f" | head -1)"
+        if [[ $d == /usr/share/applications ]]; then
+            pkg="$(rpm -qf --qf '%{NAME}\n' "$f" 2>/dev/null)" || pkg=""
+            [[ -n $pkg ]] && run sudo dnf remove -y "$pkg"
+        elif [[ $exe == */rune.app/bin/rune ]]; then
+            app="${exe%/bin/rune}"
+            if [[ $app == "$HOME"/* ]]; then run rm -rf "$app"; else run sudo rm -rf "$app"; fi
+        fi
+        if [[ $d == "$HOME"/* ]]; then run rm -f "$f"; elif [[ -e $f ]]; then run sudo rm -f "$f"; fi
+        rune_gone=true
+    done
+done
 if [[ -e /opt/rune || -e /usr/local/bin/rune ]]; then
-    run sudo rm -rf /opt/rune /usr/local/bin/rune /usr/local/share/applications/rune.desktop
+    run sudo rm -rf /opt/rune /usr/local/bin/rune
     run sudo find /usr/local/share/icons/hicolor -name rune.png -delete
-    ok "Rune removed (Geany is the IDE now)"
+    rune_gone=true
 fi
+for l in "$HOME/.local/bin/rune"; do
+    [[ -L $l || -f $l ]] && { run rm -f "$l"; rune_gone=true; }
+done
+if command -v flatpak >/dev/null; then
+    while read -r fid fname; do
+        [[ $fname == Rune ]] && { run flatpak uninstall -y "$fid"; rune_ids+=("$fid.desktop"); rune_gone=true; }
+    done < <(flatpak list --app --columns=application,name 2>/dev/null || true)
+fi
+# "Open with" defaults pointing at Rune (the file manager's ✓)
+for id in "${rune_ids[@]}"; do
+    for m in "$HOME/.config/mimeapps.list" "$HOME/.local/share/applications/mimeapps.list"; do
+        [[ -f $m ]] && grep -qF "$id" "$m" || continue
+        run sed -i -e "s/${id//./\\.};\\?//g" -e '/^[^=[]*=$/d' "$m"
+    done
+done
+command -v update-desktop-database >/dev/null && [[ -d $HOME/.local/share/applications ]] \
+    && { update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true; }
+$rune_gone && ok "Rune removed (Geany is the IDE now; pick a new default for text files in Open With)"
 
 # Terra, limited to the Noctalia login screen (left as is where Terra is
 # already set up, as on Ultramarine). An older kit allowed MangoWM too.
