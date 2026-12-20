@@ -2,6 +2,14 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-20
+- Portrait cheat-sheet wallpaper for a screen turned on its side:
+  `onehanded-remix-portrait-1440x2560.png` and `-1080x1920.png` in
+  ~/Pictures/Wallpapers (same content, the halves stacked).
+- `gnc-monitors`: `ONEHAND_SECOND_ROTATE=90` (or 270) turns the second
+  screen's picture and places the screens for its portrait size. See
+  docs/niri.md, "Second screen turned on its side".
+
 ## 2026-12-18
 - `gnc-update` removes Rune wherever it is, not only the kit's old copy in
   /opt/rune: Rune's own install in your home folder, an RPM or a Flatpak,

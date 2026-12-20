@@ -126,6 +126,24 @@ use, `+` the screen's preferred) and current scale. To try a value without
 logging out: `ONEHAND_MAIN_SCALE=1.25 gnc-monitors` (it lasts until the next
 login).
 
+### Second screen turned on its side (portrait)
+
+Turn the BenQ upright, then add to `~/.config/environment.d/onehand.conf`:
+
+```
+ONEHAND_SECOND_ROTATE=90      # or 270 if the picture comes out upside down
+```
+
+and run `gnc-monitors` (or log in again). It turns the picture and places the
+screens again: the tall BenQ beside the ASUS, the ASUS centred against it. To
+try first: `ONEHAND_SECOND_ROTATE=90 gnc-monitors`. Back to upright: remove the
+line and run `gnc-monitors`.
+
+The cheat sheet has a **portrait version** for it:
+`~/Pictures/Wallpapers/onehanded-remix-portrait-1440x2560.png` (and
+`-1080x1920` for a 1080p screen, which the BenQ is). Set it on the BenQ only in
+the shell's wallpaper settings (Mod + PgDn, per-monitor choice).
+
 ## Voice (Speech Note)
 
 | Mod + | Action | Keycap |

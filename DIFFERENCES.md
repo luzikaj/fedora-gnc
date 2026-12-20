@@ -115,7 +115,8 @@ and terminal keys.
   `~/.config/niri/onehand-monitors.kdl` with their positions. The main screen
   sits in front and the second to its right, vertically centred.
 - All named workspaces (**`code`**, **`web`**, **`notes`**, **`vm`**) are pinned to
-  the main screen. The second screen shows the cheat-sheet wallpaper.
+  the main screen. The second screen shows the cheat-sheet wallpaper
+  (a portrait version too, for a screen turned on its side: `ONEHAND_SECOND_ROTATE`).
 - `gnc-second-screen` (Mod + End) sends the focused window to the second
   screen while you stay on the main screen, or brings it back; Mod + q puts the
   second screen to sleep or wakes it. `ONEHAND_SECOND_SCREEN=on-demand` keeps it

@@ -30,6 +30,10 @@ MAIN_RES="${ONEHAND_MAIN_MODE:-}"
 MAIN_SCALE="${ONEHAND_MAIN_SCALE:-}"
 SECOND_RES="${ONEHAND_SECOND_MODE:-}"
 SECOND_SCALE="${ONEHAND_SECOND_SCALE:-}"
+# The second screen turned on its side (portrait): 90 or 270 (if the picture
+# comes out upside down, use the other one); empty = upright. The kit has a
+# portrait wallpaper for it: onehanded-remix-portrait-1440x2560.png.
+SECOND_ROTATE="${ONEHAND_SECOND_ROTATE:-}"
 #
 # Options: --print  only show what would be written
 #          --modes  list the screens with their resolutions and current scale
@@ -98,11 +102,14 @@ find_screen() {   # index of the screen whose maker/model contains $1, or empty
 # Logical size (what positions use) of screen $1 with mode $2 and scale $3 set:
 # the mode's (or the current) pixels divided by the scale.
 logical() {
-    local i=$1 res=$2 sc=$3 w h
-    if [[ -z "$res" && -z "$sc" ]]; then echo "$(field "$i" 3) $(field "$i" 4)"; return; fi
+    local i=$1 res=$2 sc=$3 rot=${4:-} w h
+    # niri's own logical size, unless a mode, scale or rotation is set here
+    # (its size may already include an earlier rotation)
+    if [[ -z "$res" && -z "$sc" && -z "$rot" ]]; then echo "$(field "$i" 3) $(field "$i" 4)"; return; fi
     if [[ -n "$res" ]]; then w="${res%%x*}"; h="${res#*x}"; h="${h%%@*}"
     else w="$(field "$i" 6)"; h="$(field "$i" 7)"; fi
     [[ -n "$sc" ]] || sc="$(field "$i" 8)"
+    if [[ $rot == 90 || $rot == 270 ]]; then local t=$w; w=$h; h=$t; fi
     awk -v w="$w" -v h="$h" -v s="$sc" 'BEGIN { printf "%d %d\n", w / s + 0.5, h / s + 0.5 }'
 }
 output_lines() {   # mode and scale lines for an output block
@@ -140,19 +147,22 @@ mn="" sn=""
             for i in "${!screens[@]}"; do [[ "$i" != "$m" ]] && { s=$i; break; }; done
         fi
         mn="$(field "$m" 1)"; read -r mw mh < <(logical "$m" "$MAIN_RES" "$MAIN_SCALE")
-        sn="$(field "$s" 1)"; read -r sw sh < <(logical "$s" "$SECOND_RES" "$SECOND_SCALE")
-        # Side by side, the second screen centred vertically against the main one.
-        sy=$(( (mh - sh) / 2 ))
+        sn="$(field "$s" 1)"; read -r sw sh < <(logical "$s" "$SECOND_RES" "$SECOND_SCALE" "$SECOND_ROTATE")
+        # Side by side, the second screen centred vertically against the main
+        # one (a taller, portrait second screen: the main one centred against it).
+        sy=$(( (mh - sh) / 2 )) my=0
+        if (( sy < 0 )); then my=$(( -sy )); sy=0; fi
         if [[ "$SIDE" == left ]]; then mx=$sw; sx=0; else mx=0; sx=$mw; fi
         echo "// Main: $(field "$m" 2) ($mn). Second, on the $SIDE: $(field "$s" 2) ($sn)."
         echo "// Layout: $LAYOUT."
         echo "output \"$mn\" {"
         output_lines "$MAIN_RES" "$MAIN_SCALE"
-        echo "    position x=$mx y=0"
+        echo "    position x=$mx y=$my"
         echo "    focus-at-startup"
         echo "}"
         echo "output \"$sn\" {"
         output_lines "$SECOND_RES" "$SECOND_SCALE"
+        [[ $SECOND_ROTATE == 90 || $SECOND_ROTATE == 270 ]] && echo "    transform \"$SECOND_ROTATE\""
         echo "    position x=$sx y=$sy"
         echo "}"
         echo

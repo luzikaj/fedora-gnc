@@ -188,6 +188,8 @@ USER_FILES=(
     "luciole/config.toml|.config/luciole/config.toml"
     "wallpapers/onehanded-remix-2560x1440.png|Pictures/Wallpapers/onehanded-remix-2560x1440.png"
     "wallpapers/onehanded-remix-1920x1080.png|Pictures/Wallpapers/onehanded-remix-1920x1080.png"
+    "wallpapers/onehanded-remix-portrait-1440x2560.png|Pictures/Wallpapers/onehanded-remix-portrait-1440x2560.png"
+    "wallpapers/onehanded-remix-portrait-1080x1920.png|Pictures/Wallpapers/onehanded-remix-portrait-1080x1920.png"
     "wallpapers/niri-lazyvim-2560x1440.png|Pictures/Wallpapers/niri-lazyvim-2560x1440.png"
     "wallpapers/niri-lazyvim-1920x1080.png|Pictures/Wallpapers/niri-lazyvim-1920x1080.png"
     "wallpapers/niri-helix-cheatsheet-1920x1080.png|Pictures/Wallpapers/niri-helix-cheatsheet-1920x1080.png"

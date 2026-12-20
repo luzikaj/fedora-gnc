@@ -70,7 +70,7 @@ def cards(cs, side):
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = "file://" + os.path.join(HERE, "..", "..", "files", "branding", "onehanded-remix-logo.svg")
-page = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+PAGE = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 :root {{ --bg1:#0f1b2d; --bg2:#0b1220; --card:#121c2c; --line:#1e2b40; --text:#e8eef7; --muted:#9fb0c6;
         --niri:#6cb6ff; --vim:#7ee08a; --web:#f5b86b; --term:#c9a2ff; --voice:#ff8fa3; }}
 * {{ box-sizing:border-box; margin:0; padding:0; }}
@@ -128,7 +128,7 @@ footer b {{ color:var(--text); margin-right:10px; }}
 footer code {{ font-family:'DejaVu Sans Mono',monospace; font-size:16.5px; color:#cfe3ff; background:#152033; border-radius:5px; padding:1px 6px; }}
 footer .sep {{ color:#4b5d78; margin:0 8px; }}
 .mon .tip {{ font-size:17.5px; color:var(--muted); line-height:1.55; }}
-</style></head><body>
+{{EXTRA}}</style></head><body class="{{BODYCLASS}}">
 <header>
   <div class="brand"><img src="{LOGO}">
     <div><div class="name">One-Handed <b>Fedora <span style="color:var(--vim)">GNC</span></b></div>
@@ -158,4 +158,23 @@ footer .sep {{ color:#4b5d78; margin:0 8px; }}
   <div><b>fish</b> <code>v</code> nvim <code>g</code> git <code>lg</code> lazygit<span class="sep">·</span><code>zi</code> pick a folder<span class="sep">·</span><kbd>Alt</kbd><kbd>c</kbd> cd</div>
 </footer>
 </body></html>"""
-open(os.path.join(HERE, "wallpaper.html"), "w").write(page)
+# Portrait (a screen turned on its side, 1440 x 2560): the same content, the
+# two halves stacked, the bottom cards in two columns.
+PORTRAIT_CSS = """
+body.portrait { width:1440px; height:2560px; padding:120px 56px 0;
+  background: radial-gradient(1000px 900px at 20% 0%, #1b3150 0%, transparent 60%), linear-gradient(170deg,var(--bg1),var(--bg2)); }
+.portrait header { flex-direction:column; align-items:flex-start; gap:26px; margin-bottom:34px; }
+.portrait .halves { grid-template-columns:1fr; gap:26px; }
+.portrait .bottom { grid-template-columns:0.8fr 1fr 1.25fr; gap:12px; }
+.portrait .bottom .card.web { grid-column:1 / 4; grid-row:1; }
+.portrait .bottom .card { padding:14px 12px 6px; }
+.portrait .bottom .row { font-size:17.5px; gap:6px; }
+.portrait .bottom kbd { font-size:14.5px; padding:2px 5px; margin-right:3px; min-width:22px; }
+.portrait .bottom .card { min-height:0; }
+.portrait footer { grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.portrait footer div:first-child { grid-column:1 / 3; }
+.portrait footer div { font-size:17px; padding:10px 14px; }
+.portrait .bottom { margin-top:22px; }
+"""
+for name, extra, cls in [("wallpaper.html", "", ""), ("wallpaper-portrait.html", PORTRAIT_CSS, "portrait")]:
+    open(os.path.join(HERE, name), "w").write(PAGE.replace("{EXTRA}", extra).replace("{BODYCLASS}", cls))
