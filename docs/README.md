@@ -20,7 +20,7 @@ that has its own shortcuts follows the same idea:
 | [Learning Rust](rust-learn.md) | A 12-lesson course in the kit's toolchain: build `liczby`, a numerology command, with bacon and your editor |
 | [Rust](rust.md) | `gnc-rust install`: rustup, rust-analyzer in LazyVim / Helix / Fresh / Zed, bacon beside the editor (F-keys), mold |
 | [Passenger](passenger.md) | C# / .NET IDE like Visual Studio (`passenger-ide`); F-keys to run, debug, step |
-| [TickTick](ticktick.md) | To-do lists (Mod + F2), synced and shared, Android app; moving from Microsoft To Do |
+| [TickTick](ticktick.md) | To-do lists (from the launcher), synced and shared, Android app; moving from Microsoft To Do |
 | [Geany](geany.md) | light GTK IDE; its Alt shortcuts moved to Ctrl |
 | [Ghostty and fish (terminal)](ghostty-fish.md) | Copy/paste, shell shortcuts, autosuggestions |
 | [yazi (files)](yazi.md) | The file manager (`y` in the terminal), moved with e h t d; F3 two panes |

@@ -2,8 +2,8 @@
 
 [TickTick](https://ticktick.com) keeps to-do lists in its cloud: the same
 lists on this computer, on your phone (TickTick for Android) and on the web,
-and lists you share stay in sync with the other person. **Mod + F2** opens it,
-or brings the open one to the front. The kit installs it from Flathub
+and lists you share stay in sync with the other person. Open it from the
+launcher (Mod + ', type "tick"). The kit installs it from Flathub
 (`com.ticktick.TickTick`, a community package of the official app).
 
 The free plan is enough for lists shared with one other person:
@@ -27,7 +27,7 @@ itself is not changed):
 4. Shared lists arrive as your own: open the list, **Share**, and invite the
    other person again (they need a free TickTick account).
 
-Then sign in to the desktop app (Mod + F2) and the Android app with the same
+Then sign in to the desktop app and the Android app with the same
 account.
 
 ## Keys

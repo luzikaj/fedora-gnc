@@ -3,7 +3,7 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-20
-- New: **TickTick**, to-do lists, on **Mod + F2** (Flatpak): synced through
+- New: **TickTick**, to-do lists, from the launcher (Flatpak; no shortcut): synced through
   TickTick's cloud, shared lists, Android app; the free plan covers a list
   shared with one person. docs/ticktick.md covers moving lists from Microsoft
   To Do, which Microsoft retires in June 2027. (Planify, added earlier today,

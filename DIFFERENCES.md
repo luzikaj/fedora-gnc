@@ -159,7 +159,7 @@ v2, ydotool, pavucontrol, playerctl, wev, NetworkManager TUI, development basics
 | keyd | COPR `alternateved/keyd` |
 | lazygit | COPR `atim/lazygit` |
 | KeePassXC | Password manager on Mod + F7 (docs/keepassxc.md) |
-| TickTick | To-do lists on Mod + F2, Flatpak; synced and shared, Android app too (docs/ticktick.md) |
+| TickTick | To-do lists, Flatpak, from the launcher; synced and shared, Android app too (docs/ticktick.md) |
 | OpenConnect | VPN client for Cisco AnyConnect / Secure Client and others, with NetworkManager's plugin and nm-connection-editor (docs/vpn.md) |
 | k9s, lfk, rodeo, termide, Fresh editor | Latest GitHub release RPMs, checksum-verified; lfk's and rodeo's keys set to e h t d (rodeo also gets mc's F-keys); termide's Alt panel keys also on Ctrl + F-keys |
 | JetBrains Toolbox App | Latest release from JetBrains, checksum-verified, in `/opt/jetbrains-toolbox` |

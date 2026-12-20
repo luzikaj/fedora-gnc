@@ -72,7 +72,7 @@ if command -v flatpak >/dev/null; then
     run sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
     run sudo flatpak install -y --noninteractive flathub net.mkiol.SpeechNote \
         || warn "Speech Note didn't install; later: flatpak install flathub net.mkiol.SpeechNote"
-    # TickTick: to-do lists (Mod + F2), synced and shared, Android app too
+    # TickTick: to-do lists (from the launcher), synced and shared, Android app too
     run sudo flatpak install -y --noninteractive flathub com.ticktick.TickTick \
         || warn "TickTick didn't install; later: flatpak install flathub com.ticktick.TickTick"
 else
