@@ -3,9 +3,12 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-20
-- New: **Planify**, to-do lists, on **Mod + F2** (Flatpak). Syncs with Todoist
-  (phone: Todoist app) or Nextcloud / CalDAV. docs/planify.md also covers
-  moving lists from Microsoft To Do, which Microsoft retires in June 2027.
+- New: **TickTick**, to-do lists, on **Mod + F2** (Flatpak): synced through
+  TickTick's cloud, shared lists, Android app; the free plan covers a list
+  shared with one person. docs/ticktick.md covers moving lists from Microsoft
+  To Do, which Microsoft retires in June 2027. (Planify, added earlier today,
+  is replaced: it can't sync with TickTick; remove it with
+  `flatpak uninstall io.github.alainm23.planify` if you installed it.)
 - Wallpaper "Tabs · panes": tmux basics first — `tmux` to start, `tmux a` to
   go back to it, then panes, splits, windows and zoom / close / leave
   (prefix z, x, q); Ghostty's tabs in one row.

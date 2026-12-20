@@ -200,7 +200,7 @@ release and checks it before installing.
 | `md.obsidian.Obsidian` | Obsidian |
 | `dev.zed.Zed` | Zed editor (Flathub; command: flatpak run dev.zed.Zed) |
 | `net.mkiol.SpeechNote` | Speech Note: offline dictation and read-aloud (Mod + c / a) |
-| `io.github.alainm23.planify` | Planify: to-do lists, syncs with Todoist / Nextcloud (Mod + F2) |
+| `com.ticktick.TickTick` | TickTick: to-do lists, synced and shared, Android app too (Mod + F2) |
 
 ## Repositories enabled
 

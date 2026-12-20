@@ -66,15 +66,15 @@ OLD_VERSION="$(sed -n 's/^VERSION=//p' /etc/onehand/version 2>/dev/null || true)
 echo
 echo "    Fedora GNC kit: ${OLD_VERSION:-(no version recorded)} -> ${NEW_VERSION:-unknown}"
 
-step "1/10  Packages: fish, zoxide, ydotool, Speech Note, Planify"
+step "1/10  Packages: fish, zoxide, ydotool, Speech Note, TickTick"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable fish zoxide fzf ydotool jq kbd-legacy foot swayidle
 if command -v flatpak >/dev/null; then
     run sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
     run sudo flatpak install -y --noninteractive flathub net.mkiol.SpeechNote \
         || warn "Speech Note didn't install; later: flatpak install flathub net.mkiol.SpeechNote"
-    # Planify: to-do lists (Mod + F2), syncs with Todoist or Nextcloud
-    run sudo flatpak install -y --noninteractive flathub io.github.alainm23.planify \
-        || warn "Planify didn't install; later: flatpak install flathub io.github.alainm23.planify"
+    # TickTick: to-do lists (Mod + F2), synced and shared, Android app too
+    run sudo flatpak install -y --noninteractive flathub com.ticktick.TickTick \
+        || warn "TickTick didn't install; later: flatpak install flathub com.ticktick.TickTick"
 else
     warn "flatpak missing; dictation needs Speech Note from Flathub"
 fi
