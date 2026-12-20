@@ -182,6 +182,8 @@ binds {
     Mod+F7 repeat=false hotkey-overlay-title="Passwords: KeePassXC [F7]" { spawn "keepassxc"; }
     // Screenshots: swayimg's gallery of ~/Pictures/Screenshots (e h t d, Return opens one).
     Mod+F3 repeat=false hotkey-overlay-title="Screenshots gallery [F3]" { spawn-sh "mkdir -p ~/Pictures/Screenshots && exec swayimg --gallery ~/Pictures/Screenshots"; }
+    // To-do lists: Planify (syncs with Todoist / Nextcloud); brings the running one to the front.
+    Mod+F2 repeat=false hotkey-overlay-title="To-do: Planify [F2]" { spawn "flatpak" "run" "io.github.alainm23.planify"; }
     // Files: Luciole (Noctalia's file manager), or Thunar when it isn't installed.
     Mod+F6 repeat=false hotkey-overlay-title="Files: Luciole [F6]" { spawn-sh "command -v luciole >/dev/null && exec luciole || exec thunar"; }
 

@@ -608,6 +608,12 @@
               ]
             },
             {
+              "a": "To-do lists (Planify)",
+              "k": [
+                "F2"
+              ]
+            },
+            {
               "a": "Pass all keys to the app (VMs)",
               "k": [
                 "F5"

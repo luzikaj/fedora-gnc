@@ -25,7 +25,7 @@ niri_cards = [
              (niri("F6"), "Files")]),
  ("Emergency · Misc", [(niri("F4"), "Force close app"), (niri("F5"), "Keys to app / back"), (niri("F9","F10","F12"), "Shot: window / area / all"),
              (niri("F3"), "Screenshots"), (niri("F8"), "Power menu"), (niri(","), "Pause breaks"),
-             (niri("F7"), "Passwords")]),
+             (niri("F7","F2"), "Passwords / to-do")]),
 ]
 nvim_cards = [
  ("Move", [(keys("e","h","t","d"), "← ↓ ↑ →"+D), (keys("w","b"), "Next word / back"),

@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-20
+- New: **Planify**, to-do lists, on **Mod + F2** (Flatpak). Syncs with Todoist
+  (phone: Todoist app) or Nextcloud / CalDAV. docs/planify.md also covers
+  moving lists from Microsoft To Do, which Microsoft retires in June 2027.
 - Wallpaper "Tabs · panes": tmux basics first — `tmux` to start, `tmux a` to
   go back to it, then panes, splits, windows and zoom / close / leave
   (prefix z, x, q); Ghostty's tabs in one row.

@@ -15,7 +15,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 | Fedora packages | 93 |
 | From other repositories (COPR, vendors) | 14 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
-| Flatpaks (Flathub) | 4 |
+| Flatpaks (Flathub) | 5 |
 | Removed | 3 |
 
 ## Fedora packages
@@ -200,6 +200,7 @@ release and checks it before installing.
 | `md.obsidian.Obsidian` | Obsidian |
 | `dev.zed.Zed` | Zed editor (Flathub; command: flatpak run dev.zed.Zed) |
 | `net.mkiol.SpeechNote` | Speech Note: offline dictation and read-aloud (Mod + c / a) |
+| `io.github.alainm23.planify` | Planify: to-do lists, syncs with Todoist / Nextcloud (Mod + F2) |
 
 ## Repositories enabled
 

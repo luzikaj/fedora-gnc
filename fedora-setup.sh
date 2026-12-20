@@ -358,6 +358,7 @@ FLATPAKS=(
     md.obsidian.Obsidian        # Obsidian
     dev.zed.Zed                 # Zed editor (Flathub; command: flatpak run dev.zed.Zed)
     net.mkiol.SpeechNote        # Speech Note: offline dictation and read-aloud (Mod + c / a)
+    io.github.alainm23.planify  # Planify: to-do lists, syncs with Todoist / Nextcloud (Mod + F2)
 )
 
 # Configuration scripts to fetch from GitHub and run, in order.
