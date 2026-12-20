@@ -53,11 +53,13 @@ vim_rows2 = [(keys("k","K"), "Trash / delete"), (keys("r"), "Rename"), (keys("j"
 term_rows = [(C("c"), "Copy (if selected)"), (C("v"), "Paste"), (keys("→")+'<span class="or">or</span>'+C("f"), "Take suggestion"),
              (keys("z","name"), "Jump to folder"), (C("r"), "History search"), (C("t"), "Pick a file")]
 TM = k("Ctrl","ctl") + k("␣")   # tmux prefix
-tab_rows = [(C("⇧","t"), "Ghostty: new tab"), (C("PgDn")+'<span class="or">/</span>'+k("PgUp"), "Ghostty: next / prev tab"),
+tab_rows = [('<code>tmux</code><span class="or">·</span><code>tmux a</code>', "tmux: start · back to it"),
             (TM+'<span class="or">→</span>'+keys("e","h","t","d"), "tmux: go to pane"),
             (TM+'<span class="or">→</span>'+keys("v","s"), "tmux: split ↔ ↕"),
             (TM+'<span class="or">→</span>'+keys("c","n","w"), "tmux: window new ← →"),
-            ('<span class="note">Tap: R.Ctrl, R.Shift, t · tmux: R.Ctrl, Space, then the key</span>', "")]
+            (TM+'<span class="or">→</span>'+keys("z","x","q"), "tmux: zoom · close · leave"),
+            (C("⇧","t")+'<span class="or">/</span>'+C("PgDn"), "Ghostty: new / next tab"),
+]
 def rows(rs):
     return "".join(f'<div class="row"><span class="keys">{a}</span><span class="what">{b}</span></div>' for a,b in rs)
 def cards(cs, side):
@@ -114,6 +116,7 @@ kbd.ctl {{ color:#ffd479; border-color:#6b5626; background:#2a2414; }}
 .bottom h3 small {{ font-size:17px; font-weight:400; color:var(--muted); margin-left:8px; }}
 .card.voice h3 {{ color:var(--voice); }} .card.web h3 {{ color:var(--web); }} .card.term h3 {{ color:var(--term); }} .card.mon h3 {{ color:var(--niri); }}
 .card.web kbd {{ border-color:#6b5230; background:#2a2116; }}
+.card .keys code {{ font-family:'DejaVu Sans Mono',monospace; font-size:16px; color:#cfe3ff; background:#152033; border-radius:5px; padding:1px 6px; }}
 .card h3 code {{ font-family:'DejaVu Sans Mono',monospace; font-size:16px; color:#cfe3ff; background:#152033; border-radius:5px; padding:1px 6px; }}
 .cols2 {{ display:grid; grid-template-columns:1fr 1fr; gap:0 26px; }}
 .screens {{ display:flex; align-items:flex-end; gap:14px; margin:10px 0 12px; }}
@@ -150,7 +153,7 @@ footer .sep {{ color:#4b5d78; margin:0 8px; }}
   <div class="card web"><h3>Files <small>yazi · <code>y</code> in the terminal · <kbd>~</kbd> all keys · <kbd>q</kbd> quit here</small></h3>
     <div class="cols2"><div>{rows(vim_rows1)}</div><div>{rows(vim_rows2)}</div></div></div>
   <div class="card term"><h3>Terminal <small>Ghostty + fish</small></h3>{rows(term_rows)}</div>
-  <div class="card mon"><h3>Tabs · panes <small>Ghostty · tmux</small></h3>{rows(tab_rows)}</div>
+  <div class="card mon"><h3>Tabs · panes <small>tmux: tap R.Ctrl, Space, then a key</small></h3>{rows(tab_rows)}</div>
 </div>
 <footer>
   <div><b>First time</b> Speech Note: download a Polish model<span class="sep">·</span>Welcome window: Mod + ' → <code>Welcome</code></div>
@@ -164,11 +167,12 @@ PORTRAIT_CSS = """
 body.portrait { width:1440px; height:2560px; padding:120px 56px 0;
   background: radial-gradient(1000px 900px at 20% 0%, #1b3150 0%, transparent 60%), linear-gradient(170deg,var(--bg1),var(--bg2)); }
 .portrait header { flex-direction:column; align-items:flex-start; gap:26px; margin-bottom:34px; }
-.portrait .halves { grid-template-columns:1fr; gap:26px; }
+.portrait .halves { grid-template-columns:1fr; gap:18px; }
 .portrait .bottom { grid-template-columns:0.8fr 1fr 1.25fr; gap:12px; }
 .portrait .bottom .card.web { grid-column:1 / 4; grid-row:1; }
 .portrait .bottom .card { padding:14px 12px 6px; }
 .portrait .bottom .row { font-size:17.5px; gap:6px; }
+.portrait .bottom h3 small { font-size:15px; margin-left:6px; }
 .portrait .bottom kbd { font-size:14.5px; padding:2px 5px; margin-right:3px; min-width:22px; }
 .portrait .bottom .card { min-height:0; }
 .portrait footer { grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }

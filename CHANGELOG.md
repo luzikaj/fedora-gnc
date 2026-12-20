@@ -3,6 +3,9 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-20
+- Wallpaper "Tabs · panes": tmux basics first — `tmux` to start, `tmux a` to
+  go back to it, then panes, splits, windows and zoom / close / leave
+  (prefix z, x, q); Ghostty's tabs in one row.
 - Portrait cheat-sheet wallpaper for a screen turned on its side:
   `onehanded-remix-portrait-1440x2560.png` and `-1080x1920.png` in
   ~/Pictures/Wallpapers (same content, the halves stacked).
