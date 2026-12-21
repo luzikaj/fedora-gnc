@@ -2,6 +2,12 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-21
+- New: **Disks** (gnome-disk-utility), a simple partition manager: format,
+  resize, create / delete partitions, mount, SMART health. Launcher: "disks".
+  In the terminal: `sudo cfdisk /dev/…` (already installed). docs/niri.md,
+  "Partitions: Disks".
+
 ## 2026-12-20
 - New: **TickTick**, to-do lists, from the launcher (Flatpak; no shortcut): synced through
   TickTick's cloud, shared lists, Android app; the free plan covers a list

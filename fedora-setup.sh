@@ -47,6 +47,7 @@ DNF_PACKAGES=(
     fd-find
     bat
     duf gdu     # disks: duf = how full (a table), gdu = what takes the space (TUI)
+    gnome-disk-utility  # Disks: partitions, formatting, disk health (launcher: "disks")
     gcc
     make
     python3-pip

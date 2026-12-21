@@ -270,6 +270,38 @@ duf                # another table view, with more detail
 (the system's `/` and `/home` share one), colours the bar yellow from 75 % and
 red from 90 %, and says what to clean when a disk is almost full.
 
+## Partitions: Disks
+
+**Disks** (launcher: Mod + ', type "disks") shows every drive as a bar of its
+partitions. Click a drive on the left, then a partition:
+
+- **⚙ (below the bar)**: format, resize, edit the label, check the file system.
+- **+**: a new partition in free space; **−**: delete the partition.
+- **▶ / ■**: mount / unmount.
+- **⋮ (top right)**: the whole drive: format it (wipes it), SMART health and
+  self-test, benchmark, make or restore a disk image.
+
+It asks for your password when it changes something. If nothing happens when
+you click Format or Delete (no password box appears), nothing in the session
+shows password prompts: start it from a terminal instead, `sudo gnome-disks`.
+
+In the terminal (TUI): **cfdisk** (installed with the system):
+
+```
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS   # which drive is which
+sudo cfdisk /dev/nvme1n1                      # that drive's partitions
+```
+
+↑ ↓ pick a partition, ← → pick a button at the bottom (New, Delete, Resize,
+Type), Enter does it. Nothing changes until **Write** (type `yes`); **Quit**
+leaves without changing anything. cfdisk only edits the partition table; make
+the file system afterwards, e.g. `sudo mkfs.btrfs -L data /dev/nvme1n1p1`
+(or format the partition in Disks).
+
+Before you format or delete: check the drive's name and size in the left list
+(in cfdisk: at the top) twice, and unmount it first. `gnc-drives` (below) mounts internal drives
+under /drives; after reformatting one, run `gnc-drives auto` again.
+
 ## Internal drives (second SSD, data disk)
 
 A drive built into the computer (not USB) isn't mounted at boot unless it's in

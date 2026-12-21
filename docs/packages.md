@@ -12,7 +12,7 @@ On a running system: `rpm -q <package>` shows the installed version,
 
 | What | How many |
 |---|---|
-| Fedora packages | 93 |
+| Fedora packages | 94 |
 | From other repositories (COPR, vendors) | 14 |
 | Downloaded releases (GitHub, JetBrains) | 4 |
 | Flatpaks (Flathub) | 5 |
@@ -47,6 +47,7 @@ Command-line tools.
 | `bat` | cat with syntax colours |
 | `duf` | disks: duf = how full (a table), gdu = what takes the space (TUI) |
 | `gdu` | disks: duf = how full (a table), gdu = what takes the space (TUI) |
+| `gnome-disk-utility` | Disks: partitions, formatting, disk health (launcher: "disks") |
 | `gcc` | C compiler (native modules, Neovim plugins) |
 | `make` | build tool |
 | `python3-pip` | Python package installer |

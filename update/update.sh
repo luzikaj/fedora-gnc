@@ -200,8 +200,8 @@ if ! $DRY && ! grep -qs '^application/pdf=' /etc/xdg/mimeapps.list; then
         || printf '[Default Applications]\n' | sudo tee -a /etc/xdg/mimeapps.list >/dev/null
     sudo sed -i '/^\[Default Applications\]/a application/pdf=org.pwmt.zathura.desktop' /etc/xdg/mimeapps.list
 fi
-# duf (how full the disks are) and gdu (what takes the space)
-run sudo dnf $DNF_SKIP install -y --skip-unavailable duf gdu
+# duf (how full the disks are), gdu (what takes the space), Disks (partitions)
+run sudo dnf $DNF_SKIP install -y --skip-unavailable duf gdu gnome-disk-utility
 
 # swayimg: the picture viewer (e / d previous / next, Return gallery)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable swayimg
