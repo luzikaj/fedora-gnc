@@ -22,6 +22,9 @@
 # a new file (end with / for a folder), r rename, f filter, / find,
 # z jump with fzf, Z jump with zoxide, . hidden files, ~ or F1 all keys.
 #
+# Go to: g h home, g d Downloads, g m internal drives (/drives),
+# g u USB sticks (/run/media), g Space type any folder.
+#
 # These are *prepended* to yazi's defaults: yazi takes the first binding whose
 # first key matches, so these win and the rest of the defaults stay.
 
@@ -44,6 +47,10 @@ prepend_keymap = [
 	{ on = "K", run = "remove --permanently",     desc = "Delete for good" },
 	{ on = "j", run = "tab_create --current",     desc = "New tab here" },
 	{ on = "J", run = "tab_rename --interactive", desc = "Rename this tab" },
+
+	# Drives (next to yazi's own g h home, g d Downloads, g Space any folder)
+	{ on = [ "g", "m" ], run = "cd /drives",    desc = "Go to the internal drives (/drives)" },
+	{ on = [ "g", "u" ], run = "cd /run/media", desc = "Go to USB sticks and other disks (/run/media)" },
 
 	# Two panes (split-tabs plugin)
 	{ on = "<F3>",  run = "plugin split-tabs spl_toggle",                          desc = "Two panes on / off" },

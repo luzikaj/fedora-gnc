@@ -2,6 +2,10 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-22
+- yazi: `g m` goes to the internal drives (/drives), `g u` to USB sticks and
+  other plugged-in disks (/run/media).
+
 ## 2026-12-21
 - New: **Disks** (gnome-disk-utility), a simple partition manager: format,
   resize, create / delete partitions, mount, SMART health. Launcher: "disks".

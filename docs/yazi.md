@@ -21,6 +21,9 @@ Its keys follow the same scheme as niri, LazyVim, Helix and lfk. Config:
 | `E` / `D` | back / forward through folders you visited | `H` / `L` | |
 | `g` `g` / `G` | top / bottom | | |
 | `g` `h` · `g` `c` · `g` `d` | home · ~/.config · ~/Downloads | | |
+| `g` `m` | internal drives: `/drives` (one folder per drive, from `gnc-drives`) | | |
+| `g` `u` | USB sticks and other plugged-in disks: `/run/media` (then your name) | | |
+| `g` Space | type any folder (Tab completes) | | |
 | `z` / `Z` | jump anywhere with fzf / to a folder you use often (zoxide) | | |
 
 Tap Right Shift, then the letter, for the capitals.
