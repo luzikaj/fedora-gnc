@@ -19,12 +19,14 @@ CI checks this page is current.
 | [`gnc-login`](#gnc-login) | the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM |  | asks for sudo itself; run it as you |  |
 | [`gnc-monitors`](#gnc-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
 | [`gnc-nvidia`](#gnc-nvidia) | NVIDIA's driver for this card, GPU video decoding, full codecs, niri's VRAM fix |  | `install`, `codecs`, `undo` ask for sudo themselves; run it as you |  |
+| [`gnc-resolve`](#gnc-resolve) | DaVinci Resolve from Blackmagic's download, with the libraries and fixes Fedora needs |  | `install`, `fix`, `undo` ask for sudo themselves; run it as you |  |
 | [`gnc-rust`](#gnc-rust) | Rust on demand: rustup, rust-analyzer in every editor, bacon beside the editor, mold |  | `install` asks for sudo itself (dnf); run it as you |  |
 | [`gnc-search`](#gnc-search) | find any file on your disks by typing part of its name (fzf) |  | no |  |
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
 | [`gnc-speech`](#gnc-speech) | send an action to Speech Note (what Mod + c / i / a / x run) | Mod + c (`start-listening-active-window`), Mod + i (`stop-listening`), Mod + a (`start-reading-clipboard`), Mod + x (`cancel`) | no |  |
+| [`gnc-steam`](#gnc-steam) | Steam on demand, with the 32-bit libraries and NVIDIA driver it needs |  | `install` asks for sudo itself (dnf); run it as you |  |
 | [`gnc-storage`](#gnc-storage) | how full your disks are, in one table (size, used, free, a bar) |  | no |  |
 | [`gnc-terminal`](#gnc-terminal) | Ghostty, or foot when Ghostty can't start (VMs) | Mod + Enter | no |  |
 | [`gnc-unpack`](#gnc-unpack) | unpack any archive into a folder next to it, one command for all |  | no |  |
@@ -314,6 +316,31 @@ Secure Boot on: the akmods signing key is enrolled too (a password now, then
 snapshot first, so `gnc-snapshots undo` also takes it back.
 ```
 
+## gnc-resolve
+
+Installed as `/usr/local/bin/gnc-resolve`. More in [resolve.md](resolve.md).
+
+```
+gnc-resolve: DaVinci Resolve (free or Studio), installed so it runs on this kit.
+
+  gnc-resolve                 what's here: graphics card, Resolve, the fixes,
+                              missing libraries (changes nothing)
+  gnc-resolve install [FILE]  install or update Resolve (asks first). FILE is
+                              Blackmagic's DaVinci_Resolve_…_Linux.zip or .run;
+                              without it, the newest one in Downloads or here
+  gnc-resolve fix             only the libraries, fixes and launcher entry, for
+                              a Resolve that is already in /opt/resolve
+  gnc-resolve run [PROJECT]   start it (what the launcher entry runs)
+  gnc-resolve undo            uninstall Resolve; your projects stay
+
+Download Resolve yourself first (Blackmagic asks you to fill in a form):
+https://www.blackmagicdesign.com/products/davinciresolve
+An NVIDIA card needs NVIDIA's driver: gnc-nvidia install, reboot, then this.
+The fixes: Fedora's GLib instead of Resolve's older copy, Python 3.11 beside
+Fedora's, X11 + GLX for the window (through xwayland-satellite in niri).
+Doesn't start? GNC_RESOLVE_PY311=1 gnc-resolve run makes it use Python 3.11.
+```
+
 ## gnc-rust
 
 Installed as `/usr/local/bin/gnc-rust`. More in [rust.md](rust.md).
@@ -446,6 +473,25 @@ gnc-speech: send an action to Speech Note (what Mod + c / i / a / x run).
 Any other Speech Note action works too (flatpak run net.mkiol.SpeechNote
 --help lists them). When Speech Note isn't running, it's started in the tray
 first, so the action reaches it instead of opening its window.
+```
+
+## gnc-steam
+
+Installed as `/usr/local/bin/gnc-steam`. More in [niri.md](niri.md#steam).
+
+```
+gnc-steam: Steam (RPM Fusion) with what it needs to run, for any graphics card.
+
+  gnc-steam            what's here: Steam, the 32-bit graphics libraries, the
+                       NVIDIA driver, X11 apps under niri (changes nothing)
+  gnc-steam install    everything that's missing (asks first); run it again any
+                       time, it only adds what isn't there
+
+install puts in: RPM Fusion if it's off, Steam (brings the 32-bit libraries),
+the 32-bit half of NVIDIA's driver, and xwayland-satellite (Steam is an X11
+app; niri needs it). An NVIDIA card without NVIDIA's driver: it starts
+`gnc-nvidia install` first. No extras (gamescope, MangoHud, GameMode).
+Remove it with `sudo dnf remove steam`; your games stay in ~/.local/share/Steam.
 ```
 
 ## gnc-storage

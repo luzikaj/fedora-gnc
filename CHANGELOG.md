@@ -2,6 +2,18 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-23
+- New `gnc-steam`: Steam on demand. `gnc-steam` shows what's there,
+  `gnc-steam install` puts in Steam (RPM Fusion), the 32-bit graphics libraries
+  and xwayland-satellite, and runs `gnc-nvidia install` first on an NVIDIA card
+  without NVIDIA's driver. See docs/niri.md, "Steam".
+- New `gnc-resolve`: DaVinci Resolve (free or Studio) on demand. Download it
+  from Blackmagic, then `gnc-resolve install`: Fedora's libraries, Resolve's
+  installer without its Rocky Linux package check, Fedora's GLib instead of
+  Resolve's older one, Python 3.11 beside Fedora's, and a launcher entry that
+  starts it on X11. `gnc-resolve` shows what's missing, `fix` repairs an
+  installed one, `undo` uninstalls it. See docs/resolve.md.
+
 ## 2026-12-22
 - yazi: `g m` goes to the internal drives (/drives), `g u` to USB sticks and
   other plugged-in disks (/run/media).

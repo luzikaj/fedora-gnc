@@ -1,0 +1,135 @@
+#!/bin/bash
+# gnc-steam: Steam (RPM Fusion) with what it needs to run, for any graphics card.
+#
+#   gnc-steam            what's here: Steam, the 32-bit graphics libraries, the
+#                        NVIDIA driver, X11 apps under niri (changes nothing)
+#   gnc-steam install    everything that's missing (asks first); run it again any
+#                        time, it only adds what isn't there
+#
+# install puts in: RPM Fusion if it's off, Steam (brings the 32-bit libraries),
+# the 32-bit half of NVIDIA's driver, and xwayland-satellite (Steam is an X11
+# app; niri needs it). An NVIDIA card without NVIDIA's driver: it starts
+# `gnc-nvidia install` first. No extras (gamescope, MangoHud, GameMode).
+# Remove it with `sudo dnf remove steam`; your games stay in ~/.local/share/Steam.
+
+set -uo pipefail
+B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; O=$'\e[0m'
+
+die()  { printf '%s✗%s %s\n' "$R" "$O" "$*" >&2; exit 1; }
+ok()   { printf '%s✓%s %s\n' "$G" "$O" "$*"; }
+warn() { printf '%s!%s %s\n' "$Y" "$O" "$*"; }
+step() { printf '\n%s==> %s%s\n' "$B" "$*" "$O"; }
+ask()  { local a; read -r -p "$1 [y/N] " a; [[ $a == [yYtT]* ]]; }
+has()  { rpm -q "$1" &>/dev/null; }
+
+usage() { sed -n '2,14s/^# \{0,1\}//p' "$0"; }
+
+case "${1:-status}" in
+    status|install) mode="${1:-status}" ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+[[ $EUID -eq 0 ]] && die "Run it as you, not with sudo (it asks for sudo itself)."
+[[ $(uname -m) == x86_64 ]] || die "Steam only runs on x86_64."
+
+# ---------------------------------------------------------------- checks
+NV64=/usr/lib64/libGLX_nvidia.so.0   # NVIDIA's driver, 64-bit and 32-bit half
+NV32=/usr/lib/libGLX_nvidia.so.0
+SKIP_NVIDIA=false                    # true: you chose Steam without that driver
+
+nvidia_card() {
+    [[ -n "$({ lspci -n -d 10de::0300; lspci -n -d 10de::0302; } 2>/dev/null)" ]]
+}
+repo_on() { grep -qE "^$1[[:space:]]" <<<"$(dnf -q repo list --enabled 2>/dev/null)"; }
+# The NVIDIA kernel module in use is the one the installed libraries belong to.
+nvidia_ready() {
+    local used want
+    used="$(cat /sys/module/nvidia/version 2>/dev/null)" || return 1
+    want="$(rpm -qf --qf '%{VERSION}\n' "$NV64" 2>/dev/null | head -1)"
+    [[ -n $used && $used == "$want" ]]
+}
+line() { if "${@:2}"; then ok "$1"; else warn "$1: missing"; MISSING=true; fi; }
+
+show_status() {
+    MISSING=false
+    line "Steam"                                 has steam
+    line "32-bit graphics libraries (Mesa)"      has mesa-vulkan-drivers.i686
+    line "X11 apps under niri (xwayland-satellite)" has xwayland-satellite
+    if nvidia_card && ! $SKIP_NVIDIA; then
+        line "NVIDIA's driver"                   test -e "$NV64"
+        [[ -e $NV64 ]] && line "NVIDIA's driver, 32-bit half" test -e "$NV32"
+    fi
+}
+
+# ---------------------------------------------------------------- pieces
+enable_rpmfusion() {
+    repo_on rpmfusion-nonfree && repo_on rpmfusion-nonfree-updates && return 0
+    step "RPM Fusion (free + nonfree)"
+    local v; v="$(rpm -E %fedora)"
+    if ! has rpmfusion-nonfree-release; then
+        sudo dnf install -y \
+            "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$v.noarch.rpm" \
+            "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$v.noarch.rpm" \
+            || die "Couldn't enable RPM Fusion"
+    fi
+    # Its repo files can be there but turned off (e.g. after an Ultramarine install).
+    sudo dnf config-manager setopt rpmfusion-nonfree.enabled=1 rpmfusion-nonfree-updates.enabled=1 \
+        || die "Couldn't turn on RPM Fusion's nonfree repositories"
+}
+
+nvidia_driver() {
+    nvidia_card && [[ ! -e $NV64 ]] || return 0
+    step "NVIDIA's driver (gnc-nvidia install)"
+    if command -v gnc-nvidia >/dev/null; then
+        gnc-nvidia install
+    else
+        warn "gnc-nvidia isn't here: run gnc-update to get it"
+    fi
+    [[ -e $NV64 ]] && return 0
+    warn "NVIDIA's driver isn't installed. Steam starts without it, but games run slowly or not at all."
+    ask "Install Steam anyway?" || exit 0
+    SKIP_NVIDIA=true
+}
+
+# ---------------------------------------------------------------- modes
+show_status
+if [[ $mode == status ]]; then
+    echo
+    if $MISSING; then echo "Put in what's missing: ${B}gnc-steam install${O}"
+    elif nvidia_card && ! nvidia_ready; then echo "Reboot to start using the installed NVIDIA driver."
+    else echo "Ready: start Steam from the launcher."
+    fi
+    exit 0
+fi
+
+if $MISSING; then
+    echo
+    ask "Install what's missing?" || exit 0
+    enable_rpmfusion
+    nvidia_driver
+
+    step "Steam"
+    pkgs=(steam mesa-vulkan-drivers.i686 xwayland-satellite)
+    # The 32-bit half has the name of whichever package holds the 64-bit one
+    # (current or 580xx branch).
+    if [[ -e $NV64 ]]; then
+        name="$(rpm -qf --qf '%{NAME}\n' "$NV64" 2>/dev/null | head -1)" \
+            && [[ -n $name ]] && pkgs+=("$name.i686")
+    fi
+    sudo dnf install -y --refresh --setopt=install_weak_deps=False "${pkgs[@]}" || die \
+"dnf couldn't install Steam (see above). If it complains about versions that don't
+  match, update first: gnc-update, reboot, then gnc-steam install again."
+
+    step "Check"
+    show_status
+    $MISSING && die "Something is still missing (see above)."
+fi
+
+echo
+if nvidia_card && [[ -e $NV64 ]] && ! nvidia_ready; then
+    printf '%sDONE%s Steam is installed. Reboot before you start it: the NVIDIA driver\n' "$G$B" "$O"
+    echo "in use isn't the installed one yet. First wait until this prints a version:"
+    echo "  modinfo -F version nvidia"
+else
+    printf '%sDONE%s Start Steam from the launcher; it downloads its own update first.\n' "$G$B" "$O"
+fi

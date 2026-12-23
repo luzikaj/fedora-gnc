@@ -249,6 +249,10 @@ SYSTEM_FILES=(
     "bin/gnc-nvidia|/usr/local/bin/gnc-nvidia"
     # Rust on demand: rustup, rust-analyzer, bacon, mold (gnc-rust install)
     "bin/gnc-rust|/usr/local/bin/gnc-rust"
+    # DaVinci Resolve from Blackmagic's download, with Fedora's fixes (gnc-resolve install)
+    "bin/gnc-resolve|/usr/local/bin/gnc-resolve"
+    # Steam on demand, with the 32-bit libraries it needs (gnc-steam install)
+    "bin/gnc-steam|/usr/local/bin/gnc-steam"
     "bin/gnc-speech|/usr/local/bin/gnc-speech"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
     "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"

@@ -364,6 +364,8 @@ put "$F/bin/gnc-storage" /usr/local/bin/gnc-storage sudo 755
 put "$F/bin/gnc-search" /usr/local/bin/gnc-search sudo 755
 put "$F/bin/gnc-nvidia" /usr/local/bin/gnc-nvidia sudo 755
 put "$F/bin/gnc-rust" /usr/local/bin/gnc-rust sudo 755
+put "$F/bin/gnc-resolve" /usr/local/bin/gnc-resolve sudo 755
+put "$F/bin/gnc-steam" /usr/local/bin/gnc-steam sudo 755
 put "$F/bin/gnc-speech" /usr/local/bin/gnc-speech sudo 755
 put "$F/bin/gnc-shell" /usr/local/bin/gnc-shell sudo 755
 # Login screen: Noctalia greeter (text login if it can't start). Only switched

@@ -358,6 +358,23 @@ gnc-nvidia undo       # back to nouveau (codecs stay)
   video memory instead of up to ~1 GiB.
 - Every dnf run takes a snapshot, so `gnc-snapshots undo` takes it back too.
 
+## Steam
+
+Steam isn't preinstalled; `gnc-steam` puts it in with what it needs to run:
+
+```
+gnc-steam             # what's installed and what's missing (changes nothing)
+gnc-steam install     # RPM Fusion, Steam, 32-bit libraries, xwayland-satellite (asks y/N)
+```
+
+- **NVIDIA card without NVIDIA's driver:** it runs `gnc-nvidia install` first
+  (that one asks too), then adds the driver's 32-bit half. Reboot afterwards.
+- **"Versions don't match" from dnf:** `gnc-update`, reboot, and run it again.
+- **Disk space:** games live in `~/.local/share/Steam`, inside your home, so the
+  hourly home snapshots keep a deleted game's space in use for up to 2 weeks.
+- **Remove:** `sudo dnf remove steam` (your games stay).
+- **Extras** (not installed): `sudo dnf install gamescope mangohud gamemode`.
+
 ## File dialogs (Open / Save as)
 
 They come from Luciole (Noctalia's file manager) or, without it, the GTK portal, and float in the middle of the screen. GNOME's

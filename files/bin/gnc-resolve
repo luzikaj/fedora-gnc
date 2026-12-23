@@ -1,0 +1,311 @@
+#!/bin/bash
+# gnc-resolve: DaVinci Resolve (free or Studio), installed so it runs on this kit.
+#
+#   gnc-resolve                 what's here: graphics card, Resolve, the fixes,
+#                               missing libraries (changes nothing)
+#   gnc-resolve install [FILE]  install or update Resolve (asks first). FILE is
+#                               Blackmagic's DaVinci_Resolve_…_Linux.zip or .run;
+#                               without it, the newest one in Downloads or here
+#   gnc-resolve fix             only the libraries, fixes and launcher entry, for
+#                               a Resolve that is already in /opt/resolve
+#   gnc-resolve run [PROJECT]   start it (what the launcher entry runs)
+#   gnc-resolve undo            uninstall Resolve; your projects stay
+#
+# Download Resolve yourself first (Blackmagic asks you to fill in a form):
+# https://www.blackmagicdesign.com/products/davinciresolve
+# An NVIDIA card needs NVIDIA's driver: gnc-nvidia install, reboot, then this.
+# The fixes: Fedora's GLib instead of Resolve's older copy, Python 3.11 beside
+# Fedora's, X11 + GLX for the window (through xwayland-satellite in niri).
+# Doesn't start? GNC_RESOLVE_PY311=1 gnc-resolve run makes it use Python 3.11.
+
+set -uo pipefail
+B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; D=$'\e[2m'; O=$'\e[0m'
+DIR=/opt/resolve
+BIN="$DIR/bin/resolve"
+ASIDE="$DIR/libs/gnc-disabled"
+FROM="$DIR/.gnc-installed-from"
+APPS=/usr/share/applications
+OUR_APPS=/usr/local/share/applications      # wins over /usr/share for the same file name
+PY311=/usr/lib64/libpython3.11.so.1.0
+URL=https://www.blackmagicdesign.com/products/davinciresolve
+
+# Without these it doesn't start on Fedora 43 / 44.
+NEEDED=(libxcrypt-compat python3.11 python3.11-libs)
+# What Resolve and its installer use; many are here already.
+LIBS=(
+    alsa-lib alsa-plugins-pulseaudio apr apr-util libglvnd-egl libglvnd-glx
+    libICE librsvg2 libSM libXcursor libXfixes libXi libXinerama
+    libxkbcommon-x11 libxkbfile libXrandr libXtst libXxf86vm mesa-libGLU mtdev
+    nss pipewire-alsa pulseaudio-libs xcb-util xcb-util-cursor xcb-util-image
+    xcb-util-keysyms xcb-util-renderutil xcb-util-wm xwayland-satellite unzip
+    'libOpenCL.so.1()(64bit)'
+)
+
+die()  { printf '%s✗%s %s\n' "$R" "$O" "$*" >&2; exit 1; }
+ok()   { printf '%s✓%s %s\n' "$G" "$O" "$*"; }
+warn() { printf '%s!%s %s\n' "$Y" "$O" "$*"; }
+step() { printf '\n%s==> %s%s\n' "$B" "$*" "$O"; }
+ask()  { local a; read -r -p "$1 [y/N] " a; [[ $a == [yYtT]* ]]; }
+has()  { rpm -q "$1" &>/dev/null; }
+usage() { sed -n '2,21s/^# \{0,1\}//p' "$0"; }
+
+mode="${1:-status}"; (($#)) && shift
+case "$mode" in
+    status|install|fix|run|undo) ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+[[ $EUID -eq 0 ]] && die "Run it as you, not with sudo (it asks for sudo itself)."
+
+# ---------------------------------------------------------------- looking
+gpu() {   # is there a display controller from this PCI vendor?
+    [[ -n "$({ lspci -n -d "$1::0300"; lspci -n -d "$1::0302"; lspci -n -d "$1::0380"; } 2>/dev/null)" ]]
+}
+NVIDIA=false; AMD=false; INTEL=false
+gpu 10de && NVIDIA=true
+gpu 1002 && AMD=true
+gpu 8086 && INTEL=true
+
+nvidia_ready() { [[ -d /sys/module/nvidia ]] && ldconfig -p | grep 'libcuda\.so\.1' >/dev/null; }
+
+missing_libs() {   # libraries Resolve asks for and nobody provides
+    ldd "$BIN" 2>/dev/null | awk '/not found/ {print $1}' | sort -u
+}
+bundled_glib() {   # Resolve's own GLib files that are still in the way
+    compgen -G "$DIR/libs/libglib-2.0.so*"
+    compgen -G "$DIR/libs/libgobject-2.0.so*"
+    compgen -G "$DIR/libs/libgio-2.0.so*"
+    compgen -G "$DIR/libs/libgmodule-2.0.so*"
+    return 0
+}
+not_running() { ! pgrep -x resolve >/dev/null || die "Resolve is running: save your project and close it first."; }
+
+show_card() {
+    printf '%sGraphics card%s\n' "$B" "$O"
+    if $NVIDIA; then
+        nvidia_ready && ok "NVIDIA, with its driver and CUDA" \
+                     || warn "NVIDIA, but its driver or CUDA isn't in use: gnc-nvidia install, then reboot"
+    elif $AMD; then
+        has rocm-opencl && ok "AMD, with OpenCL (rocm-opencl)" || warn "AMD, no OpenCL yet (install adds rocm-opencl)"
+        has mesa-libOpenCL && warn "mesa-libOpenCL can break rocm-opencl; if Resolve finds no GPU: sudo dnf remove mesa-libOpenCL"
+    elif $INTEL; then
+        has intel-compute-runtime && ok "Intel, with OpenCL" || warn "Intel, no OpenCL yet (install adds intel-compute-runtime)"
+        warn "Resolve on Intel graphics is slow, and older chips may not work at all"
+    else
+        warn "No NVIDIA, AMD or Intel card found (a VM?): Resolve won't start without one"
+    fi
+}
+
+show_status() {
+    show_card
+    printf '\n%sDaVinci Resolve%s\n' "$B" "$O"
+    if [[ ! -x $BIN ]]; then
+        echo "  Not installed: gnc-resolve install"
+        echo
+        return 0
+    fi
+    ok "in $DIR$([[ -r $FROM ]] && echo ", from $(<"$FROM")")"
+    local m; m="$(missing_libs)"
+    [[ -z $m ]] && ok "every library found" || warn "missing libraries: ${m//$'\n'/ } (gnc-resolve fix)"
+    [[ -z "$(bundled_glib)" ]] && ok "uses Fedora's GLib" || warn "still uses its own old GLib (gnc-resolve fix)"
+    [[ -e $PY311 ]] && ok "Python 3.11 is here" || warn "Python 3.11 is missing (gnc-resolve fix)"
+    grep -qs 'gnc-resolve run' "$OUR_APPS"/*.desktop && ok "launcher entry" || warn "no launcher entry (gnc-resolve fix)"
+    echo
+}
+
+# ---------------------------------------------------------------- pieces
+install_libs() {
+    step "Libraries from Fedora"
+    local gpu_pkgs=()
+    if ! $NVIDIA; then
+        $AMD && gpu_pkgs+=(rocm-opencl)
+        ! $AMD && $INTEL && gpu_pkgs+=(intel-compute-runtime)
+    fi
+    sudo dnf install -y "${NEEDED[@]}" || die "Couldn't install ${NEEDED[*]}"
+    sudo dnf install -y --skip-unavailable "${LIBS[@]}" "${gpu_pkgs[@]}" \
+        || warn "Some libraries didn't install; checking below what Resolve really misses"
+}
+
+apply_fixes() {
+    [[ -x $BIN ]] || die "No Resolve in $DIR: gnc-resolve install"
+
+    step "Fedora's GLib instead of Resolve's older one"
+    local files; mapfile -t files < <(bundled_glib)
+    if ((${#files[@]})); then
+        sudo mkdir -p "$ASIDE" && sudo mv -f "${files[@]}" "$ASIDE/" || die "Couldn't move Resolve's GLib aside"
+        ok "moved ${#files[@]} files to $ASIDE"
+    else
+        ok "already done"
+    fi
+
+    step "Anything still missing?"
+    local m lib; m="$(missing_libs)"
+    if [[ -n $m ]]; then
+        for lib in $m; do
+            sudo dnf install -y "$lib()(64bit)" || warn "$lib: no Fedora package has it"
+        done
+        m="$(missing_libs)"
+    fi
+    [[ -z $m ]] && ok "every library found" || warn "still missing: ${m//$'\n'/ }"
+
+    step "Launcher entry"
+    # Blackmagic's own entry, started through `gnc-resolve run`. The copy has
+    # the same file name, so it replaces theirs in the launcher.
+    local src tmp name
+    src="$(grep -lsE '^Exec=.*/opt/resolve/bin/resolve' "$APPS"/*.desktop | head -n1)"
+    tmp="$(mktemp)"
+    if [[ -n $src ]]; then
+        name="$(basename "$src")"
+        sed -E -e 's|^Exec=.*|Exec=/usr/local/bin/gnc-resolve run %f|' \
+               -e '/^(TryExec|StartupWMClass)=/d' "$src" \
+            | sed '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nStartupWMClass=resolve/' > "$tmp"
+    else
+        name=com.blackmagicdesign.resolve.desktop
+        printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=DaVinci Resolve' \
+            'Comment=Video editing, color, effects and audio' \
+            'Exec=/usr/local/bin/gnc-resolve run %f' "Icon=$DIR/graphics/DV_Resolve.png" \
+            'Terminal=false' 'StartupWMClass=resolve' 'Categories=AudioVideo;Video;AudioVideoEditing;' > "$tmp"
+    fi
+    sudo install -D -m 644 "$tmp" "$OUR_APPS/$name" && ok "DaVinci Resolve" || warn "Couldn't write $OUR_APPS/$name"
+    rm -f "$tmp"
+}
+
+find_installer() {   # the newest download, by date
+    local d f newest="" dirs=("$PWD" "$HOME")
+    d="$(xdg-user-dir DOWNLOAD 2>/dev/null)"; dirs+=("${d:-$HOME/Downloads}" "$HOME/Downloads")
+    for d in "${dirs[@]}"; do
+        for f in "$d"/DaVinci_Resolve_*_Linux.zip "$d"/DaVinci_Resolve_*_Linux.run; do
+            [[ -f $f ]] || continue
+            [[ -z $newest || $f -nt $newest ]] && newest="$f"
+        done
+    done
+    printf '%s' "$newest"
+}
+
+run_installer() {   # $1 = the .zip or .run
+    local file="$1" run
+    WORK="$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/gnc-resolve.XXXXXX")" || die "Couldn't make a work folder"
+    trap 'rm -rf "$WORK"' EXIT
+    trap 'exit 130' INT TERM
+
+    step "Unpacking $(basename "$file") (a few minutes)"
+    if [[ $file == *.zip ]]; then
+        unzip -q -j "$file" '*.run' -d "$WORK" || die "Couldn't unpack it: an incomplete download, or a full disk?"
+    else
+        cp --reflink=auto "$file" "$WORK/" || die "Couldn't copy it: is the disk full?"
+    fi
+    run="$(find "$WORK" -maxdepth 1 -name '*.run' | head -n1)"
+    [[ -n $run ]] || die "There's no .run installer in $file"
+    chmod +x "$run"
+    # Unpacked by hand, the installer doesn't need FUSE 2.
+    (cd "$WORK" && "$run" --appimage-extract >/dev/null) || die "Couldn't unpack the installer: is the disk full?"
+    [[ -x $WORK/squashfs-root/AppRun ]] || die "This doesn't look like Resolve's installer"
+    rm -f "$run"
+
+    step "Blackmagic's installer, into $DIR (a few minutes)"
+    # Its package check looks for Rocky Linux's names (zlib …) and stops on Fedora.
+    sudo env QT_QPA_PLATFORM=minimal SKIP_PACKAGE_CHECK=1 \
+        "$WORK/squashfs-root/AppRun" --install --noconfirm --allowroot \
+        || die "Resolve's installer failed (its messages are above)"
+    [[ -x $BIN ]] || die "The installer finished, but there's no $BIN"
+    basename "$file" | sudo tee "$FROM" >/dev/null
+}
+
+# ---------------------------------------------------------------- modes
+case "$mode" in
+status)
+    show_status
+    ;;
+
+install)
+    file="${1:-}"
+    if [[ -n $file ]]; then
+        [[ -f $file ]] || die "No such file: $file"
+        [[ $file == *.zip || $file == *.run ]] || die "Give it Blackmagic's .zip or .run file"
+    else
+        file="$(find_installer)"
+        if [[ -z $file ]]; then
+            echo "Download DaVinci Resolve for Linux first (the free one, or Studio with a licence):"
+            echo "  $URL"
+            echo "Keep it in Downloads and run ${B}gnc-resolve install${O} again."
+            exit 1
+        fi
+    fi
+    file="$(realpath "$file")"
+    not_running
+    show_card
+    if { $NVIDIA && ! nvidia_ready; } || ! { $NVIDIA || $AMD || $INTEL; }; then
+        ask "Resolve won't start like this. Install it anyway?" || exit 0
+    fi
+
+    # Unpacked it takes about three times the download, here and again in /opt.
+    mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}"
+    size=$(stat -c %s "$file")
+    for d in "${XDG_CACHE_HOME:-$HOME/.cache}" /opt; do
+        free=$(df --output=avail -B1 "$d" | tail -n1)
+        ((free > size * 6)) || warn "Only $((free / 1073741824)) GiB free for $d; about $((size * 6 / 1073741824 + 1)) GiB is safe"
+    done
+    echo
+    echo "Installer: $file"
+    [[ -d $DIR ]] && echo "${D}Replaces the Resolve in $DIR; your projects stay.${O}"
+    ask "Install DaVinci Resolve with its libraries and the fixes?" || exit 0
+
+    install_libs
+    run_installer "$file"
+    apply_fixes
+    printf '\n%sDONE%s Start DaVinci Resolve from the launcher, or: gnc-resolve run\n' "$G$B" "$O"
+    [[ $file == *Studio* ]] || echo "The free version can't open H.264 / H.265 / AAC (most phone and camera
+files) on Linux; docs/resolve.md has the one-line conversion."
+    ;;
+
+fix)
+    [[ -x $BIN ]] || die "No Resolve in $DIR: gnc-resolve install"
+    not_running
+    install_libs
+    apply_fixes
+    printf '\n%sDONE%s Try it: gnc-resolve run\n' "$G$B" "$O"
+    ;;
+
+run)
+    [[ -x $BIN ]] || die "Resolve isn't installed: gnc-resolve install"
+    export QT_QPA_PLATFORM=xcb QT_XCB_GL_INTEGRATION=glx
+    if nvidia_ready && { $AMD || $INTEL; }; then
+        # Two cards: the window and CUDA must be on the same one, or Resolve
+        # says "GPU memory full".
+        export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only
+    fi
+    if [[ ${GNC_RESOLVE_PY311:-0} == 1 ]]; then
+        [[ -e $PY311 ]] || die "Python 3.11 is missing: gnc-resolve fix"
+        export LD_PRELOAD="$PY311${LD_PRELOAD:+:$LD_PRELOAD}"
+    fi
+    "$BIN" "$@"; rc=$?
+    if ((rc)); then
+        warn "Resolve stopped with an error ($rc). Try, in this order:"
+        echo "  gnc-resolve                            # what's missing?"
+        echo "  gnc-resolve fix"
+        echo "  GNC_RESOLVE_PY311=1 gnc-resolve run    # when the crash mentions python"
+        echo "Its log: ~/.local/share/DaVinciResolve/logs/"
+    fi
+    exit "$rc"
+    ;;
+
+undo)
+    [[ -d $DIR ]] || { echo "Resolve isn't installed; nothing to undo."; exit 0; }
+    not_running
+    # Old versions could keep projects inside /opt/resolve.
+    old="$(find "$DIR" -maxdepth 3 -type d \( -iname '*Disk Database*' -o -iname '*Project Library*' -o -name 'Resolve Projects' \) -not -empty 2>/dev/null)"
+    [[ -z $old ]] || die "There may be projects in: $old
+  Back them up and move that folder away first."
+    [[ -x $DIR/installer ]] || die "No uninstaller in $DIR"
+    ask "Uninstall DaVinci Resolve? (projects in ~/.local/share/DaVinciResolve and the libraries stay)" || exit 0
+    sudo env QT_QPA_PLATFORM=minimal "$DIR/installer" --uninstall --noconfirm --allowroot "$DIR" \
+        || die "Resolve's uninstaller failed (its messages are above)"
+    # What the fixes added; the uninstaller doesn't know about it.
+    sudo rm -rf "$ASIDE" "$FROM"
+    sudo rmdir "$DIR/libs" "$DIR" 2>/dev/null
+    grep -lsZ 'gnc-resolve run' "$OUR_APPS"/*.desktop | xargs -0r sudo rm -f
+    printf '\n%sDONE%s Resolve is gone.\n' "$G$B" "$O"
+    [[ -d $DIR ]] && echo "Some files stayed in $DIR; look before you delete them."
+    exit 0
+    ;;
+esac
