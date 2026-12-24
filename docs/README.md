@@ -20,6 +20,7 @@ that has its own shortcuts follows the same idea:
 | [Learning Rust](rust-learn.md) | A 12-lesson course in the kit's toolchain: build `liczby`, a numerology command, with bacon and your editor |
 | [Rust](rust.md) | `gnc-rust install`: rustup, rust-analyzer in LazyVim / Helix / Fresh / Zed, bacon beside the editor (F-keys), mold |
 | [Excalidraw](excalidraw.md) | Whiteboard with a hand-drawn look, in its own window (launcher: "excal"); in Obsidian with `gnc-obsidian excalidraw` |
+| [Lorien](lorien.md) | Infinite canvas for drawing and handwritten notes (launcher: "lorien") |
 | [DaVinci Resolve](resolve.md) | `gnc-resolve install`: the video editor, with the libraries and fixes Fedora needs |
 | [Passenger](passenger.md) | C# / .NET IDE like Visual Studio (`passenger-ide`); F-keys to run, debug, step |
 | [TickTick](ticktick.md) | To-do lists (from the launcher), synced and shared, Android app; moving from Microsoft To Do |

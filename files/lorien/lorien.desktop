@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Lorien
+GenericName=Infinite canvas
+Comment=Draw and take notes on an infinite canvas
+Exec=/usr/local/bin/lorien %f
+Icon=lorien
+Terminal=false
+Categories=Graphics;Office;
+Keywords=whiteboard;canvas;drawing;sketch;notes;brainstorm;
+StartupWMClass=Lorien

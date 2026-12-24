@@ -326,6 +326,10 @@ INSTALL_RODEO=true
 # GitHub releases, checksum-verified.
 INSTALL_TERMIDE=true
 
+# Lorien (infinite-canvas drawing and notes, MIT): its GitHub release into
+# /opt/lorien, checksum-pinned, with a launcher entry (files/lorien/install-lorien).
+INSTALL_LORIEN=true
+
 # Passenger (free C# / .NET IDE, like Visual Studio; uses the .NET SDK above):
 # its latest GitHub release, checksum-verified, installed for you in
 # ~/.local/opt/passenger (about 280 MB). It updates itself after that.
@@ -958,6 +962,11 @@ install_lfk() {
     return $rc
 }
 
+install_lorien() {
+    if $DRY_RUN; then run "download Lorien's release, check its sha256, install it in /opt/lorien"; return 0; fi
+    bash "${FILES_DIR}/lorien/install-lorien"
+}
+
 install_rodeo() {
     if $DRY_RUN; then run "download and verify the latest rodeo .rpm, then dnf install it"; return 0; fi
     local tmp rpm rc=0
@@ -1160,6 +1169,7 @@ main() {
     $INSTALL_LFK       && step "Install lfk"             install_lfk
     $INSTALL_RODEO     && step "Install rodeo"           install_rodeo
     $INSTALL_TERMIDE   && step "Install termide"         install_termide
+    $INSTALL_LORIEN    && step "Install Lorien"          install_lorien
     $INSTALL_LUCIOLE   && step "Install Luciole"         install_luciole
     $INSTALL_JETBRAINS_TOOLBOX && step "Install JetBrains Toolbox" install_jetbrains_toolbox
     step "Remove unwanted packages"      remove_packages

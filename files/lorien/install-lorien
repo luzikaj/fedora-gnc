@@ -1,0 +1,44 @@
+#!/bin/bash
+# install-lorien: install Lorien (infinite-canvas drawing and note-taking app)
+# from its GitHub release into /opt/lorien, with the `lorien` command and a
+# launcher entry. The release has no checksum file, so this one is pinned to a
+# version and its sha256; bump both for a newer release. Run with sudo.
+set -euo pipefail
+VERSION=0.6.0
+SHA256=e2bba60eb94c305a896b65c869d297e6644fe7a8056eb2baf5c79797141e8388
+URL="https://github.com/mbrlabs/Lorien/releases/download/v$VERSION/Lorien_v${VERSION}_Linux.tar.xz"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+DEST=/opt/lorien
+
+[[ $EUID -eq 0 ]] || { echo "run it with sudo" >&2; exit 1; }
+[[ "$(uname -m)" == x86_64 ]] || { echo "Lorien has an x86_64 Linux build only" >&2; exit 1; }
+if [[ "$(cat "$DEST/VERSION" 2>/dev/null)" == "$VERSION" && ${1:-} != --force ]]; then
+    echo "Lorien $VERSION is already installed"; exit 0
+fi
+
+# The X11 libraries it uses (most desktops have them already).
+need=()
+command -v rpm >/dev/null && for p in libXcursor libXinerama libXrandr libXi libglvnd-glx; do rpm -q "$p" &>/dev/null || need+=("$p"); done
+((${#need[@]} == 0)) || dnf install -y --skip-unavailable "${need[@]}" || echo "some X11 libraries didn't install; Lorien may not start" >&2
+
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+curl -fL --retry 3 --progress-bar -o "$tmp/lorien.tar.xz" "$URL"
+[[ "$(sha256sum "$tmp/lorien.tar.xz" | cut -d' ' -f1)" == "$SHA256" ]] \
+    || { echo "checksum mismatch for Lorien $VERSION; not installing" >&2; exit 1; }
+tar -xJf "$tmp/lorien.tar.xz" -C "$tmp"
+src="$tmp/Lorien_v${VERSION}_Linux"
+[[ -x $src/Lorien.x86_64 && -f $src/Lorien.pck ]] || { echo "unexpected archive layout" >&2; exit 1; }
+
+rm -rf "$DEST.new"; mkdir -p "$DEST.new"
+install -m 755 "$src/Lorien.x86_64" "$DEST.new/Lorien.x86_64"
+install -m 644 "$src/Lorien.pck" "$DEST.new/Lorien.pck"
+echo "$VERSION" > "$DEST.new/VERSION"
+rm -rf "$DEST"; mv "$DEST.new" "$DEST"
+
+# Godot finds Lorien.pck next to the program, so start it from there.
+printf '#!/bin/sh\nexec /opt/lorien/Lorien.x86_64 "$@"\n' > /usr/local/bin/lorien
+chmod 755 /usr/local/bin/lorien
+install -D -m 644 "$HERE/lorien.svg" /usr/share/icons/hicolor/scalable/apps/lorien.svg
+install -D -m 644 "$HERE/lorien.desktop" /usr/share/applications/lorien.desktop
+command -v restorecon >/dev/null && restorecon -R "$DEST" /usr/local/bin/lorien 2>/dev/null || true
+echo "Lorien $VERSION installed: launcher (\"lorien\") or the lorien command"

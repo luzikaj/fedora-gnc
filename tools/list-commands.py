@@ -29,6 +29,7 @@ DOC = {
     "gnc-windows": "niri.md#finding-a-window",
     "install-lfk": "lfk.md",
     "install-passenger": "passenger.md",
+    "install-lorien": "lorien.md",
     "gnc-nvidia": "niri.md#nvidia-cards-and-video-codecs",
     "gnc-rust": "rust.md",
     "gnc-resolve": "resolve.md",
@@ -52,6 +53,7 @@ ROOT_NOTE = {
     "install-jetbrains-toolbox": "yes (run with sudo)",
     "install-lfk": "yes (run with sudo)",
     "install-passenger": "no, run it as you (asks for sudo only for missing libraries)",
+    "install-lorien": "yes (run with sudo)",
 }
 # Started by themselves (not by you).
 AUTO = {
@@ -86,11 +88,13 @@ SUMMARY = {
     "install-jetbrains-toolbox": "install / update JetBrains Toolbox (checksum-verified)",
     "install-lfk": "install / update lfk (checksum-verified)",
     "install-passenger": "install Passenger, the C# / .NET IDE, for you (checksum-verified)",
+    "install-lorien": "install / update Lorien, the infinite-canvas drawing app (sha256-pinned)",
 }
 INSTALLED_AT = {
     "install-jetbrains-toolbox": "the kit's `files/jetbrains/` (not on the PATH)",
     "install-lfk": "the kit's `files/lfk/` (not on the PATH)",
     "install-passenger": "the kit's `files/passenger/` (not on the PATH)",
+    "install-lorien": "the kit's `files/lorien/` (not on the PATH)",
 }
 
 

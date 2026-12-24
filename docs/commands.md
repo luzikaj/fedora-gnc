@@ -37,6 +37,7 @@ CI checks this page is current.
 | [`gnc-windows`](#gnc-windows) | find any open window by typing, jump to it | Mod + . | no |  |
 | [`install-jetbrains-toolbox`](#install-jetbrains-toolbox) | install / update JetBrains Toolbox (checksum-verified) |  | yes (run with sudo) |  |
 | [`install-lfk`](#install-lfk) | install / update lfk (checksum-verified) |  | yes (run with sudo) |  |
+| [`install-lorien`](#install-lorien) | install / update Lorien, the infinite-canvas drawing app (sha256-pinned) |  | yes (run with sudo) |  |
 | [`install-luciole`](#install-luciole) | install or upgrade Luciole, Noctalia's file manager (and |  | no |  |
 | [`install-passenger`](#install-passenger) | install Passenger, the C# / .NET IDE, for you (checksum-verified) |  | no, run it as you (asks for sudo only for missing libraries) |  |
 | [`install-rodeo`](#install-rodeo) | install or upgrade rodeo (two-panel file manager, Midnight |  | no |  |
@@ -675,6 +676,17 @@ Installed as the kit's `files/lfk/` (not on the PATH). More in [lfk.md](lfk.md).
 ```
 install-lfk: install or upgrade lfk (Kubernetes TUI) from its latest GitHub
 release .rpm, verified against the release's checksums.txt. Run with sudo.
+```
+
+## install-lorien
+
+Installed as the kit's `files/lorien/` (not on the PATH). More in [lorien.md](lorien.md).
+
+```
+install-lorien: install Lorien (infinite-canvas drawing and note-taking app)
+from its GitHub release into /opt/lorien, with the `lorien` command and a
+launcher entry. The release has no checksum file, so this one is pinned to a
+version and its sha256; bump both for a newer release. Run with sudo.
 ```
 
 ## install-luciole

@@ -8,6 +8,9 @@ Newest first. Note what changed and why; the ISO name carries the build date.
   excalidraw.com as an app window (Chrome, else Brave / Chromium). docs/excalidraw.md.
 - New `gnc-obsidian excalidraw`: the Excalidraw plugin for Obsidian, into every
   vault (or the ones you name), turned on. `gnc-obsidian` lists your vaults.
+- New: **Lorien**, an infinite canvas for drawing and handwritten notes
+  (launcher: "lorien"). Release 0.6.0 into /opt/lorien, checked against a
+  pinned sha256. docs/lorien.md.
 
 ## 2026-12-23
 - New `gnc-steam`: Steam on demand. `gnc-steam` shows what's there,

@@ -80,7 +80,7 @@ else
 fi
 
 # ------------------------------------------------------------------ 2. development
-step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, rodeo, termide, Passenger, yazi, Helix, Geany, virt-manager; Helium, Rune and Mango removed"
+step "2/10  Development tools: Python 3, .NET 10, JetBrains Toolbox, lfk, rodeo, termide, Lorien, Passenger, yazi, Helix, Geany, virt-manager; Helium, Rune and Mango removed"
 run sudo dnf $DNF_SKIP install -y --skip-unavailable python3 python3-devel python3-pip pipx uv dotnet-sdk-10.0 \
     libXtst libXi libXrender xcb-util-keysyms gtk3 curl jq
 if $DRY; then
@@ -136,6 +136,14 @@ else
 fi
 [[ -e "$HOME/.config/termide/config.toml" ]] || put "$F/termide/config.toml" "$HOME/.config/termide/config.toml"
 ok "termide: Ctrl + p for every action, Ctrl + F-keys for panels (docs: termide.md)"
+
+# Lorien: infinite-canvas drawing and notes (pinned release, sha256-checked)
+if $DRY; then
+    printf '    [dry-run] install Lorien in /opt/lorien if it is missing or older\n'
+else
+    sudo bash "$F/lorien/install-lorien" || warn "Lorien didn't install; run files/lorien/install-lorien with sudo later"
+fi
+ok "Lorien: launcher \"lorien\" (docs: lorien.md)"
 
 # Passenger: C# / .NET IDE, installed for you once; it updates itself after that
 if $DRY; then
