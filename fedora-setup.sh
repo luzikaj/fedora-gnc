@@ -234,6 +234,12 @@ SYSTEM_FILES=(
     # installed for every user so each machine has the same lessons
     "bin/gnc-learn|/usr/local/bin/gnc-learn"
     "learn/onehand-learn.desktop|/usr/share/applications/onehand-learn.desktop"
+    # Excalidraw (whiteboard): excalidraw.com in its own app window (launcher: "excal")
+    "excalidraw/excalidraw|/usr/local/bin/excalidraw"
+    "excalidraw/excalidraw.desktop|/usr/share/applications/excalidraw.desktop"
+    "excalidraw/excalidraw.png|/usr/share/icons/hicolor/180x180/apps/excalidraw.png"
+    # Obsidian plugins into your vaults (gnc-obsidian excalidraw)
+    "bin/gnc-obsidian|/usr/local/bin/gnc-obsidian"
     "learn/trainer.html|/usr/local/share/onehand/learn/trainer.html"
     "learn/cheat-sheets.pdf|/usr/local/share/onehand/learn/cheat-sheets.pdf"
     "learn/niri-tutorial.pdf|/usr/local/share/onehand/learn/niri-tutorial.pdf"

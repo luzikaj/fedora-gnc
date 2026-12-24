@@ -353,6 +353,11 @@ put "$F/dojo/onehand-dojo.desktop" /usr/share/applications/onehand-dojo.desktop 
 # gnc-learn: every tutorial in one menu, the same on every machine
 put "$F/bin/gnc-learn" /usr/local/bin/gnc-learn sudo 755
 put "$F/learn/onehand-learn.desktop" /usr/share/applications/onehand-learn.desktop sudo
+# Excalidraw: excalidraw.com in its own app window
+put "$F/excalidraw/excalidraw" /usr/local/bin/excalidraw sudo 755
+put "$F/excalidraw/excalidraw.desktop" /usr/share/applications/excalidraw.desktop sudo
+put "$F/excalidraw/excalidraw.png" /usr/share/icons/hicolor/180x180/apps/excalidraw.png sudo
+put "$F/bin/gnc-obsidian" /usr/local/bin/gnc-obsidian sudo 755
 for f in trainer.html cheat-sheets.pdf niri-tutorial.pdf nvim-tutor.txt helix-tutor.txt; do
     put "$F/learn/$f" "/usr/local/share/onehand/learn/$f" sudo
 done

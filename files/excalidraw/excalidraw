@@ -1,0 +1,11 @@
+#!/bin/bash
+# excalidraw: Excalidraw (hand-drawn style whiteboard) in its own app window.
+# Excalidraw has no Linux app: its makers keep only the web version, which
+# works offline once opened. This opens excalidraw.com without browser tabs or
+# bars, in Chrome (or Brave / Chromium); drawings stay in that browser.
+# Files: Ctrl + O opens a .excalidraw file, Ctrl + S saves one.
+URL=https://excalidraw.com
+for b in google-chrome-stable google-chrome brave-browser chromium-browser chromium; do
+    command -v "$b" >/dev/null && exec "$b" --app="$URL" --class=excalidraw "$@"
+done
+exec xdg-open "$URL"

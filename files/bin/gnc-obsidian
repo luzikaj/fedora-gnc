@@ -1,0 +1,108 @@
+#!/bin/bash
+# gnc-obsidian: Obsidian plugins the kit knows, put into your vaults.
+#
+#   gnc-obsidian                      your vaults and which kit plugins they have
+#   gnc-obsidian excalidraw [VAULT…]  the Excalidraw plugin (draw .excalidraw
+#                                     files inside notes) into those vaults, or
+#                                     into every vault Obsidian knows
+#
+# A plugin lives inside each vault (.obsidian/plugins/). This downloads its
+# latest release from GitHub, the same files Obsidian's own plugin browser
+# gets, and turns it on. Afterwards Obsidian updates it (Settings → Community
+# plugins → Check for updates). Run it as you, with Obsidian closed.
+
+set -uo pipefail
+B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; O=$'\e[0m'
+die()  { printf '%s✗%s %s\n' "$R" "$O" "$*" >&2; exit 1; }
+ok()   { printf '%s✓%s %s\n' "$G" "$O" "$*"; }
+warn() { printf '%s!%s %s\n' "$Y" "$O" "$*"; }
+usage() { sed -n '2,12s/^# \{0,1\}//p' "$0"; }
+
+# plugin name -> GitHub repo, plugin id
+declare -A REPO=([excalidraw]=zsviczian/obsidian-excalidraw-plugin)
+declare -A ID=([excalidraw]=obsidian-excalidraw-plugin)
+
+[[ $EUID -eq 0 ]] && die "Run it as you, not with sudo (plugins go into your vaults)."
+command -v python3 >/dev/null || die "python3 is missing"
+
+vaults() {   # every vault Obsidian knows (Flatpak or not), one path per line
+    local f
+    for f in "$HOME/.var/app/md.obsidian.Obsidian/config/obsidian/obsidian.json" \
+             "${XDG_CONFIG_HOME:-$HOME/.config}/obsidian/obsidian.json"; do
+        [[ -r $f ]] && python3 -I -c '
+import json, sys
+for v in json.load(open(sys.argv[1])).get("vaults", {}).values():
+    if v.get("path"): print(v["path"])' "$f" 2>/dev/null
+    done | sort -u
+}
+
+has_plugin() { [[ -f $1/.obsidian/plugins/$2/manifest.json ]]; }
+
+status() {
+    local v n=0 p
+    while IFS= read -r v; do
+        [[ -n $v ]] || continue
+        n=$((n + 1))
+        printf '%s%s%s\n' "$B" "$v" "$O"
+        [[ -d $v ]] || { warn "  folder isn't there (moved, or on a drive that's not mounted)"; continue; }
+        for p in "${!ID[@]}"; do
+            if has_plugin "$v" "${ID[$p]}"; then ok "  $p"; else echo "  - $p: gnc-obsidian $p"; fi
+        done
+    done < <(vaults)
+    ((n)) || echo "Obsidian knows no vaults yet: open Obsidian and create or open one first."
+}
+
+install_plugin() {   # $1 = plugin name, rest = vault folders
+    local name="$1" repo="${REPO[$1]}" id="${ID[$1]}" v dest f
+    shift
+    local list=("$@")
+    if ((${#list[@]} == 0)); then
+        mapfile -t list < <(vaults)
+        ((${#list[@]})) || die "Obsidian knows no vaults yet: open one in Obsidian first, or give its folder: gnc-obsidian $name ~/Notes"
+    fi
+    pgrep -xi obsidian >/dev/null && warn "Obsidian is running: close it first, or it may turn the plugin off again when it quits."
+
+    TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+    local tmp="$TMP"
+    echo "Downloading the $name plugin (latest release of $repo)…"
+    for f in manifest.json main.js styles.css; do
+        curl -fsSL --retry 3 -o "$tmp/$f" "https://github.com/$repo/releases/latest/download/$f" \
+            || { [[ $f == styles.css ]] && rm -f "$tmp/$f"; } || die "Couldn't download $f"
+    done
+    python3 -I -c 'import json,sys; m=json.load(open(sys.argv[1])); sys.exit(m.get("id")!=sys.argv[2])' \
+        "$tmp/manifest.json" "$id" || die "The download isn't the $name plugin; nothing installed."
+    local version; version="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$tmp/manifest.json")"
+
+    for v in "${list[@]}"; do
+        v="${v%/}"
+        [[ -d $v ]] || { warn "$v: no such folder, skipped"; continue; }
+        [[ -d $v/.obsidian ]] || { warn "$v: not an Obsidian vault (no .obsidian folder), skipped"; continue; }
+        dest="$v/.obsidian/plugins/$id"
+        mkdir -p "$dest" && cp "$tmp"/* "$dest/" || { warn "$v: couldn't copy the plugin"; continue; }
+        # Turn it on: its id in the vault's list of enabled plugins.
+        python3 -I - "$v/.obsidian/community-plugins.json" "$id" <<'PY' || { warn "$v: couldn't turn it on (do it in Settings → Community plugins)"; continue; }
+import json, os, sys
+path, pid = sys.argv[1], sys.argv[2]
+on = []
+if os.path.exists(path):
+    with open(path) as f:
+        on = json.load(f)
+if pid not in on:
+    on.append(pid)
+    with open(path, "w") as f:
+        json.dump(on, f, indent=2)
+PY
+        ok "$name $version → $v"
+    done
+    echo
+    echo "In Obsidian, once per vault: Settings → Community plugins → ${B}Turn on community plugins${O}"
+    echo "(Obsidian asks this itself before running any plugin). Then: a new drawing with"
+    echo "Ctrl + P → \"Excalidraw: Create new drawing\"."
+}
+
+case "${1:-status}" in
+    status) status ;;
+    excalidraw) shift; install_plugin excalidraw "$@" ;;
+    -h|--help|help) usage ;;
+    *) usage >&2; exit 2 ;;
+esac

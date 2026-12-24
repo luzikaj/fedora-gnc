@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Excalidraw
+GenericName=Whiteboard
+Comment=Sketch diagrams that look hand-drawn
+Exec=/usr/local/bin/excalidraw
+Icon=/usr/share/icons/hicolor/180x180/apps/excalidraw.png
+Terminal=false
+Categories=Graphics;Office;
+Keywords=whiteboard;diagram;sketch;drawing;draw;
+StartupWMClass=excalidraw

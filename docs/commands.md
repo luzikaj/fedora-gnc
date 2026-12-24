@@ -19,6 +19,7 @@ CI checks this page is current.
 | [`gnc-login`](#gnc-login) | the login screen: the kit's (greetd: Noctalia or text) or back to SDDM / GDM |  | asks for sudo itself; run it as you |  |
 | [`gnc-monitors`](#gnc-monitors) | screen layout for niri (main / second screen, workspaces) |  | no | `--login` at every niri login |
 | [`gnc-nvidia`](#gnc-nvidia) | NVIDIA's driver for this card, GPU video decoding, full codecs, niri's VRAM fix |  | `install`, `codecs`, `undo` ask for sudo themselves; run it as you |  |
+| [`gnc-obsidian`](#gnc-obsidian) | Obsidian plugins into your vaults: the Excalidraw plugin |  | no, run it as you (plugins go into your vaults) |  |
 | [`gnc-resolve`](#gnc-resolve) | DaVinci Resolve from Blackmagic's download, with the libraries and fixes Fedora needs |  | `install`, `fix`, `undo` ask for sudo themselves; run it as you |  |
 | [`gnc-rust`](#gnc-rust) | Rust on demand: rustup, rust-analyzer in every editor, bacon beside the editor, mold |  | `install` asks for sudo itself (dnf); run it as you |  |
 | [`gnc-search`](#gnc-search) | find any file on your disks by typing part of its name (fzf) |  | no |  |
@@ -314,6 +315,24 @@ current one (akmod-nvidia); GTX 9xx / 10xx and Volta the last one for them
 Secure Boot on: the akmods signing key is enrolled too (a password now, then
 "Enroll MOK" on the blue screen at the next boot). Every dnf run takes a
 snapshot first, so `gnc-snapshots undo` also takes it back.
+```
+
+## gnc-obsidian
+
+Installed as `/usr/local/bin/gnc-obsidian`. More in [excalidraw.md](excalidraw.md#in-obsidian).
+
+```
+gnc-obsidian: Obsidian plugins the kit knows, put into your vaults.
+
+  gnc-obsidian                      your vaults and which kit plugins they have
+  gnc-obsidian excalidraw [VAULT…]  the Excalidraw plugin (draw .excalidraw
+                                    files inside notes) into those vaults, or
+                                    into every vault Obsidian knows
+
+A plugin lives inside each vault (.obsidian/plugins/). This downloads its
+latest release from GitHub, the same files Obsidian's own plugin browser
+gets, and turns it on. Afterwards Obsidian updates it (Settings → Community
+plugins → Check for updates). Run it as you, with Obsidian closed.
 ```
 
 ## gnc-resolve

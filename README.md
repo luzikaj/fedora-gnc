@@ -179,6 +179,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 | Terminal | Ghostty + fish (autosuggestions, `z`, fzf; Starship prompt with git status, Kubernetes context and time); copy/paste without Shift; foot as a fallback |
 | Editors | LazyVim (Neovim), Zed and Helix with the same keys; Geany (light IDE, Alt keys moved to Ctrl); Fresh; VS Code (its own keys) |
 | Passwords | KeePassXC, Mod + F7 ([keepassxc.md](docs/keepassxc.md)) |
+| Whiteboard | Excalidraw in its own window, from the launcher ([excalidraw.md](docs/excalidraw.md)) |
 | To-do lists | TickTick, from the launcher ([ticktick.md](docs/ticktick.md)); synced and shared, Android app too |
 | Network | OpenConnect VPN (Cisco AnyConnect and others) through NetworkManager ([vpn.md](docs/vpn.md)) |
 | Development | Python 3 (pipx, uv), .NET 10 SDK, Rust on demand (`gnc-rust install`: rustup, bacon, mold; [rust.md](docs/rust.md)), JetBrains Toolbox, Passenger (C# / .NET IDE, [passenger.md](docs/passenger.md)), lazygit, k9s, lfk, AWS CLI, Claude Code |

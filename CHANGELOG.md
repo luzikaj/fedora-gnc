@@ -2,6 +2,13 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-24
+- New: **Excalidraw** (whiteboard, hand-drawn look) in its own window, from the
+  launcher ("excal") or `excalidraw`. It has no Linux app, so it's
+  excalidraw.com as an app window (Chrome, else Brave / Chromium). docs/excalidraw.md.
+- New `gnc-obsidian excalidraw`: the Excalidraw plugin for Obsidian, into every
+  vault (or the ones you name), turned on. `gnc-obsidian` lists your vaults.
+
 ## 2026-12-23
 - New `gnc-steam`: Steam on demand. `gnc-steam` shows what's there,
   `gnc-steam install` puts in Steam (RPM Fusion), the 32-bit graphics libraries

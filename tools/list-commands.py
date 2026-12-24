@@ -33,6 +33,7 @@ DOC = {
     "gnc-rust": "rust.md",
     "gnc-resolve": "resolve.md",
     "gnc-steam": "niri.md#steam",
+    "gnc-obsidian": "excalidraw.md#in-obsidian",
     "gnc-storage": "niri.md#how-full-the-disks-are",
     "gnc-search": "ghostty-fish.md#finding-files-on-every-disk",
 }
@@ -47,6 +48,7 @@ ROOT_NOTE = {
     "gnc-rust": "`install` asks for sudo itself (dnf); run it as you",
     "gnc-resolve": "`install`, `fix`, `undo` ask for sudo themselves; run it as you",
     "gnc-steam": "`install` asks for sudo itself (dnf); run it as you",
+    "gnc-obsidian": "no, run it as you (plugins go into your vaults)",
     "install-jetbrains-toolbox": "yes (run with sudo)",
     "install-lfk": "yes (run with sudo)",
     "install-passenger": "no, run it as you (asks for sudo only for missing libraries)",
@@ -80,6 +82,7 @@ SUMMARY = {
     "gnc-rust": "Rust on demand: rustup, rust-analyzer in every editor, bacon beside the editor, mold",
     "gnc-resolve": "DaVinci Resolve from Blackmagic's download, with the libraries and fixes Fedora needs",
     "gnc-steam": "Steam on demand, with the 32-bit libraries and NVIDIA driver it needs",
+    "gnc-obsidian": "Obsidian plugins into your vaults: the Excalidraw plugin",
     "install-jetbrains-toolbox": "install / update JetBrains Toolbox (checksum-verified)",
     "install-lfk": "install / update lfk (checksum-verified)",
     "install-passenger": "install Passenger, the C# / .NET IDE, for you (checksum-verified)",
