@@ -259,6 +259,8 @@ SYSTEM_FILES=(
     "bin/gnc-resolve|/usr/local/bin/gnc-resolve"
     # Steam on demand, with the 32-bit libraries it needs (gnc-steam install)
     "bin/gnc-steam|/usr/local/bin/gnc-steam"
+    # Dictation with Voxtype (Mod + c / i): gnc-dictate install sets it up
+    "bin/gnc-dictate|/usr/local/bin/gnc-dictate"
     "bin/gnc-speech|/usr/local/bin/gnc-speech"
     # Snapshots before/after every dnf change, hourly for /home (set up on first boot)
     "bin/gnc-snapshots|/usr/local/bin/gnc-snapshots"
@@ -329,6 +331,10 @@ INSTALL_TERMIDE=true
 # Lorien (infinite-canvas drawing and notes, MIT): its GitHub release into
 # /opt/lorien, checksum-pinned, with a launcher entry (files/lorien/install-lorien).
 INSTALL_LORIEN=true
+
+# Voxtype (offline Whisper dictation, Mod + c): its signed release RPM (about
+# 530 MB), the multilingual "small" model (about 470 MB) and its user service.
+INSTALL_VOXTYPE=true
 
 # Passenger (free C# / .NET IDE, like Visual Studio; uses the .NET SDK above):
 # its latest GitHub release, checksum-verified, installed for you in
@@ -563,6 +569,11 @@ install_user_files() {
     # yazi's two-pane plugin (split-tabs: F3 on / off, F5 copy, F6 move)
     if $DRY_RUN; then run "download yazi's two-pane plugin (split-tabs)"
     else bash "${FILES_DIR}/yazi/install-plugins.sh" &>>"$LOG_FILE" || warn "yazi's two-pane plugin didn't download; gnc-update kit later"; fi
+    # Voxtype dictation (Mod + c), per user: RPM, model, service
+    if $INSTALL_VOXTYPE; then
+        if $DRY_RUN; then run "install Voxtype (signed RPM), its model and service: gnc-dictate install"
+        else GNC_YES=1 bash "${FILES_DIR}/bin/gnc-dictate" install &>>"$LOG_FILE" || warn "Voxtype didn't install; run gnc-dictate install later"; fi
+    fi
     # Passenger (C# / .NET IDE), per user; it updates itself afterwards
     if $INSTALL_PASSENGER; then
         if $DRY_RUN; then run "download, verify and install Passenger in ~/.local/opt/passenger"

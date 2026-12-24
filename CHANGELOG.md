@@ -3,6 +3,12 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-24
+- Dictation is now **Voxtype** (Whisper, offline): Mod + c starts, Mod + c
+  again or Mod + i stops and types the text in, Polish or English. Better
+  recognition and the text appears at once (Speech Note recognised less and
+  was slow to type). New `gnc-dictate` (status / install / undo); setup and
+  `gnc-update` install Voxtype's signed RPM, the "small" model and its
+  service. Speech Note keeps reading aloud (Mod + a / x). docs/dictation.md.
 - New: **Excalidraw** (whiteboard, hand-drawn look) in its own window, from the
   launcher ("excal") or `excalidraw`. It has no Linux app, so it's
   excalidraw.com as an app window (Chrome, else Brave / Chromium). docs/excalidraw.md.

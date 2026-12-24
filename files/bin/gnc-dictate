@@ -1,0 +1,167 @@
+#!/bin/bash
+# gnc-dictate: dictation with Voxtype (Whisper, offline) into the focused window.
+#
+#   gnc-dictate              start dictating, or stop and type the text (Mod + c)
+#   gnc-dictate stop         stop and type the text (Mod + i)
+#   gnc-dictate status       Voxtype, its service, model and settings
+#   gnc-dictate install      install Voxtype, the model and the service (asks first)
+#   gnc-dictate undo         remove Voxtype; Mod + c goes back to Speech Note
+#
+# Voxtype types with wtype, so Polish letters come out right whatever the
+# keyboard layout. Settings: ~/.config/voxtype/config.toml (the kit writes
+# Polish + English and the multilingual "small" model; for better accuracy on
+# a strong machine: model = "medium", then gnc-dictate install again).
+# Without Voxtype, Mod + c / i still use Speech Note (gnc-speech).
+
+set -uo pipefail
+B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; O=$'\e[0m'
+die()  { printf '%s✗%s %s\n' "$R" "$O" "$*" >&2; exit 1; }
+ok()   { printf '%s✓%s %s\n' "$G" "$O" "$*"; }
+warn() { printf '%s!%s %s\n' "$Y" "$O" "$*"; }
+step() { printf '\n%s==> %s%s\n' "$B" "$*" "$O"; }
+ask()  { [[ ${GNC_YES:-} == 1 ]] && return 0; local a; read -r -p "$1 [y/N] " a; [[ $a == [yYtT]* ]]; }
+usage() { sed -n '2,16s/^# \{0,1\}//p' "$0"; }
+
+REPO=peteonrails/voxtype
+# The key Voxtype's release builds are signed with (docs: website/news).
+KEY=9CCF7915B750CAE8B095ED1AA3FC9F33FD209279
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/voxtype/config.toml"
+MODEL=small
+
+have() { command -v voxtype >/dev/null; }
+notify() { notify-send -a Dictation "$@" 2>/dev/null || true; }
+
+# ---------------------------------------------------------------- record
+record() {   # $1 = toggle | stop
+    if have; then
+        if ! systemctl --user is-active --quiet voxtype; then
+            systemctl --user start voxtype 2>/dev/null
+            sleep 1
+        fi
+        voxtype record "$1" && exit 0
+        notify "Voxtype didn't respond" "gnc-dictate status shows what's wrong"
+        exit 1
+    fi
+    # No Voxtype: Speech Note, as before.
+    command -v gnc-speech >/dev/null || { notify "No dictation installed" "gnc-dictate install"; exit 1; }
+    case $1 in
+        toggle) exec gnc-speech start-listening-active-window ;;
+        stop)   exec gnc-speech stop-listening ;;
+    esac
+}
+
+# ---------------------------------------------------------------- status
+status() {
+    if have; then
+        ok "Voxtype $(voxtype --version 2>/dev/null | awk '{print $NF}')"
+        systemctl --user is-active --quiet voxtype && ok "its service is running" \
+            || warn "its service isn't running: systemctl --user enable --now voxtype"
+        [[ -r $CONF ]] && ok "settings: $CONF ($(grep -E '^(model|language) *=' "$CONF" | tr '\n' ' '))" \
+            || warn "no settings file: gnc-dictate install writes one"
+        voxtype setup check 2>/dev/null | grep -i -E 'model|typing|wtype|audio' | sed 's/^/    /' | head -8
+    else
+        warn "Voxtype isn't installed: gnc-dictate install (Mod + c uses Speech Note until then)"
+    fi
+}
+
+# ---------------------------------------------------------------- install
+write_config() {
+    [[ -e $CONF ]] && { ok "keeping your settings: $CONF"; return 0; }
+    mkdir -p "$(dirname "$CONF")"
+    cat > "$CONF" <<EOF
+# Voxtype settings from the kit (Voxtype's defaults fill in the rest;
+# every option: /etc/voxtype/config.toml or voxtype configure).
+# Mod + c starts / stops dictating, Mod + i stops (niri runs gnc-dictate).
+
+[hotkey]
+enabled = false            # niri's keys start it, not Voxtype's own hotkey
+
+[whisper]
+model = "$MODEL"           # multilingual; "medium" is more accurate and slower
+language = ["pl", "en"]    # Polish or English, detected per dictation
+
+[output]
+mode = "type"              # typed into the window (wtype), clipboard if that fails
+EOF
+    ok "settings: $CONF (Polish + English, model $MODEL)"
+}
+
+install_voxtype() {
+    [[ $(uname -m) == x86_64 ]] || die "The kit installs Voxtype's x86_64 package only."
+    local tag ver base rpm tmp
+    # The newest release tag (not a release candidate).
+    tag="$(git ls-remote --tags --refs "https://github.com/$REPO" 2>/dev/null \
+        | sed -n 's|.*refs/tags/\(v[0-9]*\.[0-9]*\.[0-9]*\)$|\1|p' | sort -V | tail -n1)"
+    [[ -n $tag ]] || die "Couldn't reach GitHub"
+    ver="${tag#v}"
+    [[ $ver =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "Couldn't tell Voxtype's latest version (got '$tag')"
+    if have && [[ "$(rpm -q --qf '%{VERSION}' voxtype 2>/dev/null)" == "$ver" ]]; then
+        ok "Voxtype $ver is installed"; return 0
+    fi
+
+    echo "Voxtype $ver: about 530 MB to download (it holds builds for every kind of CPU and GPU)."
+    ask "Install it?" || exit 0
+    rpm="voxtype-$ver-1.x86_64.rpm"
+    base="https://github.com/$REPO/releases/download/$tag"
+    tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+
+    step "Downloading $rpm"
+    curl -fL --retry 3 --progress-bar -o "$tmp/$rpm" "$base/$rpm" || die "Download failed"
+    curl -fsSL --retry 3 -o "$tmp/$rpm.asc" "$base/$rpm.asc" || die "Couldn't get its signature"
+
+    step "Checking the signature (key ${KEY: -16})"
+    export GNUPGHOME="$tmp/gnupg"; mkdir -m 700 "$GNUPGHOME"
+    local server got=false
+    for server in hkps://keyserver.ubuntu.com hkps://keys.openpgp.org; do
+        gpg --batch -q --keyserver "$server" --recv-keys "$KEY" 2>/dev/null && { got=true; break; }
+    done
+    $got || die "Couldn't fetch Voxtype's signing key from a keyserver; nothing installed."
+    # VALIDSIG <signing key> … <primary key>: one of them must be the pinned key.
+    gpg --batch --status-fd 1 --verify "$tmp/$rpm.asc" "$tmp/$rpm" 2>/dev/null \
+        | awk -v k="$KEY" '$2=="VALIDSIG" && ($3==k || $NF==k) {f=1} END {exit !f}' \
+        || die "The signature doesn't match Voxtype's key; nothing installed."
+    ok "signed by Voxtype's release key"
+    unset GNUPGHOME
+
+    step "Installing"
+    sudo dnf install -y "$tmp/$rpm" wtype wl-clipboard pipewire-alsa libnotify \
+        || die "dnf couldn't install Voxtype (see above)"
+}
+
+install_all() {
+    [[ $EUID -eq 0 ]] && die "Run it as you, not with sudo (it asks for sudo itself)."
+    install_voxtype
+    have || die "voxtype isn't on the PATH after installing"
+
+    step "Settings"
+    write_config
+
+    local m; m="$(sed -n 's/^model *= *"\([^"]*\)".*/\1/p' "$CONF" | head -1)"
+    step "Speech model: ${m:-$MODEL} (downloaded once, checked by Voxtype)"
+    voxtype setup --download --model "${m:-$MODEL}" --no-post-install \
+        || die "The model didn't download (see above)"
+
+    step "Service (waits in the background, so dictation starts at once)"
+    systemctl --user enable voxtype >/dev/null 2>&1 || warn "Couldn't enable its service"
+    systemctl --user restart voxtype || warn "Its service didn't start: voxtype -v daemon shows why"
+
+    printf '\n%sDONE%s Mod + c: talk, Mod + c again (or Mod + i): the text is typed in.\n' "$G$B" "$O"
+}
+
+undo() {
+    have || { echo "Voxtype isn't installed; nothing to undo."; exit 0; }
+    ask "Remove Voxtype? (Mod + c goes back to Speech Note; models and settings stay)" || exit 0
+    systemctl --user disable --now voxtype 2>/dev/null
+    sudo dnf remove -y voxtype || die "dnf couldn't remove it"
+    echo "Removed. Models: ~/.local/share/voxtype (delete to free the space); settings: $CONF"
+}
+
+case "${1:-toggle}" in
+    toggle|start) record toggle ;;
+    stop)    record stop ;;
+    status)  status ;;
+    install) install_all ;;
+    undo)    undo ;;
+    -h|--help|help) usage ;;
+    *) usage >&2; exit 2 ;;
+esac

@@ -1,4 +1,8 @@
-# Speech Note: dictation and reading aloud
+# Speech Note: reading aloud (and backup dictation)
+
+> **Dictation is now Voxtype** ([dictation.md](dictation.md)): Mod + c and
+> Mod + i use it when it's installed. Speech Note reads the clipboard aloud
+> (Mod + a / x), and dictates only on a machine without Voxtype.
 
 Speech Note (from Flathub) turns speech into text and text into speech,
 **offline**, on your own computer. In One-Handed Fedora Remix it types dictated text

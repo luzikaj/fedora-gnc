@@ -10,6 +10,7 @@ CI checks this page is current.
 |---|---|---|---|---|
 | [`gnc-bootscreen`](#gnc-bootscreen) | the boot screen: the kit's logo on dark blue, or Fedora's |  | asks for sudo itself |  |
 | [`gnc-breaks`](#gnc-breaks) | break reminders for the working hand; pause, status, a break now | Mod + , (`pause`) | no | `daemon` at every niri login |
+| [`gnc-dictate`](#gnc-dictate) | dictation with Voxtype (Whisper, offline) into the focused window | Mod + c, Mod + i (`stop`) | no |  |
 | [`gnc-dojo`](#gnc-dojo) | hands-on niri lessons, checked live (two screens; one-screen course by itself) |  | no |  |
 | [`gnc-dojo-solo`](#gnc-dojo-solo) | the one-screen (laptop) niri lessons |  | no |  |
 | [`gnc-drives`](#gnc-drives) | mount your internal data drives at every boot, without a |  | no |  |
@@ -26,7 +27,7 @@ CI checks this page is current.
 | [`gnc-second-screen`](#gnc-second-screen) | send a window to the second screen and back; sleep / wake it | Mod + End (`send`), Mod + q (`toggle`) | no |  |
 | [`gnc-shell`](#gnc-shell) | switch the desktop shell between Dux and Noctalia |  | no |  |
 | [`gnc-snapshots`](#gnc-snapshots) | Btrfs snapshots: list, undo an update, get back a file |  | `setup`, `undo` (sudo); `list` / `files` work as you (wheel group) | `setup` once (onehand-snapshots-setup.service); `dnf-pre` / `dnf-post` by dnf |
-| [`gnc-speech`](#gnc-speech) | send an action to Speech Note (what Mod + c / i / a / x run) | Mod + c (`start-listening-active-window`), Mod + i (`stop-listening`), Mod + a (`start-reading-clipboard`), Mod + x (`cancel`) | no |  |
+| [`gnc-speech`](#gnc-speech) | send an action to Speech Note (what Mod + c / i / a / x run) | Mod + a (`start-reading-clipboard`), Mod + x (`cancel`) | no |  |
 | [`gnc-steam`](#gnc-steam) | Steam on demand, with the 32-bit libraries and NVIDIA driver it needs |  | `install` asks for sudo itself (dnf); run it as you |  |
 | [`gnc-storage`](#gnc-storage) | how full your disks are, in one table (size, used, free, a bar) |  | no |  |
 | [`gnc-terminal`](#gnc-terminal) | Ghostty, or foot when Ghostty can't start (VMs) | Mod + Enter | no |  |
@@ -93,6 +94,28 @@ Settings (in ~/.config/environment.d/onehand.conf, then log in again):
   ONEHAND_LONG_BREAK_EVERY=3      every Nth break is a long one (0 = never)
   ONEHAND_LONG_BREAK_MINUTES=5    length of a long break
   ONEHAND_BREAK_PAUSE_MINUTES=60  how long Mod + , pauses them
+```
+
+## gnc-dictate
+
+Installed as `/usr/local/bin/gnc-dictate`.
+
+Key: Mod + c, Mod + i (`stop`).
+
+```
+gnc-dictate: dictation with Voxtype (Whisper, offline) into the focused window.
+
+  gnc-dictate              start dictating, or stop and type the text (Mod + c)
+  gnc-dictate stop         stop and type the text (Mod + i)
+  gnc-dictate status       Voxtype, its service, model and settings
+  gnc-dictate install      install Voxtype, the model and the service (asks first)
+  gnc-dictate undo         remove Voxtype; Mod + c goes back to Speech Note
+
+Voxtype types with wtype, so Polish letters come out right whatever the
+keyboard layout. Settings: ~/.config/voxtype/config.toml (the kit writes
+Polish + English and the multilingual "small" model; for better accuracy on
+a strong machine: model = "medium", then gnc-dictate install again).
+Without Voxtype, Mod + c / i still use Speech Note (gnc-speech).
 ```
 
 ## gnc-dojo
@@ -480,7 +503,7 @@ bigger hammer for when the system is in a mess.
 
 Installed as `/usr/local/bin/gnc-speech`.
 
-Key: Mod + c (`start-listening-active-window`), Mod + i (`stop-listening`), Mod + a (`start-reading-clipboard`), Mod + x (`cancel`).
+Key: Mod + a (`start-reading-clipboard`), Mod + x (`cancel`).
 
 ```
 gnc-speech: send an action to Speech Note (what Mod + c / i / a / x run).

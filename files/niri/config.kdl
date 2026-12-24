@@ -31,7 +31,7 @@
 //   Nav cluster  Insert all shortcuts   Delete lock   PgUp previous workspace
 //                PgDn shell settings    Home other monitor   End send column
 //                to other monitor
-//   Free keys    c dictate into the window (Speech Note)   i stop dictating
+//   Free keys    c dictate into the window (Voxtype; again: stop)   i stop dictating
 //                a read the clipboard aloud   x stop reading / cancel
 //                z move the whole workspace to the other monitor
 //   Far away     F4 force-close (kills the app; deliberately a stretch)
@@ -229,11 +229,12 @@ binds {
     Mod+q    repeat=false hotkey-overlay-title="Second screen: sleep / wake [q]" { spawn "gnc-second-screen" "toggle"; }
     Mod+z    repeat=false hotkey-overlay-title="Move workspace to other monitor [z]" { move-workspace-to-monitor-next; }
 
-    // ------------------------------------------------ voice: Speech Note
-    // Dictation types into the focused window; reading speaks the clipboard.
-    // First time: open Speech Note and download a Polish speech model.
-    Mod+c repeat=false hotkey-overlay-title="Dictate into window [c]" { spawn "gnc-speech" "start-listening-active-window"; }
-    Mod+i repeat=false hotkey-overlay-title="Stop dictating [i]" { spawn "gnc-speech" "stop-listening"; }
+    // ------------------------------------------------ voice: Voxtype + Speech Note
+    // Dictation (Voxtype, Whisper): Mod + c starts, Mod + c again or Mod + i
+    // stops and types the text in. Without Voxtype, gnc-dictate uses Speech Note.
+    // Reading the clipboard aloud stays with Speech Note.
+    Mod+c repeat=false hotkey-overlay-title="Dictate into window / stop [c]" { spawn "gnc-dictate"; }
+    Mod+i repeat=false hotkey-overlay-title="Stop dictating [i]" { spawn "gnc-dictate" "stop"; }
     Mod+a repeat=false hotkey-overlay-title="Read clipboard aloud [a]" { spawn "gnc-speech" "start-reading-clipboard"; }
     Mod+x repeat=false hotkey-overlay-title="Stop reading / cancel [x]" { spawn "gnc-speech" "cancel"; }
 

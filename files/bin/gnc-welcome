@@ -200,18 +200,23 @@ page_apps() {
 
 page_voice() {
     banner
-    say "${B}Dictation and read-aloud (Speech Note)${OFF}" ""
-    if ! flatpak info net.mkiol.SpeechNote >/dev/null 2>&1; then
-        say "Speech Note isn't installed yet: do \"Apps from Flathub\" first."; pause; return
+    say "${B}Dictation (Voxtype) and read-aloud (Speech Note)${OFF}" ""
+    if command -v voxtype >/dev/null; then
+        say "Dictation is ready: Voxtype, Polish + English."
+    else
+        say "Dictation (Voxtype) isn't installed yet; installing it now (about 1 GB)."
+        gnc-dictate install || say "${YEL}Not finished: run gnc-dictate install later.${OFF}"
     fi
-    say "Speech Note opens now. Once, in its settings:"
-    say " 1. Find ${B}Languages and models${OFF}, choose ${B}Polish${OFF}."
-    say " 2. Download a speech-to-text model (Whisper is good) and a voice."
-    say " 3. Set the listening mode to ${B}One sentence${OFF}: it stops by itself."
+    say "In any window:  Mod + c talk, Mod + c again (or Mod + i): the text is typed in."
     say ""
-    say "Then, in any window:  Mod + c dictate · Mod + i stop"
-    say "                      Mod + a read the clipboard aloud · Mod + x stop"
-    spawn flatpak run net.mkiol.SpeechNote
+    if flatpak info net.mkiol.SpeechNote >/dev/null 2>&1; then
+        say "For reading aloud, Speech Note opens now. Once, in its settings:"
+        say " ${B}Languages and models${OFF} → ${B}Polish${OFF} → download a voice (text-to-speech)."
+        say "Then: Mod + a reads the clipboard aloud · Mod + x stops."
+        spawn flatpak run net.mkiol.SpeechNote
+    else
+        say "Reading aloud needs Speech Note: do \"Apps from Flathub\" first."
+    fi
     done_mark voice
     pause
 }
@@ -284,7 +289,7 @@ installed_main() {
         menu "Welcome to your new system. A few one-time steps:" \
             "$(t network 'Network and Wi-Fi')" \
             "$(t apps 'Apps from Flathub')" \
-            "$(t voice 'Dictation: download the Polish model')" \
+            "$(t voice 'Dictation and a voice for reading aloud')" \
             "$(t screens 'Screens: main + second')" \
             "$(t keys 'The one-handed keys and all the tutorials')" \
             "$(t kbcheck 'Check right-handed Dvorak everywhere')" \

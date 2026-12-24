@@ -144,16 +144,16 @@ The cheat sheet has a **portrait version** for it:
 `-1080x1920` for a 1080p screen, which the BenQ is). Set it on the BenQ only in
 the shell's wallpaper settings (Mod + PgDn, per-monitor choice).
 
-## Voice (Speech Note)
+## Voice (Voxtype dictation, Speech Note reading)
 
 | Mod + | Action | Keycap |
 |---|---|---|
-| `c` | dictate into the focused window | [L] |
+| `c` | dictate into the focused window; again: stop and type it ([dictation.md](dictation.md)) | [L] |
 | `i` | stop dictating | [B] |
 | `a` | read the clipboard aloud | [F] |
 | `x` | stop reading / cancel | [C] |
 
-Details: [Speech Note](speech-note.md).
+Details: [dictation (Voxtype)](dictation.md), [Speech Note](speech-note.md) for reading aloud.
 
 ## System, audio, screenshots
 

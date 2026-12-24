@@ -25,7 +25,7 @@ The shortcuts of each tool are described in detail in [`docs/`](docs/README.md).
 | Terminal / shell | Ptyxis + bash | **Ghostty + fish** (autosuggestions, zoxide, fzf), copy/paste without Shift |
 | Editors / IDEs | GNOME Text Editor | **LazyVim** (Neovim) and **Zed**, both with one-handed keymaps; Fresh; **JetBrains Toolbox** for IntelliJ IDEA, PyCharm, Rider; **Passenger** (C# / .NET) |
 | Development | Python 3 | Python 3 with headers, **pipx** and **uv**; **.NET 10 SDK**; Rust on demand (`gnc-rust install`) |
-| Voice | None | **Speech Note**: offline dictation into any window, and read-aloud |
+| Voice | None | **Voxtype**: offline Whisper dictation into any window; **Speech Note**: read-aloud |
 | Multi-monitor | Manual | Screens detected at login; named workspaces pinned per screen; apps open on their screen |
 | Installer | GNOME live session + installer | Live session logs straight into niri; **Welcome window** with a guided install |
 | First login | GNOME Initial Setup | **Welcome checklist** (Wi-Fi, apps, dictation model, browser keys, screens, updates) |
@@ -212,6 +212,11 @@ into the ISO): Zed, Obsidian, Speech Note, Typing Tutor.
   acceleration (used by the Welcome window and handy in virtual machines).
 
 ## 9. Voice: dictation and read-aloud
+
+- **Voxtype** (since 2026-12-24) does the dictation: Whisper, offline, the
+  multilingual "small" model, Polish + English, typed with wtype. Its signed
+  release RPM, a user service, `gnc-dictate` (Mod + c toggles, Mod + i stops).
+  Speech Note below still reads aloud, and dictates when Voxtype isn't there.
 
 - **Speech Note** (Flathub) runs offline speech-to-text and text-to-speech.
   It starts minimised to the tray at login, so dictation starts instantly.

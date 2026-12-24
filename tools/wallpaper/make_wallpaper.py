@@ -44,8 +44,8 @@ nvim_cards = [
            (keys("␣","gg"), "Lazygit"), (keys("␣"), "Menu: wait"), (keys(":w",":q"), "Save / quit")]),
 ]
 C = lambda *x: k("Ctrl","ctl") + "".join(k(y) for y in x)
-voice_rows = [(niri("c"), "Dictate into window"), (niri("i"), "Stop dictating"), (niri("a"), "Read clipboard aloud"),
-              (niri("x"), "Stop reading / cancel"), ('<span class="note">Polish model: download once in Speech Note</span>', "")]
+voice_rows = [(niri("c"), "Dictate (again: stop)"), (niri("i"), "Stop dictating"), (niri("a"), "Read clipboard aloud"),
+              (niri("x"), "Stop reading / cancel"), ('<span class="note">Dictation: Voxtype · reading: Speech Note</span>', "")]
 vim_rows1 = [(keys("e","h","t","d"), "Parent ↓ ↑ open"), (keys("H","T"), "Preview ↓ ↑"), (keys("E","D"), "Back / forward"),
              (keys("␣"), "Select"), (keys("y","x","p"), "Copy / cut / paste"), (keys("a"), "New (end / = folder)")]
 vim_rows2 = [(keys("k","K"), "Trash / delete"), (keys("r"), "Rename"), (keys("j","[","]"), "New tab / ← →"),
@@ -149,14 +149,14 @@ footer .sep {{ color:#4b5d78; margin:0 8px; }}
   <div class="half vim"><h2>LazyVim · normal mode <small class='zed'>(Zed: same moves and edits)</small></h2><div class="grid">{cards(nvim_cards,"vim")}</div></div>
 </div>
 <div class="bottom">
-  <div class="card voice"><h3>Voice <small>Speech Note</small></h3>{rows(voice_rows)}</div>
+  <div class="card voice"><h3>Voice <small>Voxtype · Speech Note</small></h3>{rows(voice_rows)}</div>
   <div class="card web"><h3>Files <small>yazi · <code>y</code> in the terminal · <kbd>~</kbd> all keys · <kbd>q</kbd> quit here</small></h3>
     <div class="cols2"><div>{rows(vim_rows1)}</div><div>{rows(vim_rows2)}</div></div></div>
   <div class="card term"><h3>Terminal <small>Ghostty + fish</small></h3>{rows(term_rows)}</div>
   <div class="card mon"><h3>Tabs · panes <small>tmux: tap R.Ctrl, Space, then a key</small></h3>{rows(tab_rows)}</div>
 </div>
 <footer>
-  <div><b>First time</b> Speech Note: download a Polish model<span class="sep">·</span>Welcome window: Mod + ' → <code>Welcome</code></div>
+  <div><b>First time</b> Speech Note: a Polish voice for reading<span class="sep">·</span>Welcome window: Mod + ' → <code>Welcome</code></div>
   <div><b>If stuck</b> <kbd>Bksp</kbd><kbd>Esc</kbd><kbd>Enter</kbd> together stops keyd<span class="sep">·</span>new screen? run <code>gnc-monitors</code></div>
   <div><b>fish</b> <code>v</code> nvim <code>g</code> git <code>lg</code> lazygit<span class="sep">·</span><code>zi</code> pick a folder<span class="sep">·</span><kbd>Alt</kbd><kbd>c</kbd> cd</div>
 </footer>

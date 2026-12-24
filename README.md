@@ -53,9 +53,9 @@ Where a tool's own key had to move to make room, it moved to a fixed,
 documented place (`docs/`).
 
 ### 6. Keyboard first, voice second, mouse last
-Everything can be done from the keyboard. **Dictation** (Speech Note,
-offline, Polish) types into any window: Mod + `c` to speak, and Mod + `a`
-reads the clipboard aloud. The mouse is optional; the pointer follows the
+Everything can be done from the keyboard. **Dictation** (Voxtype, Whisper,
+offline, Polish or English) types into any window: Mod + `c` to speak and
+again to type it in; Mod + `a` reads the clipboard aloud (Speech Note). The mouse is optional; the pointer follows the
 keyboard focus.
 
 ### 7. Places, not searching
@@ -174,7 +174,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 | Desktop | **niri** + **Dux Shell** or **Noctalia** (bar, launcher, notifications, clipboard, lock screen, settings; `gnc-shell` switches); **Noctalia login screen** (greetd; falls back to the text login tuigreet when it can't start). |
 | Keyboard | `dvorak_r_pl` layout; keyd: Mod, Polish letters, sticky Ctrl/Shift |
 | Screens | named workspaces `code` · `web` · `notes` · `vm` on the main screen; second screen shows the cheat sheet and takes windows on request (Mod + End) |
-| Voice | Speech Note dictation and read-aloud |
+| Voice | Voxtype dictation (Whisper, offline, [dictation.md](docs/dictation.md)) and Speech Note read-aloud |
 | Browsers | Brave, Brave Nightly, Chrome |
 | Terminal | Ghostty + fish (autosuggestions, `z`, fzf; Starship prompt with git status, Kubernetes context and time); copy/paste without Shift; foot as a fallback |
 | Editors | LazyVim (Neovim), Zed and Helix with the same keys; Geany (light IDE, Alt keys moved to Ctrl); Fresh; VS Code (its own keys) |
@@ -195,7 +195,7 @@ See [DIFFERENCES.md](DIFFERENCES.md) for everything that differs from stock Fedo
 
 | Keys | Action |
 |---|---|
-| Mod + c / i | dictate into the focused window / stop dictating |
+| Mod + c / i | dictate into the focused window (again: stop) / stop dictating |
 | Mod + a / x | read the clipboard aloud / stop reading |
 | Mod + Home / End / z | other monitor / send column there / send whole workspace there |
 | Mod + . | find any window by typing (Enter right away: back to the previous window) |
@@ -227,9 +227,9 @@ LazyVim's own help: press Space and wait; the menu lists everything.
 
 ## First time on a new machine
 
-1. **Speech Note:** open it from the launcher and download a Polish speech
-   model (and a voice for reading aloud). Setting "Listening mode" to *One
-   sentence* makes dictation stop by itself after a pause.
+1. **Voice:** dictation (Voxtype) is installed by setup; check it with
+   `gnc-dictate status`. For reading aloud, open Speech Note once and
+   download a Polish voice.
 2. **Monitors:** nothing to do. If you plug in a screen later, run
    `gnc-monitors`. If the names don't match (it looks for "ASUS" and
    "BenQ"), the bigger screen is taken as the main one.

@@ -153,6 +153,15 @@ else
 fi
 ok "Passenger: passenger-ide (C# / .NET IDE; docs: passenger.md)"
 
+# Voxtype: dictation on Mod + c (Whisper, offline). Installed once; afterwards
+# gnc-dictate install updates it to a newer release.
+if $DRY; then
+    printf '    [dry-run] install Voxtype (signed RPM), its model and service if missing\n'
+elif ! command -v voxtype >/dev/null; then
+    GNC_YES=1 bash "$F/bin/gnc-dictate" install || warn "Voxtype didn't install; run gnc-dictate install later"
+fi
+ok "Dictation: Mod + c talk, Mod + c again types it (Voxtype; docs: dictation.md)"
+
 # Luciole: Noctalia's file manager (Mod + F6) and the Open / Save windows.
 # Its config.toml is the kit's (your Settings changes live in settings.toml).
 if $DRY; then
@@ -379,6 +388,7 @@ put "$F/bin/gnc-nvidia" /usr/local/bin/gnc-nvidia sudo 755
 put "$F/bin/gnc-rust" /usr/local/bin/gnc-rust sudo 755
 put "$F/bin/gnc-resolve" /usr/local/bin/gnc-resolve sudo 755
 put "$F/bin/gnc-steam" /usr/local/bin/gnc-steam sudo 755
+put "$F/bin/gnc-dictate" /usr/local/bin/gnc-dictate sudo 755
 put "$F/bin/gnc-speech" /usr/local/bin/gnc-speech sudo 755
 put "$F/bin/gnc-shell" /usr/local/bin/gnc-shell sudo 755
 # Login screen: Noctalia greeter (text login if it can't start). Only switched
