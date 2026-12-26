@@ -3,6 +3,10 @@
 Newest first. Note what changed and why; the ISO name carries the build date.
 
 ## 2026-12-26
+- `gnc-monitors` reads your `~/.config/environment.d/*.conf` itself, so a
+  setting such as `ONEHAND_SECOND_ROTATE=90` works at once and survives
+  `gnc-update` (it used to apply only after logging in again, and the
+  update's run turned a portrait BenQ back to landscape).
 - Docker comes with the kit: Fedora's packages (moby-engine, docker-compose,
   docker-buildx), started on first use. `sudo docker …`, or
   `sudo usermod -aG docker $USER` and log in again to run it without sudo.

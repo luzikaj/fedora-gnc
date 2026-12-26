@@ -315,7 +315,10 @@ run it by hand after plugging in a screen. It writes
 ~/.config/niri/onehand-monitors.kdl, which niri reloads by itself, and
 remembers which screen is which for gnc-second-screen.
 
-Settings (change here, or put them in ~/.config/environment.d/onehand.conf):
+Your settings from ~/.config/environment.d/*.conf, read here too: that folder
+reaches the session only at login, and gnc-update or a terminal opened
+earlier would otherwise run without a line you added since. A value already
+in the environment wins (so ONEHAND_SECOND_ROTATE=90 gnc-monitors tries one).
 ```
 
 ## gnc-nvidia

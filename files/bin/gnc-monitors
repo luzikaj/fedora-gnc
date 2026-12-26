@@ -16,6 +16,22 @@
 # ~/.config/niri/onehand-monitors.kdl, which niri reloads by itself, and
 # remembers which screen is which for gnc-second-screen.
 #
+# Your settings from ~/.config/environment.d/*.conf, read here too: that folder
+# reaches the session only at login, and gnc-update or a terminal opened
+# earlier would otherwise run without a line you added since. A value already
+# in the environment wins (so ONEHAND_SECOND_ROTATE=90 gnc-monitors tries one).
+for _f in "${XDG_CONFIG_HOME:-$HOME/.config}"/environment.d/*.conf; do
+    [[ -r $_f ]] || continue
+    while IFS= read -r _l || [[ -n $_l ]]; do
+        [[ $_l =~ ^[[:space:]]*(ONEHAND_[A-Z0-9_]+)=(.*)$ ]] || continue
+        _k="${BASH_REMATCH[1]}"; _v="${BASH_REMATCH[2]}"
+        _v="${_v%%[[:space:]]#*}"; _v="${_v%"${_v##*[![:space:]]}"}"   # comment, trailing spaces
+        _v="${_v#[\"\']}"; _v="${_v%[\"\']}"                          # quotes
+        [[ -z ${!_k+x} ]] && export "$_k=$_v"
+    done < "$_f"
+done
+unset _f _l _k _v
+
 # Settings (change here, or put them in ~/.config/environment.d/onehand.conf):
 MAIN="${ONEHAND_MAIN_MONITOR:-ASUS}"          # main screen, matched against maker/model
 SECOND="${ONEHAND_SECOND_MONITOR:-BenQ}"      # second screen

@@ -134,7 +134,8 @@ Turn the BenQ upright, then add to `~/.config/environment.d/onehand.conf`:
 ONEHAND_SECOND_ROTATE=90      # or 270 if the picture comes out upside down
 ```
 
-and run `gnc-monitors` (or log in again). It turns the picture and places the
+and run `gnc-monitors` (it reads that file itself; no need to log in again,
+and `gnc-update` keeps it). It turns the picture and places the
 screens again: the tall BenQ beside the ASUS, the ASUS centred against it. To
 try first: `ONEHAND_SECOND_ROTATE=90 gnc-monitors`. Back to upright: remove the
 line and run `gnc-monitors`.
