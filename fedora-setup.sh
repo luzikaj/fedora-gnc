@@ -48,6 +48,7 @@ DNF_PACKAGES=(
     bat
     duf gdu     # disks: duf = how full (a table), gdu = what takes the space (TUI)
     gnome-disk-utility  # Disks: partitions, formatting, disk health (launcher: "disks")
+    moby-engine docker-compose docker-buildx   # Docker (Fedora's build), docker compose, buildx; starts on first use
     gcc
     make
     python3-pip
@@ -721,6 +722,9 @@ ExecStart=/usr/local/bin/gnc-welcome --launch
 WantedBy=niri.service
 UNIT
 systemctl --global enable onehand-welcome.service
+
+# Docker: starts on first use (socket activation), like libvirt below.
+systemctl enable docker.socket 2>/dev/null || true
 
 # Virtual machines: start libvirt's services on demand (socket activation).
 for s in virtqemud virtnetworkd virtstoraged virtnodedevd virtsecretd virtinterfaced virtnwfilterd; do

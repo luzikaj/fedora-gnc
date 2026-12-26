@@ -2,6 +2,11 @@
 
 Newest first. Note what changed and why; the ISO name carries the build date.
 
+## 2026-12-26
+- Docker comes with the kit: Fedora's packages (moby-engine, docker-compose,
+  docker-buildx), started on first use. `sudo docker …`, or
+  `sudo usermod -aG docker $USER` and log in again to run it without sudo.
+
 ## 2026-12-24
 - Dictation is now **Voxtype** (Whisper, offline): Mod + c starts, Mod + c
   again or Mod + i stops and types the text in, Polish or English. Better

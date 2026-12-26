@@ -219,6 +219,9 @@ if ! $DRY && ! grep -qs '^application/pdf=' /etc/xdg/mimeapps.list; then
 fi
 # duf (how full the disks are), gdu (what takes the space), Disks (partitions)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable duf gdu gnome-disk-utility
+# Docker (Fedora's moby-engine), Compose and Buildx; started on first use
+run sudo dnf $DNF_SKIP install -y --skip-unavailable moby-engine docker-compose docker-buildx \
+    && run sudo systemctl enable --now docker.socket
 
 # swayimg: the picture viewer (e / d previous / next, Return gallery)
 run sudo dnf $DNF_SKIP install -y --skip-unavailable swayimg
